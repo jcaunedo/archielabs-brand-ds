@@ -10,3 +10,6 @@ output/
 
 # Local Claude Code files: each person's own setup, synced between machines by claude-sync (~/.claude/README.md), not shared
 .claude/
+
+# Decision history: kept locally, not shared
+/DECISIONS.md

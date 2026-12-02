@@ -1,28 +1,113 @@
+<!--
+Created: Dec 02, 2026
+Created by: Julio Caunedo
+Last updated: Dec 02, 2026
+Latest update: Rewritten for the brand and communications system: the repository's structure, how its parts work together, distribution, and the technical recommendations. Why: the repository was repurposed from a React component library template (DECISIONS.md).
+Scope: how this repository is organized and how its parts (foundations, guidelines, deliverable modules, skills, validation, distribution) work together.
+Purpose: let anyone, person or agent, find where a thing lives and what it depends on, and add a format or content type without restructuring the repository.
+-->
+
 # Architecture
 
-How each app's reference layouts in `src/layouts/` are wired: which file does what, how the pieces connect, and which files are sample data. One section per app. Read an app's section before working on its layouts, and update it in the same change when the wiring changes.
+What the system must do is in [PRD.md](PRD.md). This file covers how the repository delivers it.
 
-What's elsewhere:
+## Structure
 
-| Looking for | Go to |
-| --- | --- |
-| Why something looks or behaves as it does; Figma ↔ code decisions | DESIGN.md |
-| What the product should do | `prds/` |
-| Repo-wide layout rules (sample data and its documented exceptions) | CLAUDE.md "Sample Data" |
-| Animation rules and values | MOTION.md, `src/lib/motion/` |
-| Component conventions (variants, stories, docs pages) | CLAUDE.md "Creating a Custom Component" |
+The repository is organized around shared foundations and one module per deliverable format. Folders marked *planned* don't exist yet. Each is created when its first real content arrives, never as an empty placeholder.
 
-ℹ️ The apps are listed in CLAUDE.md "Project". Each gets a folder in `src/layouts/<app>/`, and layouts used by more than one app live in `src/layouts/shared/`. Layouts aren't exported from `src/index.ts`. No layouts exist yet: the first layout for an app adds its section here.
+```text
+archielabs-brand-ds/
+├── README.md            What the system is, and how to use it
+├── PRD.md               What the system must do: the authority
+├── CLAUDE.md            How Claude works in this repository
+├── DESIGN.md            The design language and the rules to protect
+├── CONVENTIONS.md       Naming, units, files, versions, writing
+├── ARCHITECTURE.md      This file
+├── DECISIONS.md         Why significant decisions were made
+├── CHANGELOG.md         What changed in each version
+│
+├── documents/           Project documents for people: briefs, proposals for the team
+├── explorations/        Index of claude.ai artifacts used to explore ideas
+│
+├── foundations/         planned: brand values, machine-readable
+│   ├── brand.md             Identity, and what's approved or pending
+│   ├── colors.json
+│   ├── typography.json
+│   ├── spacing.json
+│   └── layout.json
+├── assets/              planned: approved logo, icon, image and graphic files
+├── guidelines/          planned: written rules that need judgment
+│   ├── visual-identity.md, composition.md, imagery.md
+│   ├── data-visualization.md, accessibility.md
+│   └── voice-and-tone.md
+├── deliverables/        planned: one module per format
+│   ├── presentations/
+│   │   ├── SPEC.md          Format rules and layout patterns
+│   │   ├── templates/       The .potx master
+│   │   ├── examples/        Approved reference decks
+│   │   └── generator/       Code that fills the template
+│   ├── documents/       The same for Word (.dotx, styles)
+│   └── pdf/
+│       └── SPEC.md          Export rules. A generator only if a deliverable needs one
+├── skills/              planned: create-presentation, create-document, brand-review
+├── validation/          planned: automated checks
+├── scripts/             planned: packaging and maintenance scripts
+└── output/              Generated deliverables. Ignored by Git
+```
 
-## Writing an app's section
+ℹ️ This refines the starting structure in the project's brief. The changes:
 
-Name the section after the app. Paths in it are relative to `src/layouts/<app>/`. Cover, as tables where items have a name and a short note:
+- **`skills/` at the root, not `.claude/skills/`.** Skills are a product the system ships to consumers, packaged for claude.ai and other environments. In this repository `.claude/` holds each person's local Claude Code setup and is ignored by Git. Claude Code reaches the skills through links, one per skill, in `.claude/skills/` ("Distribution").
+- **`documents/` and `explorations/` kept.** They hold project material for people (the brief) and the index of explorations. Neither is part of what the system ships.
+- **Format modules hold only what they need.** `pdf/` holds a specification only, since PDF is exported from the other two formats. `examples/` holds approved references, never generated output.
 
-| Part | What it says |
-| --- | --- |
-| The shell | The app frame every screen shares (navigation, header, page switching) and what state it owns |
-| Pages or flows | Each screen's files, how you reach it, and the steps between screens in a flow |
-| Sample data | Every `sample-*` file, what it holds and who uses it. Screens never import samples: the stories pass them in. A screen that does is one of CLAUDE.md's documented exceptions, and says so here |
-| Layout-only parts | Parts built in the layout because the design system doesn't have them yet. When it does, they move to `src/components/` and are exported |
+## How the parts work together
 
-Layouts shared by more than one app get a `## Shared` section first, with paths relative to `src/layouts/shared/`.
+Each layer reads the one before it and never copies it:
+
+1. **Foundations** define the brand's values once: colors, type, spacing, grids, as format-agnostic tokens with explicit units.
+2. **Guidelines** say how to use them where a rule needs judgment: composition, imagery, voice, data visualization, accessibility.
+3. **Each format's SPEC.md** adapts foundations and guidelines to its format (slide grid, document styles), and lists its layout patterns. It refers to token names, never to raw values.
+4. **Templates** are native Office files (`.potx`, `.dotx`) built from the specification: themes, masters, layouts, placeholders, styles. They're the only place a format's design is drawn.
+5. **Generators** fill a template with content. They select layouts and fill placeholders, and never set a color, font or position the template doesn't define.
+6. **Skills** are the interface for people and agents. They read the PRD rules, the specification and the foundations, gather inputs, agree the outline, call the generator, and run validation.
+7. **Validation** checks the output: automated checks first, then AI review of the rendered pages.
+8. **Distribution** packages skills and templates for each channel, built from the repository.
+
+A brand change follows the same path: the token changes in `foundations/`, the templates are updated to match (validation checks that they do), and the packages are rebuilt.
+
+## Distribution
+
+- **Claude Code (maintainer):** works in the repository directly. Each skill in `skills/` is linked into `.claude/skills/` locally.
+- **Claude in the Archie team workspace (consumers):** a script in `scripts/` packages each skill with copies of the foundations, specification, template and checks it needs, stamped with the system's version. The package is generated, never edited by hand, and uploaded as an organization skill.
+- **Office templates:** the `.potx` and `.dotx` files, versioned, shared where the team keeps templates.
+
+⚠️ **Gap:** the packaging script and each channel's install steps can't be written until the channels are chosen ([PRD.md](PRD.md), "Distribution and consumption") and the generation technology is settled (below).
+
+## Technical recommendations
+
+ℹ️ Recommendations, not decisions. Nothing is installed. Each one is tested in the technology check ([PRD.md](PRD.md), "Roadmap") before it's adopted, and the result is recorded in [DECISIONS.md](DECISIONS.md).
+
+**Template first.** The maintainer builds the `.potx` and `.dotx` templates natively in PowerPoint and Word: theme colors and fonts, masters, layouts, placeholders, styles. The generator only fills them. This is what keeps deliverables native, editable and faithful to the design, and lets the maintainer change a layout without touching code.
+
+**Candidates for generation:**
+
+- **python-pptx** opens an existing PowerPoint file and adds slides from its own layouts and placeholders, so the template's masters are preserved. It's the leading candidate for presentations. To check: it opens `.pptx` files, so the `.potx` template needs a `.pptx` working copy or a content-type change.
+- **PptxGenJS** builds decks from code and can define masters in code, but it can't open an existing template. The design would live in code instead of in a template the maintainer can edit. Not recommended as the main path.
+- **python-docx** opens a Word file and writes content with the template's named paragraph, character and table styles. It's the leading candidate for documents. To check: the same `.dotx` handling, and how it handles the table of contents and other fields, which Word normally updates when the file opens.
+- **Claude's built-in PowerPoint and Word skills** in claude.ai. To check: whether our skills can rely on them to produce files there, instead of shipping a generator in every package.
+
+**Rendering and PDF.** LibreOffice in headless mode converts `.pptx` and `.docx` to PDF, and a PDF tool turns its pages into images for visual review. To check: how closely LibreOffice's rendering matches PowerPoint and Word with the brand fonts. If it isn't close enough, approved PDFs come from PowerPoint or Word themselves, and LibreOffice is used only for inspection.
+
+**Tokens.** JSON in the W3C Design Tokens format, with explicit units (points, inches, millimeters). No build step until a template or check needs one.
+
+**Validation.** Automated checks read the Office file's XML directly: typefaces and colors against the tokens, slide and page size, required sections, text outside its placeholder, file integrity. AI review covers what code can't judge, from the rendered pages.
+
+**Environment.** One language for generators, checks and scripts. Python, if the technology check confirms python-pptx and python-docx, with dependencies declared in the repository when the first script lands. No web application, database, API or server.
+
+**What the check must prove:**
+
+1. A generated deck keeps every master and layout of the template, opens without repair prompts in PowerPoint, and imports into Google Slides at 16:9.
+2. A generated document uses only the template's styles, keeps its design when edited, and has a working table of contents.
+3. A PDF export matches its source, with fonts embedded.
+4. The brand fonts can be embedded under their licenses.

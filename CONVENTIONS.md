@@ -1,14 +1,44 @@
 <!--
-Created: Nov 9, 2026
+Created: Nov 09, 2026
 Created by: Julio Caunedo
-Last updated: Nov 18, 2026
-Scope: how this repo's work is branched, committed, versioned, tagged and traced, and how docs under `prds/` are written.
-Purpose: keep the team's workflow and writing rules in the repo, so they're the same on every machine and for every person or assistant.
+Last updated: Dec 02, 2026
+Latest update: Rewritten for the brand and communications system: added file naming and organization, measurement units, formats, output and maintenance; versioning now tracks the system through the changelog and tags, with no npm package; spec writing now covers PRD.md and each format's SPEC.md. Why: the repository was repurposed from a React component library template.
+Scope: how this repository's work is named, organized, measured, branched, committed, versioned and traced, and how its specs are written.
+Purpose: keep the team's workflow and writing rules in the repository, so they're the same for every person, machine and AI agent.
 -->
 
 # Conventions
 
-How we branch, commit, version and trace work in this repo, and how PRDs are written. These rules add to the build rules in [CLAUDE.md](CLAUDE.md); where the two overlap, CLAUDE.md wins.
+How we name, organize, measure, version and trace work in this repository, and how specs are written. These rules add to [CLAUDE.md](CLAUDE.md); where the two overlap, CLAUDE.md wins.
+
+## Files and folders
+
+- **Names:** lowercase kebab-case for folders and files (`voice-and-tone.md`, `data-visualization.md`). The exceptions are the root docs and each format's `SPEC.md`, which are uppercase so they stand out.
+- **A folder only with a job.** Create a folder when its first real content arrives, and give it a defined responsibility in [ARCHITECTURE.md](ARCHITECTURE.md). No empty placeholder folders.
+- **One home per thing.** A value lives in `foundations/`, a rule that needs judgment in `guidelines/`, a format rule in its `SPEC.md`. Elsewhere, refer to it by its name or link to it.
+- **Assets:** `archielabs-<element>-<variant>.<ext>`, for example `archielabs-logo-full-dark.svg`. Keep the source file and the formats Office needs (SVG and PNG).
+- **Templates:** `archielabs-<format>-template.<ext>`, for example `archielabs-presentation-template.potx`.
+
+## Units
+
+- **Never pixels.** Tokens are format-agnostic and never depend on web or CSS concepts.
+- **Type:** points (pt).
+- **Slide and page dimensions, margins and grids:** inches (in), the unit PowerPoint and Word use for US Letter and widescreen. Millimeters only where a supplier or print spec gives them.
+- **Spacing:** points.
+- **Every value carries its unit** in the token file (`{ "value": 12, "unit": "pt" }`). A conversion a format needs (EMU in PowerPoint, twips in Word) happens in the generator, never in the tokens.
+- **Colors:** hex (`#RRGGBB`), the format Office themes use.
+
+## Formats
+
+- **Markdown** for everything people and agents read: specs, guidelines, skills.
+- **JSON in the W3C Design Tokens format** for machine-readable brand values.
+- **Native Office files** for templates (`.potx`, `.dotx`) and approved examples (`.pptx`, `.docx`, plus their PDF).
+
+## Output
+
+- **Generated deliverables go to `output/`,** which Git ignores. They're never committed, because they may hold client content.
+- **Approved examples and templates are committed,** in their format module's `examples/` and `templates/` folders, and use made-up data only.
+- **Generated file names:** `<yyyy-mm-dd>-<topic>-<type>.<ext>`, for example `2026-12-02-capabilities-presentation.pptx`.
 
 ## Branches
 
@@ -16,89 +46,93 @@ One branch per unit of work, named by type:
 
 | Prefix    | For                                                                  |
 | --------- | -------------------------------------------------------------------- |
-| `feat/`   | A new component, layout, token or capability                         |
+| `feat/`   | A new template, layout, skill, check or format                       |
 | `fix/`    | A bug or a visual correction                                         |
-| `chore/`  | Tooling, hygiene, config, repo housekeeping                          |
-| `design/` | A design-system change driven by Figma (tokens, component visuals)   |
-| `docs/`   | Documentation, PRDs, conventions                                     |
+| `design/` | A change to brand standards: foundations, guidelines, design language |
+| `docs/`   | Specs, documentation, conventions                                    |
+| `chore/`  | Tooling, scripts, repository housekeeping                            |
 
 ## Commits
 
 Format: `type(scope): summary [ID…]`
 
-- `type` is one of the branch prefixes above (`feat`, `fix`, `chore`, `design`, `docs`), plus `ci` for CI config.
-- `scope` is the area touched: a component (`button`), a layout or flow, `theme`, `motion`, `prds`, `repo`…
-- `[ID…]` cites the requirement or ticket IDs the change serves (see "IDs"). Leave it out when the work has none.
+- `type` is one of the branch prefixes above (`feat`, `fix`, `design`, `docs`, `chore`), plus `ci` for CI config.
+- `scope` is the area touched: a format (`presentations`, `documents`, `pdf`), `foundations`, `guidelines`, a skill (`brand-review`), `validation`, `prd`, `repo`…
+- `[ID…]` cites the ticket IDs the change serves (see "IDs"). Leave it out when there are none.
 
 Examples:
 
-- `feat(button): add the xs size` — `src/components/buttons/button/button.tsx`
-- `fix(theme): darken muted-foreground for contrast` — `src/styles/theme.css`
-- `docs(prds): add the sign-in PRD` — `prds/sign-in.md`
+- `design(foundations): add the approved color palette`
+- `feat(presentations): add the comparison layout`
+- `docs(prd): settle the MVP channels`
 
 ## IDs
 
-⚠️ **Set at setup:** where the project tracks its work (Jira, Linear, a requirements spec…), the ID prefixes it uses, and whether PRDs here mint their own IDs. `ucl-setup` asks and fills this section.
-
-- **Referenced here, never minted here:** IDs whose source of record is outside the repo (tickets, requirements, decisions). ⚠️ Not set.
-- **Minted here:** repo-local PRD IDs (e.g. `SIGN-` and `SIGN-AC-` for a sign-in PRD and its acceptance criteria). Pick prefixes that never collide with an outside prefix, and list each one here when its PRD is created. ⚠️ None yet.
+⚠️ **Not set:** where the project tracks its work (Jira, Linear…), and the ID prefixes it uses. Specs here don't mint their own IDs until this is set.
 
 ## Versioning
 
-SemVer, as CLAUDE.md → "Release & Publishing" defines it: patch = fix or visual tweak; minor = new component, prop, variant or token; major = removing or renaming a component, prop or token, or changing a default. Below 1.0.0, a minor bump is treated as breaking by package managers.
+The system has one version, in SemVer, recorded in [CHANGELOG.md](CHANGELOG.md):
 
-A version bump in `package.json` on `main` **publishes** the package. Bump only through the release scripts (`npm run release:patch|minor|major`), never by hand.
+- **Patch:** a fix that doesn't change a standard: a template bug, a broken check, a typo in a guideline.
+- **Minor:** something new that doesn't break what exists: a layout, a template, a skill, a token, a format, a content type.
+- **Major:** a change that breaks existing deliverables or packages: a token or layout renamed or removed, a changed slide or page size, a changed brand standard.
 
-## Tags
+Below 1.0.0, any change may still break. 1.0.0 is the first release with approved foundations and the MVP complete ([PRD.md](PRD.md), "MVP scope").
 
-- `vX.Y.Z`: a published package version (the release scripts create these).
+## Releases and tags
 
-## PRD writing
+- **Changelog first.** Every change to a standard, template, skill or check adds a line under "Unreleased" in [CHANGELOG.md](CHANGELOG.md), in the same change.
+- **A release** moves "Unreleased" under a new version heading with the date, commits it, and tags it `vX.Y.Z`.
+- **Packages and templates** built for distribution carry the version they were built from.
 
-Conventions for every doc under `prds/`. When a change settles a product decision, CLAUDE.md → "Keeping PRDs Current" says which PRD to update and how.
+## Maintenance
+
+- **Brand standards change by pull request,** approved by the brand approver ([PRD.md](PRD.md), "Governance and ownership").
+- **After a foundations change,** update the templates to match, run the checks on the approved examples, and rebuild the packages.
+- **A decision someone might reopen** gets an entry in [DECISIONS.md](DECISIONS.md).
+
+## Spec writing
+
+Conventions for [PRD.md](PRD.md), each format's `SPEC.md` and the other docs with a creation header. When a change settles a decision, CLAUDE.md → "Keeping the docs current" says which file to update.
 
 ### Status labels
 
 Every inline prose note that flags a gap, risk, decision, confirmation or fix gets an emoji **plus a bold word label**, right after the emoji:
 
-- ⚠️ for anything unresolved or needing attention: `**Gap:**`, `**Constraint:**`, `**Risk:**`, `**Decision needed:**`, `**Accessibility:**`, `**Conflict:**`, or a more specific word that fits. Use `**Conflict:**` when new information contradicts a decision a spec already made; `**Gap:**` is for something never resolved.
-- 🙋 for an open question: something nobody has answered yet. Each bullet in an "Open questions" list starts with it, and an open question written inline reads `🙋 **Open question:**`. It's a question for someone to answer, where ⚠️ flags a known problem. A table of open questions or decisions keyed by ID needs no emoji.
-- ✅ for anything resolved, decided or confirmed. The tag is always `✅ **Resolved:**`, and only that: no date, no who decided, no requirement ID, no other word (`Decision`, `Built`, `Confirmed in Figma`, `Copy fix`…). The note follows the tag; its design rationale, functionality and rules go in that text or in the PRD's sections, never in the tag.
+- ⚠️ for anything unresolved or needing attention: `**Gap:**`, `**Constraint:**`, `**Risk:**`, `**Decision needed:**`, `**Assumption:**`, `**Pending:**`, `**Accessibility:**`, `**Conflict:**`, or a more specific word that fits. Use `**Conflict:**` when new information contradicts a decision a spec already made; `**Gap:**` is for something never resolved; `**Pending:**` for a brand definition waiting on approved material.
+- 🙋 for an open question: something nobody has answered yet. Each bullet in an "Open questions" list starts with it, and an open question written inline reads `🙋 **Open question:**`. It's a question for someone to answer, where ⚠️ flags a known problem.
+- ✅ for anything resolved, decided or confirmed. The tag is always `✅ **Resolved:**`, and only that: no date, no who decided, no ID, no other word. The note follows the tag; its rationale and rules go in that text or in the spec's sections, never in the tag.
 - ℹ️ for purely informative notes, with **no bold label**.
 
 Lists where every line already starts with the same emoji don't need labels.
 
-Each of these tags becomes `✅ **Resolved:**`:
-
-- `✅ **Decision (Nov 9, 2026, user's call):**`
-- `✅ **Built in the prototype (Nov 4, 2026):**`
-- `✅ **Resolved (Nov 4, 2026, user's call; SIGN-012):**`
-- `✅ **Shown only after sign-in (Nov 5, 2026, user's call):**`
-
-**Why:** specs must be scannable for status at a glance. The word names the status, so a reader doesn't rely on the icon alone and doesn't mistake framing text for an open risk. A ✅ tag only has to say that the item is resolved.
+**Why:** specs must be scannable for status at a glance. The word names the status, so a reader doesn't rely on the icon alone and doesn't mistake framing text for an open risk.
 
 ### Superseded decisions
 
 When a new decision replaces an earlier one, don't delete the earlier one: strike it through, whether it's a ✅ note (tag and all) or the rule's old text, and write the new decision right after it with `✅ **Resolved:**`. The struck text shows what changed; what follows it is what holds now.
 
-> ~~✅ **Resolved:** the password rules show under the field from the start.~~ ✅ **Resolved:** the password rules show only after a failed attempt.
->
-> ~~The session ends after 30 minutes without activity.~~ ✅ **Resolved:** the session ends after 8 hours, whatever the activity.
+> ~~✅ **Resolved:** documents use A4.~~ ✅ **Resolved:** documents use portrait US Letter.
 
 If that decision is replaced too, strike it as well and add the newest after it, so they read oldest to newest.
 
-**Why:** the PRD keeps track of the decisions that were replaced, next to the rule they changed, so an old decision isn't brought back by mistake.
+**Why:** the spec keeps track of the decisions that were replaced, next to the rule they changed, so an old decision isn't brought back by mistake.
 
 ### Creation header
 
-New docs open with this comment block. Update `Last updated:` whenever the content changes:
+New docs open with this comment block. Rewrite the update lines on every change, never append to them:
 
 ```html
 <!--
-Created: Oct 15, 2026
+Created: Dec 02, 2026
 Created by: <name>
-Last updated: Oct 15, 2026
-Scope: one or two lines on which spec doc(s) this file governs.
+Last updated: Dec 02, 2026
+Latest update: what changed, and what it improves. Why: the reason, when there is one.
+Recent updates: a short paragraph on the most recent earlier updates. Left out until there is one.
+Scope: one or two lines on what the file governs.
 Purpose: one or two lines on why the file exists.
 -->
 ```
+
+A new doc has `Latest update: Created.` Several changes in a day share one "Latest update". When the next update comes, the latest moves into "Recent updates", and what's older drops out.

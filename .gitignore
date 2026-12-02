@@ -1,9 +1,12 @@
-node_modules/
-dist/
-storybook-static/
-*.tsbuildinfo
+# Generated deliverables: may hold client content, never committed
+output/
+
+# Office lock files while a template is open
+~$*
+
 .env
 .env.*.local
 .DS_Store
-# Local Claude Code files: synced between machines by claude-sync (~/.claude/README.md), not shared
+
+# Local Claude Code files: each person's own setup, synced between machines by claude-sync (~/.claude/README.md), not shared
 .claude/

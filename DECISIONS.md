@@ -10,6 +10,20 @@ It's here so people and AI agents can tell an intentional decision from an incon
 
 ---
 
+## 2026-12-02 — Semantic color roles drafted in archielabs-brand.ds, not refined in archielabs.ds
+
+**Decision:** the tone model of archielabs.ds (`colors/tone/<family>/<role>` plus a separate `colors/foreground`) is rebuilt in `archielabs-brand.ds`'s `semantic` collection, with the Archie Labs palettes: brand denim, accent amethyst, emphasis cerulean, neutral gray, info cerulean, destructive pomegranate. Two refinements found in archielabs.ds are applied here, not there: the status families' `emphasis` role is named `prominent`, and `danger` points to `destructive` and is marked deprecated. success and warning wait for green and amber palettes. `on-emphasis` is dark gray, not white as in archielabs.ds's Archie mode.
+
+**Rationale:** the maintainer chose to build the model in the brand file over editing archielabs.ds, which is shared by the intercept, Archie and Itopia modes and implemented in the archielabs repo's theme.css; the reason for that choice wasn't stated. In archielabs.ds, `danger` duplicates `destructive` in all six modes (its base variable is even named `danger/destructive`) and nothing in the archielabs repo's code or docs uses it, so it's kept only as an alias. The status `emphasis` role sits where the core families' `prominent` sits and clashes with the `emphasis` family's name. White on cerulean is about 2.9:1, below the 4.5:1 text needs. success and warning were left out rather than mapped to colors nobody has chosen.
+
+**Alternatives:** applying the same refinements to archielabs.ds (rename and danger alias, no deletions), or doing the work from the archielabs repo, where its token source lives. Generating green and amber palettes now. Neutral slate instead of gray; accent gray as in archielabs.ds's Archie mode. None were picked.
+
+**Scope:** `archielabs-brand.ds`, `semantic` collection only. archielabs.ds and the archielabs repo are unchanged, and this repository has no token file yet ([PRD.md](PRD.md), "Design requirements": how the foundations' values are stored is still open).
+
+**References:** [DESIGN.md](DESIGN.md), "Semantic color roles point to primitives, with deliberate exceptions"; [PRD.md](PRD.md), "Brand inputs needed".
+
+**Status:** Approved
+
 ## 2026-12-02 — Deliverables made as Claude Slides and Claude Docs, no Office templates for now
 
 **Decision:** decks are Claude Slides on claude.ai, styled by the Archie Labs Design System artifact, which is designed in Figma and published from this repository. Documents are Claude Docs, brand-light: Archie Labs structure, voice and content rules, fonts from Docs' list, no brand colors. Both export to Office formats and PDF when needed. The system makes no PowerPoint or Word templates, and no code that fills them, for now.

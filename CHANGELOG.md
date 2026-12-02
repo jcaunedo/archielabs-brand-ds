@@ -12,6 +12,8 @@ Meaningful changes to the Archie Labs Brand & Communications System: brand stand
 - Format rules: 16:9 presentations, portrait US Letter documents, PDF as the main way deliverables are shared.
 - Brand identity: Archie Labs has its own, separate from Archie's. The name is always written "Archie Labs".
 - The brand guide in the MVP: a claude.ai artifact, generated from the repository, where people see the brand.
+- Figma (`archielabs-brand.ds`): the four Archie Labs main colors, #0F9EFE, #1866F7, #AD16DB and #EE221B, each with a 50–950 scale as `primitives` variables and on the Color page. Pending approval.
+- Figma (`archielabs-brand.ds`): a draft of the semantic color roles in the `semantic` collection: `colors/tone/*` (brand, accent, emphasis, highlight, neutral, info, destructive, and `danger` as a deprecated alias of destructive) `colors/foreground/*`, `colors/background/*` and `colors/card/*` (which points to background), all aliases of `primitives`. success and warning are pending.
 
 ### Changed
 

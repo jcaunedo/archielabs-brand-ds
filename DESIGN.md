@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Moved the rules to Claude Slides and Docs: 16:9 is checked in the deck's files and Figma frames; the US Letter rule is suspended while documents are Claude Docs; "Templates never set what the foundations define" became "Decks never set what the design system defines". Why: the PRD moved deliverables to Claude Slides and Docs. Earlier today: archie Labs has its own brand identity, and the name is always written "Archie Labs": the brand-name rule now says so, and the assumption about the spelling is closed. The brand assets are pending, to be created.
-Recent updates: Rewritten for the brand and communications system: design principles, the design language (pending approved brand material), and the rules to protect, after the repository was repurposed from a React component library template.
+Latest update: Renamed the semantic rule to "Semantic color roles point to primitives, with deliberate exceptions" and extended it to the `background` and `card` groups: every group names its base and text color after itself (`card/card`, `on-background`, `on-card`), and `card` points to `background`. Why: `on-foreground` had come to mean two opposite colors, and `card` duplicated `background` with values that could drift. Later: added the highlight family (pomegranate) to the rule; `on-highlight` shares `on-destructive`'s 4.3:1 limit.
+Recent updates: Earlier today: added the semantic rule (on-emphasis and on-info dark for contrast, `prominent` in the status families, `danger` pointing to `destructive`), "Main colors stay exact in their scales", "Line-height variables are pixels" and "Figma variables are scoped to what they style".
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -85,3 +85,41 @@ This file has two jobs:
 **Why:** a value written into a slide doesn't change when the design system changes, so a brand change would leave old values behind in every deck that used them. A value a little off also looks plausible, so nobody notices.
 
 **Check:** every hex color in a deck's `project/deck.css` and slide files is a value of a token in the design system's `tokens.json`, and every font is one the design system lists.
+
+### Figma variables are scoped to what they style
+
+**Rule:** in `archielabs-brand.ds`, every `radius/*` variable in `primitives` is scoped to corner radius only. Font families are scoped to font family, font weights to font weight, and `shadow/*` colors to effect color. Each `shadow/*` effect style takes its color from the `shadow/*` variable of the same name.
+
+**Why:** the radius sizes `radius/0_5` to `radius/8` came over from `archielabs.ds` scoped to gap, so they didn't show in the corner-radius picker and did show among the spacing values. A fresh copy from that file would bring the wrong scopes back.
+
+**Check:** after any copy or resync from `archielabs.ds`, each `radius/*` variable's scopes are exactly `CORNER_RADIUS`, `font-family/*` is `FONT_FAMILY`, `font-weight/*` is `FONT_WEIGHT` and `shadow/*` is `EFFECT_COLOR`, and every layer of each `shadow/*` effect style has its color bound to its variable.
+
+### Line-height variables are pixels
+
+**Rule:** each `line-height/*` variable in `archielabs-brand.ds` is a pixel value for the font size of the same name: Tailwind v4's default leading (`sm` 14 px → 20, `base` 16 → 24, and so on; `5xl` and up equal their font size). `xxs` (11 px), which Tailwind doesn't have, is 16.
+
+**Why:** Figma reads a number variable bound to line height as pixels and has no percent option. A value entered as a ratio or a percent (1.5, 150) would set a 1.5 px or 150 px line height.
+
+**Check:** every `line-height/*` value is larger than its `font-size/*` value up to `4xl`, equals it from `5xl` up, and none is below 10.
+
+### Main colors stay exact in their scales
+
+**Rule:** each Archie Labs main color is the exact value of one step of its scale: #0F9EFE is `color/cerulean/500`, #1866F7 is `color/denim/600`, #AD16DB is `color/amethyst/600` and #EE221B is `color/pomegranate/500`. `color/cerulean`, `color/denim`, `color/amethyst` and `color/pomegranate` name the main colors: each points to its main step, never a value of its own. The other steps are derived from it in OKLCH (same hue, lightness from about 0.975 at 50 to 0.28 at 950, chroma tapering toward both ends) and can be regenerated; the main color's step can't.
+
+**Why:** the main color is the brand value. A regenerated or "evened out" scale would shift it by a few units, and every deck would then use a color slightly off the brand without anyone noticing.
+
+**Check:** the four variables above hold exactly those hex values, and their description reads "Archie Labs main color" with the hex. `color/cerulean` and the other three are aliases of those four steps. On the Color page, the main color's swatch is the circle (corner radius `radius/full`).
+
+### Semantic color roles point to primitives, with deliberate exceptions
+
+**Rule:** in `archielabs-brand.ds`, every variable in the `semantic` collection is an alias, never a raw value. Every group names its base after itself (`brand/brand`, `background/background`, `card/card`) and the color for text on it `on-<group>`. Within `colors/tone`, each family keeps its own role set: brand, accent, emphasis, highlight and neutral have `subtle`, `muted`, `defined`, `prominent`, `strong` and `on-<family>`; info and destructive have `subtle`, `muted`, `prominent`, `strong` and `on-<family>`. `colors/foreground` (text), `colors/background` and `colors/card` (surfaces) are separate groups with `subtle` to `strong`. These exceptions are deliberate:
+
+1. **`on-emphasis` and `on-info` are dark** (`color/gray/950`), while the other tone `on-*` colors are white: white on cerulean (#0F9EFE) is about 2.9:1, below the 4.5:1 text needs. `on-destructive` and `on-highlight` are white at about 4.3:1 on pomegranate, enough for large or bold text only (dark gray isn't better, also about 4.3:1).
+2. **The status families' fourth role is `prominent`, not `emphasis`.** It sits where the core families' `prominent` sits (step 700), and `emphasis` is already a family's name. archielabs.ds still calls it `emphasis`.
+3. **`danger` has no values of its own.** Each of its roles points to the same role in `destructive`, and its descriptions mark it deprecated. It mirrors archielabs.ds's `danger`, which duplicates `destructive` in every mode.
+4. **`card` has no values of its own.** Each of its roles points to the same role in `background` (`card/on-card` to `background/on-background`), so cards match the page until someone deliberately changes a card role.
+5. **`foreground/on-foreground` is white, and `background/on-background` is the dark text color.** They're opposites by design: the first is text on a foreground-colored (dark) surface, the second text on the background.
+
+**Why:** copying archielabs.ds again, or "making it consistent", would bring back white text on cerulean, the clashing `emphasis` role, or families that drift apart (`danger` from `destructive`, `card` from `background`). Naming the text color on a surface after `foreground` (as `background/on-foreground` once did) made one name mean two opposite colors.
+
+**Check:** `colors/tone/emphasis/on-emphasis` and `colors/tone/info/on-info` point to `color/gray/950`; no status family has an `emphasis` role; every `colors/tone/danger/*` variable points to its `colors/tone/destructive/*` counterpart and every `colors/card/*` to its `colors/background/*` counterpart; no group other than `foreground` has an `on-foreground`.

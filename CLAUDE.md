@@ -13,6 +13,7 @@ Defined, not built. [PRD.md](PRD.md) is written. The brand foundations aren't ap
 | Item | Value |
 | --- | --- |
 | Product | Archie Labs, Archie's professional services arm: custom builds and consulting. Not Archie (the app builder) or Archie Core (its backend-only tier) |
+| Core deliverables | Pitch deck, capabilities deck, project specifications, roadmap, client proposal, generated on claude.ai ([PRD.md](PRD.md), "Content types") |
 | Formats | Presentations: PowerPoint, 16:9. Documents: Word, US Letter. PDF: exported from either, the main way deliverables are shared |
 | Users | Consumers request deliverables. The maintainer keeps the standards ([PRD.md](PRD.md), "Who it serves") |
 | Figma | ⚠️ Not set. Add the brand file's name and `fileKey` if the brand is kept in Figma |

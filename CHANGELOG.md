@@ -10,6 +10,7 @@ Meaningful changes to the Archie Labs Brand & Communications System: brand stand
 - The core documentation: [README.md](README.md), [CLAUDE.md](CLAUDE.md), [DESIGN.md](DESIGN.md), [CONVENTIONS.md](CONVENTIONS.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md) and this changelog.
 - The [project brief](documents/project-brief.md) for leadership.
 - Format rules: 16:9 presentations, portrait US Letter documents, PDF as the main way deliverables are shared.
+- Brand identity: Archie Labs has its own, separate from Archie's. The name is always written "Archie Labs".
 
 ### Removed
 

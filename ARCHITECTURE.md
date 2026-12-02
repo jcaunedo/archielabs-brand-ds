@@ -2,7 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Rewritten for the brand and communications system: the repository's structure, how its parts work together, distribution, and the technical recommendations. Why: the repository was repurposed from a React component library template (DECISIONS.md).
+Latest update: Channels settled: consumers use claude.ai, so a skill's package must carry everything it needs and its code must run in claude.ai's environment; added that to the technology check. Why: the team works on claude.ai, not in Claude Code.
+Recent updates: Rewritten for the brand and communications system: the repository's structure, how its parts work together, distribution, and the technical recommendations. Why: the repository was repurposed from a React component library template (DECISIONS.md).
 Scope: how this repository is organized and how its parts (foundations, guidelines, deliverable modules, skills, validation, distribution) work together.
 Purpose: let anyone, person or agent, find where a thing lives and what it depends on, and add a format or content type without restructuring the repository.
 -->
@@ -79,10 +80,10 @@ A brand change follows the same path: the token changes in `foundations/`, the t
 ## Distribution
 
 - **Claude Code (maintainer):** works in the repository directly. Each skill in `skills/` is linked into `.claude/skills/` locally.
-- **Claude in the Archie team workspace (consumers):** a script in `scripts/` packages each skill with copies of the foundations, specification, template and checks it needs, stamped with the system's version. The package is generated, never edited by hand, and uploaded as an organization skill.
+- **Claude on claude.ai, in the Archie team workspace (consumers, the main channel):** a script in `scripts/` packages each skill with copies of the foundations, specification, template, generator and checks it needs, stamped with the system's version. The package is generated, never edited by hand, and shared with the organization. claude.ai can't read this repository, so the package is all the skill has.
 - **Office templates:** the `.potx` and `.dotx` files, versioned, shared where the team keeps templates.
 
-⚠️ **Gap:** the packaging script and each channel's install steps can't be written until the channels are chosen ([PRD.md](PRD.md), "Distribution and consumption") and the generation technology is settled (below).
+⚠️ **Gap:** the packaging script and the install steps can't be written until the generation technology is settled (below).
 
 ## Technical recommendations
 
@@ -111,3 +112,4 @@ A brand change follows the same path: the token changes in `foundations/`, the t
 2. A generated document uses only the template's styles, keeps its design when edited, and has a working table of contents.
 3. A PDF export matches its source, with fonts embedded.
 4. The brand fonts can be embedded under their licenses.
+5. The generator, checks and rendering run inside claude.ai's code execution environment, from a packaged skill, with only what the package and that environment provide.

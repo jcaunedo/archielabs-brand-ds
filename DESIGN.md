@@ -2,7 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Rewritten for the brand and communications system: design principles, the design language (pending approved brand material), and the rules to protect. Why: the repository was repurposed from a React component library template, whose web-specific contracts no longer apply.
+Latest update: Archie Labs has its own brand identity, and the name is always written "Archie Labs": the brand-name rule now says so, and the assumption about the spelling is closed. The brand assets are pending, to be created.
+Recent updates: Rewritten for the brand and communications system: design principles, the design language (pending approved brand material), and the rules to protect, after the repository was repurposed from a React component library template.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -31,7 +32,7 @@ This file has two jobs:
 
 ⚠️ **Pending:** none of the brand's visual expression is approved yet ([PRD.md](PRD.md), "Brand inputs needed"). Each part below is written once the approved material arrives. Until then, agents and people don't invent it.
 
-- **Brand expression:** the character of the Archie Labs brand in deliverables. ⚠️ Pending, along with its relationship to the Archie brand.
+- **Brand expression:** the character of the Archie Labs brand in deliverables. Archie Labs has its own identity, separate from Archie's. ⚠️ Pending: its assets are to be created.
 - **Color usage:** roles (background, text, accent, data) and approved combinations. Values in `foundations/colors.json`.
 - **Typography:** typefaces, the hierarchy and how each level is used. Values in `foundations/typography.json`.
 - **Composition:** grids, alignment, white space and density. Values in `foundations/layout.json` and `foundations/spacing.json`; rules in `guidelines/composition.md`.
@@ -73,11 +74,9 @@ This file has two jobs:
 
 ### Brand names are never interchangeable
 
-**Rule:** Archie, Archie Core and Archie Labs are three different products and are always written as such. A deliverable about Archie Labs never calls it "Archie", and the reverse.
+**Rule:** Archie, Archie Core and Archie Labs are three different products and are always written as such. A deliverable about Archie Labs never calls it "Archie", and the reverse. The name is always "Archie Labs": two words, both capitalized. Never "ArchieLabs", "Archie labs" or "Archie-Labs". Lowercase identifiers that readers never see (`archielabs` in file and folder names) are fine.
 
 **Why:** Archie is the AI app builder, Archie Core its backend-only tier, and Archie Labs the professional services arm. Mixing them up confuses clients about what they're buying.
-
-⚠️ **Assumption:** the name is written "Archie Labs", two words. Whether "ArchieLabs" is ever correct is an open question in [PRD.md](PRD.md).
 
 ### Templates never set what the foundations define
 

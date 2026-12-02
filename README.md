@@ -14,11 +14,11 @@ It's not a web application or a UI component library, and it's more than a folde
 - **Documents:** Word, portrait US Letter, from a native `.dotx` template.
 - **PDF:** exported from either, the main way deliverables are shared.
 
-All of them are editable, and they open in Google Slides and Google Docs too. Content types (proposals, reports, case studies and more) come after the MVP ([PRD.md](PRD.md), "Supported deliverables").
+All of them are editable, and they open in Google Slides and Google Docs too. The system is built first for five client deliverables: pitch decks, capabilities decks, project specifications, roadmaps and client proposals ([PRD.md](PRD.md), "Content types").
 
 ## Using it
 
-**To request a deliverable (consumers):** you'll ask Claude in the Archie team workspace, in plain words. For example: "Create a professional client proposal from these meeting notes using the Archie Labs document standards." You supply the content, the goal and the audience, review the result, and send it yourself. ⚠️ Not available yet: the channels and onboarding steps come with the MVP.
+**To request a deliverable (consumers):** you'll ask Claude on claude.ai, in the Archie team workspace, in plain words. For example: "Create a professional client proposal from these meeting notes using the Archie Labs document standards." You supply the content, the goal and the audience, review the result, and send it yourself. ⚠️ Not available yet: the channels and onboarding steps come with the MVP.
 
 **To work by hand:** you'll start from the PowerPoint and Word templates. ⚠️ Not available yet.
 

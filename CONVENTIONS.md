@@ -2,7 +2,8 @@
 Created: Nov 09, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Rewritten for the brand and communications system: added file naming and organization, measurement units, formats, output and maintenance; versioning now tracks the system through the changelog and tags, with no npm package; spec writing now covers PRD.md and each format's SPEC.md. Why: the repository was repurposed from a React component library template.
+Latest update: Named the approvers in "Maintenance": both Julio Caunedo and Albert Santalo approve every change to brand standards.
+Recent updates: Rewritten for the brand and communications system: added file naming and organization, measurement units, formats, output and maintenance; versioning now tracks the system through the changelog and tags, with no npm package; spec writing now covers PRD.md and each format's SPEC.md. Why: the repository was repurposed from a React component library template.
 Scope: how this repository's work is named, organized, measured, branched, committed, versioned and traced, and how its specs are written.
 Purpose: keep the team's workflow and writing rules in the repository, so they're the same for every person, machine and AI agent.
 -->
@@ -88,7 +89,7 @@ Below 1.0.0, any change may still break. 1.0.0 is the first release with approve
 
 ## Maintenance
 
-- **Brand standards change by pull request,** approved by the brand approver ([PRD.md](PRD.md), "Governance and ownership").
+- **Brand standards change by pull request,** approved by both Julio Caunedo and Albert Santalo ([PRD.md](PRD.md), "Governance and ownership").
 - **After a foundations change,** update the templates to match, run the checks on the approved examples, and rebuild the packages.
 - **A decision someone might reopen** gets an entry in [DECISIONS.md](DECISIONS.md).
 

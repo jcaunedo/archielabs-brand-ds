@@ -16,9 +16,11 @@ It's here so people and AI agents can tell an intentional decision from an incon
 
 **Rationale:** the requirements call for native, editable files whose masters, layouts and styles survive generation and editing. A tool that fills an existing template keeps the design in a file the maintainer can edit.
 
-**Alternatives:** PptxGenJS, which builds decks from code but can't open an existing template, so the design would live in code instead. Relying on Claude's built-in PowerPoint and Word skills in claude.ai, still to be evaluated.
+**Alternatives:** PptxGenJS, which builds decks from code but can't open an existing template, so the design would live in code instead. Relying on Claude's built-in PowerPoint and Word skills in claude.ai, still to be evaluated. Editing the template's XML directly (unpack, edit, zip), the way claude.ai's built-in PowerPoint skill fills templates: kept as the fallback for documents if python-docx isn't available in claude.ai's sandbox.
 
-**References:** [ARCHITECTURE.md](ARCHITECTURE.md), "Technical recommendations".
+**Evidence so far:** a local run confirmed that both libraries fill `.potx` and `.dotx` templates once the content type is swapped on opening, and keep masters, layouts, sizes and styles. The claude.ai run is still to come ([ARCHITECTURE.md](ARCHITECTURE.md), "Technology check").
+
+**References:** [ARCHITECTURE.md](ARCHITECTURE.md), "Technical recommendations" and "Technology check".
 
 **Status:** Proposed
 

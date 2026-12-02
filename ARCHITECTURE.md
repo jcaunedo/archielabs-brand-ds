@@ -2,7 +2,7 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Channels settled: consumers use claude.ai, so a skill's package must carry everything it needs and its code must run in claude.ai's environment; added that to the technology check. Why: the team works on claude.ai, not in Claude Code.
+Latest update: Added "Technology check" with its first results: python-pptx and python-docx fill .potx and .dotx templates once the content type is swapped on opening, and keep masters, layouts, sizes and styles. Also what claude.ai's sandbox provides according to its built-in skills, and what's still to prove. Earlier today: channels settled: consumers use claude.ai, so a skill's package must carry everything it needs and its code must run in claude.ai's environment. Why: the team works on claude.ai, not in Claude Code.
 Recent updates: Rewritten for the brand and communications system: the repository's structure, how its parts work together, distribution, and the technical recommendations. Why: the repository was repurposed from a React component library template (DECISIONS.md).
 Scope: how this repository is organized and how its parts (foundations, guidelines, deliverable modules, skills, validation, distribution) work together.
 Purpose: let anyone, person or agent, find where a thing lives and what it depends on, and add a format or content type without restructuring the repository.
@@ -113,3 +113,29 @@ A brand change follows the same path: the token changes in `foundations/`, the t
 3. A PDF export matches its source, with fonts embedded.
 4. The brand fonts can be embedded under their licenses.
 5. The generator, checks and rendering run inside claude.ai's code execution environment, from a packaged skill, with only what the package and that environment provide.
+
+## Technology check
+
+**In progress.** The local part ran on Dec 02, 2026. The claude.ai part waits on a test package being run there. Each result here is either confirmed by a run or taken from documentation, and says which.
+
+**Confirmed by a local run** (python-pptx 1.0.2 and python-docx 1.2.0, on stand-in templates with no brand):
+
+- Neither library opens a `.potx` or `.dotx` directly: both reject the template's content type. Swapping the content type in memory when the file is opened fixes it, and the template file stays untouched.
+- A deck filled this way keeps every master and layout, in the same order, and the 13.333 × 7.5 in slide size. Its slides carry no raw color, font or position.
+- A document filled this way keeps portrait US Letter and uses only the template's styles, with no direct formatting. python-docx refuses a style the template doesn't define, so a generator can't invent one.
+- A table of contents goes in as a field marked to update. Its entries appear only once Word or LibreOffice updates the field (point 2, still to check).
+
+**From the documentation of claude.ai's built-in PowerPoint and Word skills** (describes the sandbox, not yet confirmed by a run):
+
+- Preinstalled: python-pptx, lxml, defusedxml, Pillow, LibreOffice, Poppler, pandoc, and Node with pptxgenjs and docx. python-docx isn't listed.
+- LibreOffice there needs a wrapper script: run directly, it hangs.
+- LibreOffice uses a substitute for any font it doesn't have, so a rendering for visual review is only right if the brand fonts travel in the package and are installed first.
+- The built-in skills send a request for a deck or document that names no file format to claude.ai's Slides and Docs artifact types. Our skills' descriptions must say they make Archie Labs PowerPoint and Word files, so that requests reach them.
+
+**Still to prove:**
+
+- **On claude.ai (points 3 and 5):** a throwaway test package, kept outside the repository, checks what imports without installing anything, whether LibreOffice renders there, and whether a packaged open-license font is installed, used and embedded in the PDF. It also checks whether the table of contents gets filled.
+- **In PowerPoint, Word and Google Slides (points 1 and 2):** the generated deck opens without repair prompts and imports into Google Slides at 16:9; Word opens the document and updates its table of contents.
+- **Point 4** waits on the choice of brand typefaces.
+
+⚠️ **Gap:** the maintainer's machine has Word but neither PowerPoint nor LibreOffice. Building the `.potx` natively ("Template first") needs PowerPoint.

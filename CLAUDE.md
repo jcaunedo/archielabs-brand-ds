@@ -1,12 +1,12 @@
 # Archie Labs Brand & Communications System
 
-An AI-ready brand and communications design system for Archie Labs. It turns approved design standards into consistent, editable, branded business deliverables: PowerPoint presentations, Word documents and PDFs.
+An AI-ready brand and communications design system for Archie Labs. It turns approved design standards into consistent, editable, branded business deliverables, made on claude.ai: Claude Slides decks, Claude Docs documents, and their PowerPoint, Word and PDF exports.
 
 This repository is **not** a web application, a product UI design system or a component library. Don't bring in web conventions (React, CSS, Tailwind, pixels, breakpoints, components) or conventions from other repositories unless this file or [PRD.md](PRD.md) asks for them.
 
 ## Status
 
-Defined, not built. [PRD.md](PRD.md) is written. The brand foundations aren't approved yet, and no templates, generators or skills exist. Until they do, don't generate a deliverable as if the system were complete: say what's missing ([PRD.md](PRD.md), "Brand inputs needed").
+Defined, not built. [PRD.md](PRD.md) is written. The brand foundations aren't approved yet, and no design system, skills or checks exist. Until they do, don't generate a deliverable as if the system were complete: say what's missing ([PRD.md](PRD.md), "Brand inputs needed").
 
 ## Project
 
@@ -14,9 +14,9 @@ Defined, not built. [PRD.md](PRD.md) is written. The brand foundations aren't ap
 | --- | --- |
 | Product | Archie Labs, Archie's professional services arm: custom builds and consulting. Not Archie (the app builder) or Archie Core (its backend-only tier) |
 | Core deliverables | Pitch deck, capabilities deck, project specifications, roadmap, client proposal, generated on claude.ai ([PRD.md](PRD.md), "Content types") |
-| Formats | Presentations: PowerPoint, 16:9. Documents: Word, US Letter. PDF: exported from either, the main way deliverables are shared |
+| Formats | Presentations: Claude Slides, 16:9, styled by the Archie Labs Design System. Documents: Claude Docs, brand-light. PDF: exported from either, the main way deliverables are shared |
 | Users | Consumers request deliverables. The maintainer keeps the standards ([PRD.md](PRD.md), "Who it serves") |
-| Figma | ⚠️ Not set. Add the brand file's name and `fileKey` if the brand is kept in Figma |
+| Figma | `archielabs-brand.ds` (`fileKey` `QPbgTQK6WYk8UcJccYuYXo`): where the brand is designed. Its `primitives` collection was copied from `archielabs.ds` (`w8YHn6HqwgvKEyFOYkDFmW`); none of it is an approved Archie Labs value yet |
 | Work tracking | ⚠️ Not set ([CONVENTIONS.md](CONVENTIONS.md), "IDs") |
 
 ## Where things are
@@ -41,8 +41,8 @@ When asked for a presentation, document or PDF, follow the workflow in [PRD.md](
 3. **Apply the brand foundations** without being asked. The requester never has to specify fonts, colors, margins or layouts.
 4. **Handle missing information:** ask for required inputs, or leave a visible placeholder. Never invent client names, results, metrics, quotes, prices, dates, team members or commitments.
 5. **Agree the outline** before generating anything longer than a few slides or pages.
-6. **Select templates and layouts** by what each piece of content has to communicate.
-7. **Generate** a native, editable file from the approved template, into `output/`.
+6. **Select slide patterns and sections** by what each piece of content has to communicate.
+7. **Generate** the deck as a Claude Slides deck with the Archie Labs Design System, or the document as a Claude Doc.
 8. **Validate:** render and look at every page where rendering is available, run the checks, fix what fails.
 9. **Hand over** the file, and list placeholders and anything unconfirmed. Never send a deliverable outside Archie Labs.
 
@@ -54,13 +54,13 @@ Never write contract or legal terms: a statement of work uses only approved clau
 - **One source of truth.** A value lives in `foundations/`, a rule in one guideline or SPEC.md. Everything else refers to it by name.
 - **Names:** Archie, Archie Core and Archie Labs are three different things and are never used interchangeably. Competitors are described accurately and fairly: the critique is about the approach, never the company.
 - **No client content in the repository.** Examples and tests use made-up data. Generated deliverables go to `output/`, which Git ignores.
-- **Specifications before implementation.** Don't build a template, generator or skill before its specification exists. Don't add a dependency, a directory or infrastructure without a defined responsibility.
+- **Specifications before implementation.** Don't build a design system change, recipe or skill before its specification exists. Don't add a dependency, a directory or infrastructure without a defined responsibility.
 - **Deterministic checks first.** Don't leave to AI judgment what a program can check.
 
 ## Keeping the docs current
 
 - **A change that settles or changes what the system does** (a format rule, a workflow step, what agents may do, scope, ownership) updates [PRD.md](PRD.md), or the format's SPEC.md for a format rule, in the same change. Mark it `✅ **Resolved:**`, close the open question it answers, and rewrite the header's update lines ([CONVENTIONS.md](CONVENTIONS.md), "Spec writing"). Say which file you updated.
-- **A change to a brand standard, template, skill or check** gets a [CHANGELOG.md](CHANGELOG.md) entry under "Unreleased".
+- **A change to a brand standard, the design system, a skill or a check** gets a [CHANGELOG.md](CHANGELOG.md) entry under "Unreleased".
 - **A decision someone could reopen** (an alternative turned down, a change of direction, a trade-off) gets an entry in [DECISIONS.md](DECISIONS.md), following its format.
 - **A fragile rule** a later edit could undo goes in [DESIGN.md](DESIGN.md), with what it protects.
 - **A change to the structure or to how parts connect** updates [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -68,4 +68,4 @@ Never write contract or legal terms: a statement of work uses only approved clau
 
 ## Commands
 
-None yet. The generators, checks and packaging scripts add their commands here when they land ([ARCHITECTURE.md](ARCHITECTURE.md), "Technical recommendations").
+None yet. The publishing, packaging and check scripts add their commands here when they land ([ARCHITECTURE.md](ARCHITECTURE.md), "Technical recommendations").

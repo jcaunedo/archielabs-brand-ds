@@ -2,7 +2,7 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Archie Labs has its own brand identity, and the name is always written "Archie Labs": the brand-name rule now says so, and the assumption about the spelling is closed. The brand assets are pending, to be created.
+Latest update: Moved the rules to Claude Slides and Docs: 16:9 is checked in the deck's files and Figma frames; the US Letter rule is suspended while documents are Claude Docs; "Templates never set what the foundations define" became "Decks never set what the design system defines". Why: the PRD moved deliverables to Claude Slides and Docs. Earlier today: archie Labs has its own brand identity, and the name is always written "Archie Labs": the brand-name rule now says so, and the assumption about the spelling is closed. The brand assets are pending, to be created.
 Recent updates: Rewritten for the brand and communications system: design principles, the design language (pending approved brand material), and the rules to protect, after the repository was repurposed from a React component library template.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
@@ -13,7 +13,7 @@ Purpose: say how Archie Labs deliverables should look and feel, and keep hard-wo
 This file has two jobs:
 
 1. **The design language:** the principles and the overall expression of the Archie Labs brand in deliverables. It points to `foundations/`, `guidelines/` and each format's SPEC.md for values and details, and never repeats them.
-2. **Rules to protect:** design rules that took real decisions to land on, and that a later edit, a template resync or an agent's "improvement" could quietly undo.
+2. **Rules to protect:** design rules that took real decisions to land on, and that a later edit, a design system resync or an agent's "improvement" could quietly undo.
 
 **Add an entry under "Rules to protect"** when a rule could plausibly be changed back by someone who doesn't know why it exists, or when two parts of the system must change together in a way that isn't obvious from either one. Each entry says what the rule is, why it exists, and how to apply or check it. What the system does in general belongs in [PRD.md](PRD.md); the history behind a decision belongs in [DECISIONS.md](DECISIONS.md).
 
@@ -33,9 +33,9 @@ This file has two jobs:
 ⚠️ **Pending:** none of the brand's visual expression is approved yet ([PRD.md](PRD.md), "Brand inputs needed"). Each part below is written once the approved material arrives. Until then, agents and people don't invent it.
 
 - **Brand expression:** the character of the Archie Labs brand in deliverables. Archie Labs has its own identity, separate from Archie's. ⚠️ Pending: its assets are to be created.
-- **Color usage:** roles (background, text, accent, data) and approved combinations. Values in `foundations/colors.json`.
-- **Typography:** typefaces, the hierarchy and how each level is used. Values in `foundations/typography.json`.
-- **Composition:** grids, alignment, white space and density. Values in `foundations/layout.json` and `foundations/spacing.json`; rules in `guidelines/composition.md`.
+- **Color usage:** roles (background, text, accent, data) and approved combinations. Values in `foundations/tokens.json`.
+- **Typography:** typefaces, the hierarchy and how each level is used. Values in `foundations/tokens.json`.
+- **Composition:** grids, alignment, white space and density. Values in `foundations/tokens.json`; rules in `guidelines/composition.md`.
 - **Imagery, icons and graphic elements:** `guidelines/imagery.md` and `guidelines/visual-identity.md`.
 - **Data visualization:** `guidelines/data-visualization.md`.
 - **Voice and tone:** `guidelines/voice-and-tone.md`.
@@ -46,15 +46,15 @@ This file has two jobs:
 
 ### One slide size: 16:9
 
-**Rule:** every presentation template, layout and example is 16:9 widescreen. No 4:3 or custom sizes.
+**Rule:** every deck, slide pattern and example is 16:9 widescreen. No 4:3 or custom sizes.
 
 **Why:** 16:9 is the standard both PowerPoint and Google Slides start with. Designing once for it means a deck looks the same in either tool, and doesn't reflow when it moves between them ([PRD.md](PRD.md), "Formats").
 
-**Check:** the `.potx` slide size is PowerPoint's Widescreen (13.333 × 7.5 in). Google Slides' default widescreen (10 × 5.625 in) has the same ratio, so a deck imported there keeps its layout.
+**Check:** a Claude Slides deck's `project/deck.json` has no `"size"` key (`"4:3"` is the only other value it takes), and its slides are on the 1920 × 1080 px canvas. Figma slide frames are 1920 × 1080 too. A `.pptx` export is PowerPoint's Widescreen (13.333 × 7.5 in), and Google Slides' default widescreen (10 × 5.625 in) has the same ratio, so a deck imported there keeps its layout.
 
 ### One document page size: portrait US Letter
 
-**Rule:** every document template, style and example is laid out for portrait US Letter (8.5 × 11 in). No A4.
+~~**Rule:** every document template, style and example is laid out for portrait US Letter (8.5 × 11 in). No A4.~~ Suspended while documents are Claude Docs, which set no page size ([PRD.md](PRD.md), "Formats"). It applies again if documents move to Word templates.
 
 **Why:** a single page size keeps one set of document layouts, styles and PDF exports ([PRD.md](PRD.md), "Formats").
 
@@ -78,8 +78,10 @@ This file has two jobs:
 
 **Why:** Archie is the AI app builder, Archie Core its backend-only tier, and Archie Labs the professional services arm. Mixing them up confuses clients about what they're buying.
 
-### Templates never set what the foundations define
+### Decks never set what the design system defines
 
-**Rule:** templates use the theme's colors and fonts and the template's styles. A generator never sets a raw color, font or position the template doesn't define.
+**Rule:** a deck takes its colors, fonts and assets from the Archie Labs Design System: its tokens as CSS variables, its font files or Google Fonts, its uploaded logos. A slide never writes a raw hex color, a font or an image the design system doesn't define.
 
-**Why:** values set outside the theme and styles don't change when a token changes, so a brand change would leave old values behind in every deck and document that used them.
+**Why:** a value written into a slide doesn't change when the design system changes, so a brand change would leave old values behind in every deck that used them. A value a little off also looks plausible, so nobody notices.
+
+**Check:** every hex color in a deck's `project/deck.css` and slide files is a value of a token in the design system's `tokens.json`, and every font is one the design system lists.

@@ -2,7 +2,7 @@
 Created: Nov 09, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Named the approvers in "Maintenance": both Julio Caunedo and Albert Santalo approve every change to brand standards.
+Latest update: Flagged the units as open (the design system reads pixels), dropped template naming, and moved examples, versioning and maintenance to the design system and Claude Slides and Docs. Why: the PRD moved deliverables to Claude Slides and Docs. Earlier today: "Maintenance" now ends a foundations change by republishing the brand guide. Earlier today: named the approvers in "Maintenance": both Julio Caunedo and Albert Santalo approve every change to brand standards.
 Recent updates: Rewritten for the brand and communications system: added file naming and organization, measurement units, formats, output and maintenance; versioning now tracks the system through the changelog and tags, with no npm package; spec writing now covers PRD.md and each format's SPEC.md. Why: the repository was repurposed from a React component library template.
 Scope: how this repository's work is named, organized, measured, branched, committed, versioned and traced, and how its specs are written.
 Purpose: keep the team's workflow and writing rules in the repository, so they're the same for every person, machine and AI agent.
@@ -18,9 +18,10 @@ How we name, organize, measure, version and trace work in this repository, and h
 - **A folder only with a job.** Create a folder when its first real content arrives, and give it a defined responsibility in [ARCHITECTURE.md](ARCHITECTURE.md). No empty placeholder folders.
 - **One home per thing.** A value lives in `foundations/`, a rule that needs judgment in `guidelines/`, a format rule in its `SPEC.md`. Elsewhere, refer to it by its name or link to it.
 - **Assets:** `archielabs-<element>-<variant>.<ext>`, for example `archielabs-logo-full-dark.svg`. Keep the source file and the formats Office needs (SVG and PNG).
-- **Templates:** `archielabs-<format>-template.<ext>`, for example `archielabs-presentation-template.potx`.
 
 ## Units
+
+⚠️ **Decision needed:** these units assume format-agnostic tokens in points. The Archie Labs Design System, which styles every deck, reads only its own token list in pixels on a 1920 × 1080 canvas (2 px per point). Which way the foundations go is open ([PRD.md](PRD.md), "Design requirements"); this section changes with it. Figma slide frames are 1920 × 1080 either way.
 
 - **Never pixels.** Tokens are format-agnostic and never depend on web or CSS concepts.
 - **Type:** points (pt).
@@ -33,12 +34,12 @@ How we name, organize, measure, version and trace work in this repository, and h
 
 - **Markdown** for everything people and agents read: specs, guidelines, skills.
 - **JSON in the W3C Design Tokens format** for machine-readable brand values.
-- **Native Office files** for templates (`.potx`, `.dotx`) and approved examples (`.pptx`, `.docx`, plus their PDF).
+- **Approved examples:** the deck's or doc's link, plus its PDF export, in the format module's `examples/` folder.
 
 ## Output
 
 - **Generated deliverables go to `output/`,** which Git ignores. They're never committed, because they may hold client content.
-- **Approved examples and templates are committed,** in their format module's `examples/` and `templates/` folders, and use made-up data only.
+- **Approved examples are committed** (link and PDF export), in their format module's `examples/` folder, and use made-up data only.
 - **Generated file names:** `<yyyy-mm-dd>-<topic>-<type>.<ext>`, for example `2026-12-02-capabilities-presentation.pptx`.
 
 ## Branches
@@ -47,7 +48,7 @@ One branch per unit of work, named by type:
 
 | Prefix    | For                                                                  |
 | --------- | -------------------------------------------------------------------- |
-| `feat/`   | A new template, layout, skill, check or format                       |
+| `feat/`   | A new slide pattern, recipe, skill, check or format                  |
 | `fix/`    | A bug or a visual correction                                         |
 | `design/` | A change to brand standards: foundations, guidelines, design language |
 | `docs/`   | Specs, documentation, conventions                                    |
@@ -75,22 +76,22 @@ Examples:
 
 The system has one version, in SemVer, recorded in [CHANGELOG.md](CHANGELOG.md):
 
-- **Patch:** a fix that doesn't change a standard: a template bug, a broken check, a typo in a guideline.
-- **Minor:** something new that doesn't break what exists: a layout, a template, a skill, a token, a format, a content type.
+- **Patch:** a fix that doesn't change a standard: a slide pattern bug, a broken check, a typo in a guideline.
+- **Minor:** something new that doesn't break what exists: a slide pattern, a recipe, a skill, a token, a format, a content type.
 - **Major:** a change that breaks existing deliverables or packages: a token or layout renamed or removed, a changed slide or page size, a changed brand standard.
 
 Below 1.0.0, any change may still break. 1.0.0 is the first release with approved foundations and the MVP complete ([PRD.md](PRD.md), "MVP scope").
 
 ## Releases and tags
 
-- **Changelog first.** Every change to a standard, template, skill or check adds a line under "Unreleased" in [CHANGELOG.md](CHANGELOG.md), in the same change.
+- **Changelog first.** Every change to a standard, the design system, a skill or a check adds a line under "Unreleased" in [CHANGELOG.md](CHANGELOG.md), in the same change.
 - **A release** moves "Unreleased" under a new version heading with the date, commits it, and tags it `vX.Y.Z`.
-- **Packages and templates** built for distribution carry the version they were built from.
+- **Packages and the published design system** carry the version they were built from.
 
 ## Maintenance
 
 - **Brand standards change by pull request,** approved by both Julio Caunedo and Albert Santalo ([PRD.md](PRD.md), "Governance and ownership").
-- **After a foundations change,** update the templates to match, run the checks on the approved examples, and rebuild the packages.
+- **After a foundations change,** republish the Archie Labs Design System, run the checks on the approved examples, and rebuild the packages.
 - **A decision someone might reopen** gets an entry in [DECISIONS.md](DECISIONS.md).
 
 ## Spec writing

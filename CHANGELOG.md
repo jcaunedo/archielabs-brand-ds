@@ -11,6 +11,11 @@ Meaningful changes to the Archie Labs Brand & Communications System: brand stand
 - The [project brief](documents/project-brief.md) for leadership.
 - Format rules: 16:9 presentations, portrait US Letter documents, PDF as the main way deliverables are shared.
 - Brand identity: Archie Labs has its own, separate from Archie's. The name is always written "Archie Labs".
+- The brand guide in the MVP: a claude.ai artifact, generated from the repository, where people see the brand.
+
+### Changed
+
+- Deliverables are made on claude.ai: decks as Claude Slides styled by the Archie Labs Design System, documents as Claude Docs with less of the brand. No PowerPoint or Word templates for now. The brand guide is the Design System artifact.
 
 ### Removed
 

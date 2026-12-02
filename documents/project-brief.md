@@ -2,7 +2,7 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Removed the ✅ resolved tags; the notes keep their text. Earlier today: recorded why the first examples are a pitch deck and a client proposal: they communicate value, present business opportunities and turn prospects into clients, the system's first objective. Earlier today: set the five core deliverables (pitch deck, capabilities deck, project specifications, roadmap, client proposal), generated on claude.ai under the system's guidance; the MVP examples are a pitch deck and a client proposal. Earlier today: settled ownership: Julio Caunedo maintains the system, and Julio Caunedo and Albert Santalo both approve every change to the brand and its rules and every new deliverable type. Earlier today: settled where agents run: the team, leadership included, uses Claude on claude.ai in the Archie team workspace; Claude Code is only for maintaining the system. Earlier today: Archie Labs has its own brand identity, separate from Archie's, and the name is always written "Archie Labs". Its brand assets don't exist yet: they're pending, to be created. Earlier today: aligned with PRD.md, now the full specification: the repository question is settled (repurposed as the system's source), the plan follows the PRD's roadmap, and the MVP templates are PowerPoint and Word. Earlier today: settled formats: the requester picks the format for each deliverable, presentations use the standard 16:9 size of PowerPoint and Google Slides as the system's default format, documents use portrait US Letter, and PDF is the main way deliverables are shared. Allowed client information with AI agents for now, until the company sets a written policy. Named Albert Santalo as the owner of the approved statement-of-work clauses. Why: one set of layouts then works in every tool, and a PDF looks the same wherever it's opened.
+Latest update: Deliverables are now made on claude.ai: decks as Claude Slides styled by the Archie Labs Design System, documents as Claude Docs with less of the brand, and no PowerPoint or Word templates for now. The brand is designed in Figma, and the plan has a platform check in place of the technology check. Earlier today: the brand guide is now part of the first version: a claude.ai artifact where people see the brand, published once the foundations are approved. Earlier today: removed the ✅ resolved tags; the notes keep their text. Earlier today: recorded why the first examples are a pitch deck and a client proposal: they communicate value, present business opportunities and turn prospects into clients, the system's first objective. Earlier today: set the five core deliverables (pitch deck, capabilities deck, project specifications, roadmap, client proposal), generated on claude.ai under the system's guidance; the MVP examples are a pitch deck and a client proposal. Earlier today: settled ownership: Julio Caunedo maintains the system, and Julio Caunedo and Albert Santalo both approve every change to the brand and its rules and every new deliverable type. Earlier today: settled where agents run: the team, leadership included, uses Claude on claude.ai in the Archie team workspace; Claude Code is only for maintaining the system. Earlier today: Archie Labs has its own brand identity, separate from Archie's, and the name is always written "Archie Labs". Its brand assets don't exist yet: they're pending, to be created. Earlier today: aligned with PRD.md, now the full specification: the repository question is settled (repurposed as the system's source), the plan follows the PRD's roadmap, and the MVP templates are PowerPoint and Word. Earlier today: settled formats: the requester picks the format for each deliverable, presentations use the standard 16:9 size of PowerPoint and Google Slides as the system's default format, documents use portrait US Letter, and PDF is the main way deliverables are shared. Allowed client information with AI agents for now, until the company sets a written policy. Named Albert Santalo as the owner of the approved statement-of-work clauses. Why: one set of layouts then works in every tool, and a PDF looks the same wherever it's opened.
 Recent updates: Created the brief: the system's purpose, principles, contents, deliverable types, how a deliverable gets made, what agents may do, the plan and the open decisions.
 Scope: the whole project: what the Archie Labs Brand & Communications System is, who it serves, what it contains, how people and AI agents use it, and the plan to build it.
 Purpose: give leadership, the team and the AI agents that work with them one agreed definition of the project before anything is built, so its scope and direction aren't reopened with each deliverable.
@@ -36,7 +36,7 @@ Without a shared system, each deliverable's look, structure and quality depend o
 | Used by | Designers and developers | Everyone at Archie Labs, and AI agents |
 | Building blocks | Buttons, inputs, cards | Slide layouts, document sections, tables, charts, diagrams |
 | Rules cover | How the interface looks and behaves | How we look, sound, structure an argument and present evidence |
-| Delivered as | Code components | Rules agents read, templates people use, and a reference both browse |
+| Delivered as | Code components | Rules agents read, and a design system on claude.ai that people browse and every deck is styled with |
 
 ## Principles
 
@@ -52,7 +52,7 @@ Without a shared system, each deliverable's look, structure and quality depend o
 - **People who request and write deliverables:** consultants, delivery and project leads, business development and leadership. They don't need design skills to get a correct result.
 - **AI agents** that draft deliverables with them: Claude on claude.ai for the team, Claude Code for maintaining the system.
 - **The readers of those deliverables:** clients, prospects, partners and Archie leadership. The system serves them in the end: clear, credible, consistent work.
-- **Julio Caunedo, the designer who maintains the system,** who keeps the standards, templates and skills, and every output in step.
+- **Julio Caunedo, the designer who maintains the system,** who keeps the standards, the design system and skills, and every output in step.
 
 Julio Caunedo and Albert Santalo approve the system together. Every change to the brand and its rules, and every new deliverable type, needs both of them to approve it.
 
@@ -69,7 +69,7 @@ Julio Caunedo and Albert Santalo approve the system together. Every change to th
 3. **Building blocks.** The parts every deliverable is made from: slide layouts (title, agenda, section, key message, comparison, data, timeline, team, pricing, closing) and document sections (cover, executive summary, scope, timeline, pricing table, assumptions, sign-off). Plus tables, charts and diagrams. Each one says when to use it, what it holds, how much content fits, and shows a good and a bad example.
 4. **Deliverable recipes.** One per type of deliverable: its purpose and audience, the inputs it needs, its sections in order, which are required and which optional, its length, and the building blocks it uses.
 5. **Agent instructions and a quality check.** How an agent takes a request, asks for missing inputs, proposes the outline and produces the deliverable. Then a checklist the agent runs on its own work, and a person can run too: brand, structure, names, facts.
-6. **Ready-to-use templates.** Presentation and document templates generated from the foundations, for people who work by hand in their usual tools.
+6. **The Archie Labs Design System.** The foundations, assets and approved examples published on claude.ai: the brand guide people browse, and the design system every deck is built with.
 
 ## Deliverables it covers
 
@@ -89,17 +89,17 @@ Others come later, as the need shows: statements of work, findings and status re
 
 ## Formats
 
-The requester chooses the format for each deliverable. The system supports them all from one set of foundations and building blocks:
+Deliverables are made on claude.ai, where the team works:
 
-- **Presentations:** PowerPoint, Google Slides, or Claude's Slides.
-- **Documents:** Word, Google Docs, or Claude's Docs.
-- **PDF:** the main way a deliverable is shared. Any of the formats above can export to it.
+- **Presentations:** Claude Slides decks, styled by the Archie Labs Design System. They export to PowerPoint and PDF, and open in Google Slides.
+- **Documents:** Claude Docs. They export to Word and PDF, and copy to Google Docs.
+- **PDF:** the main way a deliverable is shared.
 
-ℹ️ The MVP produces PowerPoint and Word files, which open in Google Slides and Google Docs too. Native Google files and Claude's Slides and Docs come later ([PRD.md](../PRD.md), "Future capabilities").
+For now there are no PowerPoint or Word templates of our own. They may come later ([PRD.md](../PRD.md), "Future capabilities").
 
-**Presentations use the standard 16:9 widescreen size** that PowerPoint and Google Slides both start with. Slide layouts are designed once for 16:9, so a deck looks the same whichever tool made it, and moving it from one tool to another doesn't reflow the slides. No other slide size is supported. 16:9 is the modern standard for presentations and the system's default format.
+**Presentations use the standard 16:9 widescreen size** that Claude Slides, PowerPoint and Google Slides all start with. Slide layouts are designed once for 16:9, so a deck looks the same whichever tool made it, and moving it from one tool to another doesn't reflow the slides. No other slide size is supported. 16:9 is the modern standard for presentations and the system's default format.
 
-**Documents use portrait US Letter.** Proposals, statements of work, reports and every other document are laid out for Letter in Word and Google Docs, so they print and read like a normal document. A4 isn't supported.
+**Documents carry less of the brand, for now.** Claude Docs can't take a design system: fonts come from its own list, text colors from five set colors, and there's no page design. Documents follow the Archie Labs structure, voice and content rules, with the closest fonts and no brand colors, until Docs can take a brand.
 
 **Every deliverable is designed to work as a PDF,** because that's how most of them are read:
 
@@ -117,7 +117,7 @@ The requester chooses the format for each deliverable. The system supports them 
 5. **Check.** The agent runs the quality check and fixes what fails. Anything it couldn't confirm is left as a visible placeholder, never filled with a guess.
 6. **Review and send.** The requester reviews the deliverable, asks for changes and sends it. The agent never sends anything outside the company.
 
-People who work by hand follow the same path with the templates and recipes, and can run the same quality check.
+People who work by hand follow the same path with the recipes, and can run the same quality check.
 
 ## What AI agents may and may not do
 
@@ -134,7 +134,7 @@ Albert Santalo provides and keeps the approved clauses for statements of work. A
 
 Client information may be used with AI agents to make deliverables, for now. It's an interim rule: it holds until the company sets a written policy on client information and AI tools, and this brief changes to follow that policy.
 
-Whatever that policy says, the system itself never stores client content: no client names, data or documents in its rules, recipes, templates or examples. Its examples use made-up data. Client information goes into a deliverable, never into the system.
+Whatever that policy says, the system itself never stores client content: no client names, data or documents in its rules, recipes, design system or examples. Its examples use made-up data. Client information goes into a deliverable, never into the system.
 
 ## Where it lives
 
@@ -142,20 +142,20 @@ Whatever that policy says, the system itself never stores client content: no cli
 
   The repository, which started from a React component library template, is repurposed as the system's source. The web tooling is removed, since no web or interactive deliverables are in scope. How it's organized is in [ARCHITECTURE.md](../ARCHITECTURE.md).
 
-- **Reference:** a browsable brand site for people, generated from the source. Claude's Design System artifact type is a candidate: it's a reference agents read, and Claude's Slides and Design types build on it directly.
+- **Design:** the brand is designed in Figma, and its approved values and assets come into the source from there.
+- **Reference and styling:** the Archie Labs Design System, part of the first version: a claude.ai artifact shared in the team workspace, showing the colors, typefaces, logos, assets and approved examples. It's published from the source and never edited by hand. Set as the default design system, it styles every Claude Slides deck.
 - **Agents:** the system's skills shared with the Archie team workspace on claude.ai, where the team already works, so anyone can ask for a deliverable without opening this repository.
 
   The team, leadership included, works on claude.ai, so that's where the system reaches them. Claude Code is only for maintaining the system.
 
-- **Templates:** a PowerPoint master and a Word template, built from the same tokens. They open in Google Slides and Google Docs too; native Google templates come later.
 
 ## Plan
 
 1. **Specifications and setup.** The PRD, the core documentation, and the repository set up for its purpose.
-2. **Brand foundations.** The brand assets created and approved, then written as tokens and guidelines.
-3. **Technology check.** The candidate generation tools tested against the requirements before one is chosen.
-4. **Presentations.** The specification, a master template, an approved example, the skill that makes decks, and its checks.
-5. **Documents.** The same for Word.
+2. **Brand foundations.** The brand assets created and approved in Figma, then written as tokens and guidelines, and published as the Archie Labs Design System.
+3. **Platform check.** What Claude Slides, Claude Docs and the design system can and can't do: the design system as everyone's default, and the quality of PowerPoint, Word and PDF exports.
+4. **Presentations.** The specification, an approved example, the skill that makes decks, and its checks.
+5. **Documents.** The same for Claude Docs.
 6. **Review and rollout.** The brand-review skill, distribution to the team, and onboarding, tested with people who aren't designers.
 7. **After the MVP.** Recipes for the five core deliverables, pitch deck and client proposal first. Then more deliverable types and formats as the need shows.
 
@@ -163,8 +163,8 @@ Whatever that policy says, the system itself never stores client content: no cli
 
 - A non-designer makes a deliverable of each supported type without design help, and it passes the quality check.
 - Deliverables made through the system come back from review without brand or structure corrections.
-- Changing a token once, such as a brand color, updates every template and output the next time they're generated, with no edits by hand.
-- The same deck built in PowerPoint and in Google Slides exports to PDFs that match: same layout, fonts, colors and page breaks.
+- Changing a token once, such as a brand color, reaches every deck made after the design system is republished, with no edits by hand.
+- A deck's PowerPoint export opens in PowerPoint and Google Slides with the same layout, fonts and colors.
 - An agent asked for a deliverable with missing inputs asks for them instead of inventing them.
 - The quality check catches an off-brand deliverable: a wrong font, an off-palette color, a missing required section, a misnamed product.
 

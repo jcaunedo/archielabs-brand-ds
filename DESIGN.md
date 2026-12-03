@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: "Approved asset files change only with approval" now covers 16 files: the mark was added to `assets/` and approved. Why: the maintainer confirmed the gradient "A" on the Logos page is the mark, and both approvers approved it.
-Recent updates: Earlier today: that rule was added when both approvers approved the first 15 files in `assets/`; `on-info` became white to match `on-emphasis`; and the text styles rule added the cleared descriptions and the Typography page. Before that, "Text styles take every spec from this file's variables" was added, and the semantic rule was extended to the `background`, `card` and highlight groups.
+Latest update: New rule: "The token file keeps the design system's shape and Figma's aliases". Why: `foundations/tokens.json` is now committed, and a re-sync that writes colors as hex, or a move to the W3C format, would undo it without an error.
+Recent updates: Earlier today: "Approved asset files change only with approval" was added for the files in `assets/`, 16 with the mark; `on-info` became white to match `on-emphasis`; and the text styles rule added the cleared descriptions and the Typography page. Before that, "Text styles take every spec from this file's variables" was added.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -139,3 +139,11 @@ This file has two jobs:
 **Why:** the Figma file keeps changing while the rest of the brand is designed, and most of it isn't approved. A re-export would quietly swap an approved logo for whatever is in Figma that day, and it would reach every deliverable made after that.
 
 **Check:** after a sync, `git status assets/` shows no change, unless the change comes with an approval recorded in [PRD.md](PRD.md), "Brand inputs needed". The approved versions are the ones in the commit that first adds these files.
+
+### The token file keeps the design system's shape and Figma's aliases
+
+**Rule:** `foundations/tokens.json` stays in the exact shape the Archie Labs Design System reads ([ARCHITECTURE.md](ARCHITECTURE.md), "Tokens"). The four main colors and every color role are aliases of the token their Figma variable points to (`"brand": "{denim}"`, `"card": "{background}"`), never a copied hex.
+
+**Why:** the page shows a family it can't read as empty, so converting the file to the W3C format, or to a map of names to values, would blank the design system without an error. And the Figma connector, like the design system's own sync from a design tool, returns colors resolved to hex: a re-sync that writes them as they come would cut the roles off the palette, so a palette change would no longer reach them, and `card` would stop following `background`.
+
+**Check:** every family but `type` is `{"tokens": [...]}`, and `color.tokens` is one list. Every color token that isn't `white`, `black` or a scale step (`denim-600`) has a `{…}` value, 72 in all. Resolving the aliases gives the values Figma shows.

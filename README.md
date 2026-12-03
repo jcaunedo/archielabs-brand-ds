@@ -47,5 +47,7 @@ Each one asks for missing information instead of inventing it, agrees the outlin
 | [CLAUDE.md](CLAUDE.md) | How Claude works in this repository |
 | [documents/](documents/) | Project documents for people, such as the [project brief](documents/project-brief.md) |
 | [explorations/](explorations/) | The index of explorations published as claude.ai artifacts |
+| [foundations/](foundations/) | The brand values as tokens, in the design system's format. A draft until approved |
+| [assets/](assets/) | The approved logo and image files |
 
-The folders for brand foundations, guidelines, formats, skills and checks are created as their content arrives ([ARCHITECTURE.md](ARCHITECTURE.md), "Structure").
+The folders for guidelines, formats, skills and checks are created as their content arrives ([ARCHITECTURE.md](ARCHITECTURE.md), "Structure").

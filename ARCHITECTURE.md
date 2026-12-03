@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: `assets/` holds 16 approved files: the mark was added (`archielabs-mark.png`), PNG only like the two gradient logos. Why: the maintainer confirmed the gradient "A" on the Logos page is the mark, and both approvers approved it.
-Recent updates: Earlier today: `assets/` was created with the three mesh gradient images and seven logo variants exported from Figma, first as drafts, then approved by both approvers. "From Figma" came to say how a logo, and a fill CSS can't express, come over, and that a sync doesn't replace an approved file on its own. "Tokens" said the foundations are stored in the design system's own format, in px. Before that, the file was rewritten for decks made as Claude Slides with the Archie Labs Design System and documents made as Claude Docs.
+Latest update: `foundations/` exists: `tokens.json` in the exact shape the Design System reads, with the color roles as aliases, and its README, both a draft. "Tokens" describes that shape (it had said only "a list per family"), "Distribution" names the Design System's Sync from GitHub, and "Platform check" records the first test publish. Why: the tokens must be readable from GitHub.
+Recent updates: Earlier today: `assets/` came to hold 16 approved files, the mark included, and "From Figma" came to say how a logo, and a fill CSS can't express, come over, and that a sync doesn't replace an approved file on its own. Before that, the file was rewritten for decks made as Claude Slides with the Archie Labs Design System and documents made as Claude Docs.
 Scope: how this repository is organized and how its parts (foundations, guidelines, deliverable modules, the design system, skills, validation, distribution) work together.
 Purpose: let anyone, person or agent, find where a thing lives and what it depends on, and add a format or content type without restructuring the repository.
 -->
@@ -30,9 +30,9 @@ archielabs-brand-ds/
 ├── documents/           Project documents for people: briefs, proposals for the team
 ├── explorations/        Index of claude.ai artifacts used to explore ideas
 │
-├── foundations/         planned: brand values, machine-readable
+├── foundations/         Brand values, machine-readable: a draft until approved
 │   ├── README.md            The brand book the design system opens with
-│   └── tokens.json          Colors, type, spacing, radius (format: PRD.md, "Design requirements")
+│   └── tokens.json          Colors, type, spacing, radius, shadows, gradients (format: PRD.md, "Design requirements")
 ├── assets/              Approved logo and image files, from Figma. Planned: icons, fonts
 ├── guidelines/          planned: written rules that need judgment
 │   ├── visual-identity.md, composition.md, imagery.md
@@ -76,10 +76,10 @@ A brand change follows the same path: the token changes in `foundations/`, the d
 ## Distribution
 
 - **Claude Code (maintainer):** works in the repository directly. Each skill in `skills/` is linked into `.claude/skills/` locally.
-- **The Archie Labs Design System (everyone):** a script in `scripts/` publishes `foundations/`, `assets/` and the approved examples as a claude.ai artifact made from the Design System type, at the same link each time, stamped with the system's version. It's shared in the Archie team workspace and set as the default design system for decks.
+- **The Archie Labs Design System (everyone):** `foundations/`, `assets/` and the approved examples, published as a claude.ai artifact made from the Design System type, at the same link each time, stamped with the system's version. Either the Design System's own Sync from GitHub reads the committed files, or a script in `scripts/` publishes them, as Claude Code did for the test ("Platform check"). It's shared in the Archie team workspace and set as the default design system for decks.
 - **Skills on claude.ai, in the Archie team workspace (consumers, the main channel):** a script in `scripts/` packages each skill with the specification, recipes and checks it needs, stamped with the system's version. The package is generated, never edited by hand, and shared with the organization. claude.ai can't read this repository, so the package and the design system are all a skill has.
 
-⚠️ **Gap:** the publishing and packaging scripts wait on the platform check ("Platform check") and on how the foundations are stored ([PRD.md](PRD.md), "Design requirements").
+⚠️ **Gap:** how the design system is published (its Sync from GitHub or a script) and the packaging scripts wait on the platform check ("Platform check").
 
 ## Technical recommendations
 
@@ -89,11 +89,11 @@ A brand change follows the same path: the token changes in `foundations/`, the d
 
 **Documents: Claude Docs.** A doc is written through Claude's Docs connector: headings, lists, tables and a table of contents that stays current. Its brand is limited to a body and a heading font from Docs' list ([PRD.md](PRD.md), "Formats").
 
-**Tokens.** The Design System artifact reads one `tokens.json`: a list of `{name, value, usage}` entries per family (color, type, spacing, radius), with lengths in px. It can't read the W3C Design Tokens format, where names map to values. The foundations are stored in this format ([PRD.md](PRD.md), "Design requirements").
+**Tokens.** `foundations/tokens.json` is in the exact shape the Design System artifact reads, so it's published as it is, and its Sync from GitHub copies it. Every family but `type` is `{"tokens": [{name, value, usage}]}`. `color` adds `themes` and keeps the palette and the roles in one list, the roles as aliases (`"{denim}"`) of palette tokens, as in Figma. `type` holds the font families (Geist, from Google Fonts, so there are no font files) and the 55 text styles in 11 groups. Families the page doesn't define (`fontSize`, `lineHeight`, `paragraphGap`, `fontWeight`, `gradient`) are its "other" families: plain CSS values, each shown as a section of its own. A W3C Design Tokens file, where names map to values, shows empty. Lengths are in px. The file is written one token per line, so a change reads as a one-line diff ([PRD.md](PRD.md), "Design requirements"; [DESIGN.md](DESIGN.md), "The token file keeps the design system's shape and Figma's aliases").
 
 **From Figma.** The maintainer designs the brand in Figma ([CLAUDE.md](CLAUDE.md), "Project"). Its variables and assets are read with the Figma tools and written into `foundations/` and `assets/`, through a reviewed pull request. Slide frames in Figma are 1920 × 1080, Claude Slides' own canvas, so values carry over without conversion. A fill that CSS can't express, such as the shader behind the mesh gradients, comes over as an image: a 1920 × 1080 PNG in `assets/`, named after its style (`archielabs-gradient-mesh-1.png`). It's rendered from a screenshot of a rectangle that has the style, because Figma's asset export returns a blank image for a shader fill. A logo comes over as an SVG and a PNG at its designed size, on a transparent background, named after its component ([CONVENTIONS.md](CONVENTIONS.md), "Files and folders"). The PNG is a screenshot of the component on its own. The SVG is the Figma tools' asset export, which adds the page's background as a rectangle; that rectangle is removed. A logo filled with an angular gradient, like the two gradient logos and the mark, is PNG only: SVG has no angular gradient, and the export writes it as a CSS fill that only browsers draw.
 
-The 16 files in `assets/` are approved ([PRD.md](PRD.md), "Brand inputs needed"). A sync doesn't replace an approved file on its own: when Figma differs from it, the difference is reported, and the file changes only with both approvers' approval ([DESIGN.md](DESIGN.md), "Approved asset files change only with approval"). The token values aren't approved yet: they're a dry run in `output/`, and `foundations/` doesn't exist yet.
+The 16 files in `assets/` are approved ([PRD.md](PRD.md), "Brand inputs needed"). A sync doesn't replace an approved file on its own: when Figma differs from it, the difference is reported, and the file changes only with both approvers' approval ([DESIGN.md](DESIGN.md), "Approved asset files change only with approval"). The token values aren't approved yet: `foundations/tokens.json` is a draft, synced from Figma's variables and styles and checked against them, and says so in its `meta` and its README.
 
 **Validation.** Automated checks read what a deck or doc is made of: a slide's colors, fonts and sizes against the tokens, slide size, required sections from the recipe, text below the size floor, the brand's name. AI review covers what code can't judge, from the rendered slides or pages.
 
@@ -101,7 +101,7 @@ The 16 files in `assets/` are approved ([PRD.md](PRD.md), "Brand inputs needed")
 
 ## Platform check
 
-**Not run yet.** It replaces the technology check of Office templates, which stopped when decks moved to Claude Slides; its results are recorded in [DECISIONS.md](DECISIONS.md). What it must prove:
+**Partly run.** It replaces the technology check of Office templates, which stopped when decks moved to Claude Slides; its results are recorded in [DECISIONS.md](DECISIONS.md). What it must prove:
 
 1. The Archie Labs Design System can be set as the default for everyone's decks in the organization, or each person can set it.
 2. A deck built with it uses only the design system's colors, fonts and assets, at 16:9.
@@ -110,3 +110,6 @@ The 16 files in `assets/` are approved ([PRD.md](PRD.md), "Brand inputs needed")
 5. A doc's Word and PDF exports keep its structure and table of contents, and which page size they use.
 6. The brand fonts can be used in Claude Slides and embedded in exports under their licenses.
 7. A skill shared with the organization can guide Claude to build a deck with the design system and a recipe, with nothing but its package.
+8. The Design System's Sync from GitHub builds the system from the committed `foundations/` and `assets/`, logos included, and a re-sync keeps its link.
+
+ℹ️ **First result (Dec 02, 2026):** a private test design system was published from Claude Code with the draft `foundations/tokens.json` and README and the 16 files in `assets/` ([explorations/index.md](explorations/index.md)). Every file and image was accepted. Images go to the artifact's asset store and are listed by group in its index; PNGs are stored byte for byte, SVGs re-serialized (`<path …></path>` for `<path …/>`, the same drawing). Whether the page shows the extra families, and loads Geist, is checked on the page.

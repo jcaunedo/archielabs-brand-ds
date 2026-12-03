@@ -2,8 +2,8 @@
 Created: Nov 09, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Asset names now cover the mark: it's its own element, `archielabs-mark.png`, from the component `Archie Labs Mark`. Why: the mark was added to `assets/`.
-Recent updates: Earlier today: asset names came to say where the variant comes from (the component's or style's name in Figma, with none for the default), and "Units" and "Formats" came to follow the Archie Labs Design System: lengths in pixels on the 1920 × 1080 canvas, tokens as `{name, value, usage}` entries. Before that, the file was rewritten for the brand and communications system.
+Latest update: "Token names" says how a Figma variable or style name becomes a token name, and "Formats" points to `foundations/tokens.json` and its shape. Why: the token file is committed, and decks will use its names.
+Recent updates: Earlier today: asset names came to cover the mark and to say where the variant comes from (the component's or style's name in Figma, with none for the default), and "Units" and "Formats" came to follow the Archie Labs Design System: lengths in pixels on the 1920 × 1080 canvas, tokens as `{name, value, usage}` entries.
 Scope: how this repository's work is named, organized, measured, branched, committed, versioned and traced, and how its specs are written.
 Purpose: keep the team's workflow and writing rules in the repository, so they're the same for every person, machine and AI agent.
 -->
@@ -18,6 +18,7 @@ How we name, organize, measure, version and trace work in this repository, and h
 - **A folder only with a job.** Create a folder when its first real content arrives, and give it a defined responsibility in [ARCHITECTURE.md](ARCHITECTURE.md). No empty placeholder folders.
 - **One home per thing.** A value lives in `foundations/`, a rule that needs judgment in `guidelines/`, a format rule in its `SPEC.md`. Elsewhere, refer to it by its name or link to it.
 - **Assets:** `archielabs-<element>-<variant>.<ext>`, for example `archielabs-logo-white-red.svg`. The variant is the component's or style's name in Figma, in lowercase with hyphens: `Archie Labs Logo - (White, Red)` is `archielabs-logo-white-red`, and `gradient/mesh/1` is `archielabs-gradient-mesh-1`. The default variant has none (`archielabs-logo.svg`), and the mark is its own element (`Archie Labs Mark` is `archielabs-mark.png`). Keep the source file and the formats Office needs (SVG and PNG).
+- **Token names** come from Figma's names, with `/` turned into `-` and the group's prefix dropped: `color/denim/600` is `denim-600`, `colors/tone/brand/brand` is `brand`, `colors/tone/brand/on-brand` is `on-brand`, `spacing/0_5` is `space-0_5`, `radius/full` is `radius-full`, `font-size/xs` is `size-xs`, `line-height/xs` is `leading-xs`, `font-weight/bold` is `weight-bold`, the text style `xs/xs -medium` is `text-xs-medium`, and the paint style `gradient/spectrum/logo` is `gradient-spectrum-logo`. A renamed token breaks the decks that use it, so it's a major change ("Versioning").
 
 ## Units
 
@@ -30,7 +31,7 @@ How we name, organize, measure, version and trace work in this repository, and h
 ## Formats
 
 - **Markdown** for everything people and agents read: specs, guidelines, skills.
-- **JSON in the design system's token format** for machine-readable brand values: `{name, value, usage}` entries per family.
+- **JSON in the design system's token format** for machine-readable brand values: `foundations/tokens.json`, in the shape the design system reads ([ARCHITECTURE.md](ARCHITECTURE.md), "Tokens").
 - **Approved examples:** the deck's or doc's link, plus its PDF export, in the format module's `examples/` folder.
 
 ## Output

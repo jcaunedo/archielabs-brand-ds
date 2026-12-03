@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: The mark is approved and in `assets/` as `archielabs-mark.png`: the "A" on its own, now a component on Figma's Logos page. `assets/` holds 16 approved files. The Logo note also describes the gradient wordmark more exactly. Why: the maintainer confirmed the shape is the mark, and both approvers approved it.
-Recent updates: Earlier today: the first 15 files in `assets/` (seven logo variants and three mesh gradient images) were approved by both approvers, after being kept there as drafts. Typography and Color went in progress in Figma, and how the foundations' values are stored was settled (the Archie Labs Design System's own format, in pixels). Before that, decks became Claude Slides styled by the Archie Labs Design System, and documents Claude Docs, brand-light.
+Latest update: The token file is committed: `foundations/tokens.json`, in the exact shape the Archie Labs Design System reads, a draft until both approvers approve it. The constraint on reading the repository now says the Design System can sync from GitHub. Why: the maintainer wants the tokens readable from the repository, and a git-ignored file never reaches GitHub.
+Recent updates: Earlier today: the mark was approved and added to `assets/`, which holds 16 approved files after the first 15 were approved by both approvers. Typography and Color went in progress in Figma, and the foundations' values were set to the design system's own format, in pixels. Before that, decks became Claude Slides styled by the Archie Labs Design System, and documents Claude Docs, brand-light.
 Scope: the whole Archie Labs Brand & Communications System, as an internal product: what it is, who it serves, what it produces, how people and AI agents use it, how it's checked and governed, and what the MVP includes. Format-level rules go in each format's SPEC.md, which this PRD links to.
 Purpose: the foundation for every architecture and implementation decision in this repository. Nothing is built (foundations, the design system, skills, checks) before this PRD defines it.
 -->
@@ -186,10 +186,13 @@ Every skill reads the shared foundations and specifications. No skill keeps its 
 
 ## Design requirements
 
-- **Tokens in the design system's format.** The foundations' values are stored as the Archie Labs Design System reads them: a list of `{name, value, usage}` entries per family.
+- **Tokens in the design system's format.** The foundations' values are stored in `foundations/tokens.json` exactly as the Archie Labs Design System reads them: each family a list of `{name, value, usage}` entries, the colors in one list with the roles as aliases of palette tokens (`"{denim}"`), and type as font families and text styles. The file is committed, so the Design System can read it from the repository on GitHub.
 - **Explicit units.** Every length carries its unit: pixels, on Claude Slides' 1920 × 1080 canvas.
 
 ✅ **Resolved:** the foundations' values are stored in the design system's own format and units, so the design system is published from them as they are. Format-agnostic tokens in points, converted on publishing, were the other option: decks are the only consumer of the values for now, and a conversion is one more place for a value to drift.
+
+✅ **Resolved:** the token file is committed in `foundations/`, not kept in the ignored `output/` folder, so the Design System's Sync from GitHub can read it. Its values stay a draft, marked as such in the file and its README, until both approvers approve them.
+
 - **No invented standards.** Colors, typefaces, logos and visual standards come only from approved brand material. A missing definition is marked pending.
 - **Shared foundations, format-specific adaptations.** A slide and a document page express the same brand differently. Each format's specification adapts the foundations without redefining them.
 - **Consistency without rigidity.** Layouts are chosen by what the content has to communicate. The standards set the boundaries. Agents apply professional judgment within them.
@@ -227,7 +230,7 @@ The overall design language is in [DESIGN.md](DESIGN.md).
 
 Other AI environments that can load the same skills and standards come later.
 
-⚠️ **Constraint:** claude.ai can't read this repository. Everything a skill needs there (specifications, recipes, checks) travels inside the skill's package. The brand's values reach decks through the Archie Labs Design System, published to claude.ai from the repository.
+⚠️ **Constraint:** a skill on claude.ai can't read this repository. Everything a skill needs there (specifications, recipes, checks) travels inside the skill's package. The brand's values reach decks through the Archie Labs Design System, built from the repository: its Sync from GitHub reads `foundations/` and `assets/` through the GitHub connector, and Claude Code can publish the same files.
 
 Each skill shared outside the repository is packaged with the foundations and specifications it needs, generated from the repository. It's never edited by hand, so the repository stays the only source.
 
@@ -272,7 +275,7 @@ Checks a program can make (fonts, colors, slide size, required sections, overflo
 
 ℹ️ The maintainer designs the brand in Figma: colors, typography, assets and example slides. The approved values and assets come into the repository from there.
 
-✅ **Resolved:** the 16 files in `assets/` are approved by both approvers, Julio Caunedo and Albert Santalo (Dec 02, 2026): the seven logo variants, the mark and the three mesh gradient images, each described below. The colors, the typography and the gradient styles in Figma are still pending, so their values stay a dry run in `output/`, and `foundations/` doesn't exist yet.
+✅ **Resolved:** the 16 files in `assets/` are approved by both approvers, Julio Caunedo and Albert Santalo (Dec 02, 2026): the seven logo variants, the mark and the three mesh gradient images, each described below. The colors, the typography and the gradient styles in Figma are still pending, so their values are a draft in `foundations/tokens.json`, synced from Figma.
 
 Below, only what's marked ✅ is approved. Every other item stays pending until it's created and approved. None will be invented.
 
@@ -286,7 +289,7 @@ Below, only what's marked ✅ is approved. Every other item stays pending until 
   ℹ️ **In progress:** a draft of the semantic color roles is in the same file's `semantic` collection, following archielabs.ds's tone model: `colors/tone/*` with brand (denim), accent (amethyst), emphasis (cerulean), highlight (pomegranate), neutral (gray), info (cerulean) and destructive (pomegranate); `colors/foreground/*` for text; `colors/background/*` for surfaces, with `colors/card/*` following it. Each core family's base variable carries its usage: brand for core identity (primary brand expression and key interactions), accent for complementary identity (supporting colors, secondary expression), emphasis for visual distinction (elements needing prominence or differentiation), highlight for selective attention (occasional highlights, special features, decorative elements), neutral as the UI foundation (backgrounds, surfaces, text, borders). ⚠️ success and warning wait for green and amber palettes, which don't exist yet. ⚠️ highlight and destructive share pomegranate, so a highlight and an error look the same; and info shares cerulean with emphasis.
 - **Typography:** typefaces and their licenses (use in Claude Slides, embedding in exported PDFs and Office files), how they behave in Google Slides, and the closest fonts Claude Docs offers ("Formats").
 
-  ℹ️ **In progress:** the typeface is Geist. In Figma, the 55 text styles (11 sizes, each in 5 weights) take their font, weight, size, line height and paragraph gap from the type variables, and the Typography page shows each one with its specs. Pending approval by Julio Caunedo and Albert Santalo. ⚠️ Still to confirm: Geist's license for each use, and the closest font Claude Docs offers. The weights between the standard ones (350, 450, 550, 650) need Geist loaded as a variable font.
+  ℹ️ **In progress:** the typeface is Geist. In Figma, the 55 text styles (11 sizes, each in 5 weights) take their font, weight, size, line height and paragraph gap from the type variables, and the Typography page shows each one with its specs. Pending approval by Julio Caunedo and Albert Santalo. ⚠️ Still to confirm: Geist's license for each use, and the closest font Claude Docs offers. The weights between the standard ones (350, 450, 550, 650) need Geist loaded as a variable font. ⚠️ `paragraph-gap/5xl` is 24 px, between 36 (`4xl`) and 64 (`6xl`): to confirm.
 - **Imagery and illustration:** style, sources and licensing.
 - **Icons and graphic elements:** the icon set and any brand shapes or patterns.
 

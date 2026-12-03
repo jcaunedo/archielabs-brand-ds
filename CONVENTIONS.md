@@ -2,8 +2,8 @@
 Created: Nov 09, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: "Token names" says how a Figma variable or style name becomes a token name, and "Formats" points to `foundations/tokens.json` and its shape. Why: the token file is committed, and decks will use its names.
-Recent updates: Earlier today: asset names came to cover the mark and to say where the variant comes from (the component's or style's name in Figma, with none for the default), and "Units" and "Formats" came to follow the Archie Labs Design System: lengths in pixels on the 1920 × 1080 canvas, tokens as `{name, value, usage}` entries.
+Latest update: No approval step: brand standards change without approval, and "approved examples" are now examples. Why: the maintainer removed the approval process.
+Recent updates: Earlier today: "Token names" came to say how a Figma name becomes a token name, "Formats" to point to `foundations/tokens.json`, and asset names to cover the mark. "Units" and "Formats" follow the Archie Labs Design System: lengths in pixels, tokens as `{name, value, usage}` entries.
 Scope: how this repository's work is named, organized, measured, branched, committed, versioned and traced, and how its specs are written.
 Purpose: keep the team's workflow and writing rules in the repository, so they're the same for every person, machine and AI agent.
 -->
@@ -32,12 +32,12 @@ How we name, organize, measure, version and trace work in this repository, and h
 
 - **Markdown** for everything people and agents read: specs, guidelines, skills.
 - **JSON in the design system's token format** for machine-readable brand values: `foundations/tokens.json`, in the shape the design system reads ([ARCHITECTURE.md](ARCHITECTURE.md), "Tokens").
-- **Approved examples:** the deck's or doc's link, plus its PDF export, in the format module's `examples/` folder.
+- **Examples:** the deck's or doc's link, plus its PDF export, in the format module's `examples/` folder.
 
 ## Output
 
 - **Generated deliverables go to `output/`,** which Git ignores. They're never committed, because they may hold client content.
-- **Approved examples are committed** (link and PDF export), in their format module's `examples/` folder, and use made-up data only.
+- **Examples are committed** (link and PDF export), in their format module's `examples/` folder, and use made-up data only.
 - **Generated file names:** `<yyyy-mm-dd>-<topic>-<type>.<ext>`, for example `2026-12-02-capabilities-presentation.pptx`.
 
 ## Branches
@@ -62,7 +62,7 @@ Format: `type(scope): summary [ID…]`
 
 Examples:
 
-- `design(foundations): add the approved color palette`
+- `design(foundations): add the color palette`
 - `feat(presentations): add the comparison layout`
 - `docs(prd): settle the MVP channels`
 
@@ -78,7 +78,7 @@ The system has one version, in SemVer, recorded in [CHANGELOG.md](CHANGELOG.md):
 - **Minor:** something new that doesn't break what exists: a slide pattern, a recipe, a skill, a token, a format, a content type.
 - **Major:** a change that breaks existing deliverables or packages: a token or layout renamed or removed, a changed slide or page size, a changed brand standard.
 
-Below 1.0.0, any change may still break. 1.0.0 is the first release with approved foundations and the MVP complete ([PRD.md](PRD.md), "MVP scope").
+Below 1.0.0, any change may still break. 1.0.0 is the first release with the foundations and the MVP complete ([PRD.md](PRD.md), "MVP scope").
 
 ## Releases and tags
 
@@ -88,8 +88,8 @@ Below 1.0.0, any change may still break. 1.0.0 is the first release with approve
 
 ## Maintenance
 
-- **Brand standards change by pull request,** approved by both Julio Caunedo and Albert Santalo ([PRD.md](PRD.md), "Governance and ownership").
-- **After a foundations change,** republish the Archie Labs Design System, run the checks on the approved examples, and rebuild the packages.
+- **Brand standards change in Figma** and are synced here, recorded in [CHANGELOG.md](CHANGELOG.md). They need no approval ([PRD.md](PRD.md), "Governance and ownership").
+- **After a foundations change,** republish the Archie Labs Design System, run the checks on the examples, and rebuild the packages.
 - **A decision someone might reopen** gets an entry in [DECISIONS.md](DECISIONS.md).
 
 ## Spec writing

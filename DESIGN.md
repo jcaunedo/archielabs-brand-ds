@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: New rule: "The token file keeps the design system's shape and Figma's aliases". Why: `foundations/tokens.json` is now committed, and a re-sync that writes colors as hex, or a move to the W3C format, would undo it without an error.
-Recent updates: Earlier today: "Approved asset files change only with approval" was added for the files in `assets/`, 16 with the mark; `on-info` became white to match `on-emphasis`; and the text styles rule added the cleared descriptions and the Typography page. Before that, "Text styles take every spec from this file's variables" was added.
+Latest update: "Approved asset files change only with approval" is removed, and the Design language note no longer waits for approved material. Why: the maintainer removed the approval process; what's designed is approved by default.
+Recent updates: Earlier today: "The token file keeps the design system's shape and Figma's aliases" was added when `foundations/tokens.json` was committed; `on-info` became white to match `on-emphasis`; and the text styles rule added the cleared descriptions and the Typography page.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -30,10 +30,10 @@ This file has two jobs:
 
 ## Design language
 
-⚠️ **Pending:** of the brand's visual expression, only the logo and image files in `assets/` are approved so far ([PRD.md](PRD.md), "Brand inputs needed"). Each part below is written once its approved material arrives. Until then, agents and people don't invent it.
+⚠️ **Pending:** the brand's values are in `foundations/` and `assets/` ([PRD.md](PRD.md), "Brand inputs needed"), but the rules for using them aren't written yet. Each part below is written once its material is designed. Until then, agents and people don't invent it.
 
-- **Brand expression:** the character of the Archie Labs brand in deliverables. Archie Labs has its own identity, separate from Archie's. ⚠️ Pending: the logo, its mark and three mesh gradient images are approved; the rest is being created in Figma.
-- **Color usage:** roles (background, text, accent, data) and approved combinations. Values in `foundations/tokens.json`.
+- **Brand expression:** the character of the Archie Labs brand in deliverables. Archie Labs has its own identity, separate from Archie's. The logo, its mark, three mesh gradient images and the tokens exist; how they're used is still to define.
+- **Color usage:** roles (background, text, accent, data) and the combinations to use. Values in `foundations/tokens.json`.
 - **Typography:** typefaces, the hierarchy and how each level is used. Values in `foundations/tokens.json`.
 - **Composition:** grids, alignment, white space and density. Values in `foundations/tokens.json`; rules in `guidelines/composition.md`.
 - **Imagery, icons and graphic elements:** `guidelines/imagery.md` and `guidelines/visual-identity.md`.
@@ -66,11 +66,11 @@ This file has two jobs:
 
 ### Brand values are copied exactly
 
-**Rule:** a color, size or spacing value is taken exactly as the approved brand source gives it. It's never rounded to a nearby value, swapped for a similar color, or "normalized" for consistency with another value.
+**Rule:** a color, size or spacing value is taken exactly as the brand source gives it. It's never rounded to a nearby value, swapped for a similar color, or "normalized" for consistency with another value.
 
 **Why:** a value a little off still looks plausible, so nobody notices until it's compared against the source. In an earlier design system, a deliberate 2px difference between two variants was normalized away and survived until a side-by-side comparison caught it.
 
-**Check:** compare every value in `foundations/` against the approved source it came from. When two values for the same role differ and that looks like a mistake, ask which one is correct.
+**Check:** compare every value in `foundations/` against the source it came from. When two values for the same role differ and that looks like a mistake, ask which one is correct.
 
 ### Brand names are never interchangeable
 
@@ -131,14 +131,6 @@ This file has two jobs:
 **Why:** the styles came from archielabs.ds still linked to that file's variables. They looked linked, but showed that file's values (Figtree, its line heights) whatever this file's variables said. Pasting styles from archielabs.ds again brings those links back, and with them the descriptions five of the styles carried (`h1`, `h2`, `h3`, `h4`, `Page Title`, `Modal Title`). Those name product screens, and were removed here.
 
 **Check:** no text style is linked to a variable from another file (in the plugin API, `remote` is `false` for every variable in a style's `boundVariables`), each style has all five links, and every style's font is Geist. No style carries one of those product descriptions. On the Typography page, each sample uses the text style its row is named after, so it follows the variables; the name and specs beside it are plain text, updated by hand when a type variable changes.
-
-### Approved asset files change only with approval
-
-**Rule:** the 16 files in `assets/` (the seven logo variants, the mark and the three mesh gradient images) are the versions both approvers approved on Dec 02, 2026. A sync or re-export from Figma never replaces one on its own: when the Figma source differs from the approved file, the difference is reported, and the file changes only once both approvers approve the new version.
-
-**Why:** the Figma file keeps changing while the rest of the brand is designed, and most of it isn't approved. A re-export would quietly swap an approved logo for whatever is in Figma that day, and it would reach every deliverable made after that.
-
-**Check:** after a sync, `git status assets/` shows no change, unless the change comes with an approval recorded in [PRD.md](PRD.md), "Brand inputs needed". The approved versions are the ones in the commit that first adds these files.
 
 ### The token file keeps the design system's shape and Figma's aliases
 

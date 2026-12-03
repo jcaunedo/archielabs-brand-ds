@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: "What's inside" now says the logo, its mark and three gradient images are approved and in the source, and that the colors and the typeface are designed in Figma and waiting for approval. It said no brand asset existed. Why: Julio Caunedo and Albert Santalo approved those files.
-Recent updates: Earlier today, deliverables moved to claude.ai: decks as Claude Slides styled by the Archie Labs Design System, documents as Claude Docs with less of the brand, and no PowerPoint or Word templates for now. The brand is designed in Figma, the brand guide joined the first version, and the plan has a platform check in place of the technology check. Before that, the brief settled the five core deliverables, ownership and approval (Julio Caunedo maintains the system; he and Albert Santalo approve it), where agents run, and that Archie Labs has its own brand identity.
+Latest update: No approval step: what's designed for the brand is approved by default, and so is a new deliverable type. "What's inside" now says the colors and the typeface are in the source with the logo and images. Why: the approval process was dropped.
+Recent updates: Earlier today: the logo, its mark and three gradient images came into the source. Before that, deliverables moved to claude.ai: decks as Claude Slides styled by the Archie Labs Design System, documents as Claude Docs, and no PowerPoint or Word templates for now; the brand is designed in Figma, and the brand guide joined the first version.
 Scope: the whole project: what the Archie Labs Brand & Communications System is, who it serves, what it contains, how people and AI agents use it, and the plan to build it.
 Purpose: give leadership, the team and the AI agents that work with them one agreed definition of the project before anything is built, so its scope and direction aren't reopened with each deliverable.
 -->
@@ -54,7 +54,7 @@ Without a shared system, each deliverable's look, structure and quality depend o
 - **The readers of those deliverables:** clients, prospects, partners and Archie leadership. The system serves them in the end: clear, credible, consistent work.
 - **Julio Caunedo, the designer who maintains the system,** who keeps the standards, the design system and skills, and every output in step.
 
-Julio Caunedo and Albert Santalo approve the system together. Every change to the brand and its rules, and every new deliverable type, needs both of them to approve it.
+There's no approval step: what Julio Caunedo designs for the brand is approved by default, and so is a new deliverable type.
 
 
 ## What's inside
@@ -63,13 +63,13 @@ Julio Caunedo and Albert Santalo approve the system together. Every change to th
 
    Archie Labs has its own brand identity, separate from Archie's. Its foundations are its own, and the name is always written "Archie Labs".
 
-   ⚠️ **Pending:** the brand is being created in Figma. The logo, in seven variants, its mark and three gradient images are approved and in the source. The colors and the typeface are designed and waiting for approval. Imagery and icons are still to be defined.
+   ⚠️ **Pending:** the brand is designed in Figma. The logo, in seven variants, its mark, three gradient images, the colors and the typeface are in the source. Imagery and icons are still to be defined.
 
 2. **Voice and content.** How Archie Labs sounds, with the tone for each audience (clients, prospects, internal). Naming rules: Archie, Archie Core and Archie Labs are three different things and are never used interchangeably. How we write about competitors: accurately and fairly, about the approach, never sneering at the company. Writing rules for headlines, findings, recommendations and numbers.
 3. **Building blocks.** The parts every deliverable is made from: slide layouts (title, agenda, section, key message, comparison, data, timeline, team, pricing, closing) and document sections (cover, executive summary, scope, timeline, pricing table, assumptions, sign-off). Plus tables, charts and diagrams. Each one says when to use it, what it holds, how much content fits, and shows a good and a bad example.
 4. **Deliverable recipes.** One per type of deliverable: its purpose and audience, the inputs it needs, its sections in order, which are required and which optional, its length, and the building blocks it uses.
 5. **Agent instructions and a quality check.** How an agent takes a request, asks for missing inputs, proposes the outline and produces the deliverable. Then a checklist the agent runs on its own work, and a person can run too: brand, structure, names, facts.
-6. **The Archie Labs Design System.** The foundations, assets and approved examples published on claude.ai: the brand guide people browse, and the design system every deck is built with.
+6. **The Archie Labs Design System.** The foundations, assets and examples published on claude.ai: the brand guide people browse, and the design system every deck is built with.
 
 ## Deliverables it covers
 
@@ -83,7 +83,7 @@ The system is built first for five client deliverables:
 | Roadmap | Lay out a client project's phases, milestones and timeline | Client stakeholders | Presentation or document |
 | Client proposal | Propose a project: the problem, our approach, scope, timeline, team and price | The client's decision-makers | Document |
 
-The first version proves the presentation and document formats with two approved examples, a pitch deck and a client proposal. They come first because the system's first objective is to win clients: communicate value, present business opportunities and turn prospects into clients. Guidance for all five follows right after.
+The first version proves the presentation and document formats with two examples, a pitch deck and a client proposal. They come first because the system's first objective is to win clients: communicate value, present business opportunities and turn prospects into clients. Guidance for all five follows right after.
 
 Others come later, as the need shows: statements of work, findings and status reports, workshop decks, case studies, one-pagers, internal memos and more.
 
@@ -142,8 +142,8 @@ Whatever that policy says, the system itself never stores client content: no cli
 
   The repository, which started from a React component library template, is repurposed as the system's source. The web tooling is removed, since no web or interactive deliverables are in scope. How it's organized is in [ARCHITECTURE.md](../ARCHITECTURE.md).
 
-- **Design:** the brand is designed in Figma, and its approved values and assets come into the source from there.
-- **Reference and styling:** the Archie Labs Design System, part of the first version: a claude.ai artifact shared in the team workspace, showing the colors, typefaces, logos, assets and approved examples. It's published from the source and never edited by hand. Set as the default design system, it styles every Claude Slides deck.
+- **Design:** the brand is designed in Figma, and its values and assets come into the source from there.
+- **Reference and styling:** the Archie Labs Design System, part of the first version: a claude.ai artifact shared in the team workspace, showing the colors, typefaces, logos, assets and examples. It's published from the source and never edited by hand. Set as the default design system, it styles every Claude Slides deck.
 - **Agents:** the system's skills shared with the Archie team workspace on claude.ai, where the team already works, so anyone can ask for a deliverable without opening this repository.
 
   The team, leadership included, works on claude.ai, so that's where the system reaches them. Claude Code is only for maintaining the system.
@@ -152,9 +152,9 @@ Whatever that policy says, the system itself never stores client content: no cli
 ## Plan
 
 1. **Specifications and setup.** The PRD, the core documentation, and the repository set up for its purpose.
-2. **Brand foundations.** The brand assets created and approved in Figma, then written as tokens and guidelines, and published as the Archie Labs Design System.
+2. **Brand foundations.** The brand assets created in Figma, then written as tokens and guidelines, and published as the Archie Labs Design System.
 3. **Platform check.** What Claude Slides, Claude Docs and the design system can and can't do: the design system as everyone's default, and the quality of PowerPoint, Word and PDF exports.
-4. **Presentations.** The specification, an approved example, the skill that makes decks, and its checks.
+4. **Presentations.** The specification, an example, the skill that makes decks, and its checks.
 5. **Documents.** The same for Claude Docs.
 6. **Review and rollout.** The brand-review skill, distribution to the team, and onboarding, tested with people who aren't designers.
 7. **After the MVP.** Recipes for the five core deliverables, pitch deck and client proposal first. Then more deliverable types and formats as the need shows.

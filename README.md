@@ -6,7 +6,7 @@ It's not a web application or a UI component library, and it's more than a set o
 
 ## Status
 
-**Defined, not built.** The specification is in [PRD.md](PRD.md). Next come the approved brand foundations, then the presentation and document modules ([PRD.md](PRD.md), "Roadmap"). Until the MVP ships, there's nothing to install or run.
+**Defined, not built.** The specification is in [PRD.md](PRD.md). The brand foundations are coming in from Figma ([foundations/](foundations/), [assets/](assets/)); next come the presentation and document modules ([PRD.md](PRD.md), "Roadmap"). Until the MVP ships, there's nothing to install or run.
 
 ## What it produces
 
@@ -20,7 +20,7 @@ All of them are editable on claude.ai, and their exports open in Google Slides a
 
 **To request a deliverable (consumers):** you'll ask Claude on claude.ai, in the Archie team workspace, in plain words. For example: "Create a professional client proposal from these meeting notes using the Archie Labs document standards." You supply the content, the goal and the audience, review the result, and send it yourself. ⚠️ Not available yet: the channels and onboarding steps come with the MVP.
 
-**To see the brand:** the Archie Labs Design System on claude.ai shows the colors, typefaces, logos, assets and approved examples. ⚠️ Not available yet: it's published once the brand foundations are approved.
+**To see the brand:** the Archie Labs Design System on claude.ai shows the colors, typefaces, logos, assets and examples. ⚠️ Not available yet: it's published once the platform check settles how ([ARCHITECTURE.md](ARCHITECTURE.md), "Platform check").
 
 **To maintain the system:** clone this repository and open it in Claude Code. [CLAUDE.md](CLAUDE.md) tells Claude how to work here. Changes to brand standards go through a pull request ([CONVENTIONS.md](CONVENTIONS.md), "Maintenance").
 
@@ -47,7 +47,7 @@ Each one asks for missing information instead of inventing it, agrees the outlin
 | [CLAUDE.md](CLAUDE.md) | How Claude works in this repository |
 | [documents/](documents/) | Project documents for people, such as the [project brief](documents/project-brief.md) |
 | [explorations/](explorations/) | The index of explorations published as claude.ai artifacts |
-| [foundations/](foundations/) | The brand values as tokens, in the design system's format. A draft until approved |
-| [assets/](assets/) | The approved logo and image files |
+| [foundations/](foundations/) | The brand values as tokens, in the design system's format. Synced from Figma |
+| [assets/](assets/) | The logo and image files |
 
 The folders for guidelines, formats, skills and checks are created as their content arrives ([ARCHITECTURE.md](ARCHITECTURE.md), "Structure").

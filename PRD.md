@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: The token file is committed: `foundations/tokens.json`, in the exact shape the Archie Labs Design System reads, a draft until both approvers approve it. The constraint on reading the repository now says the Design System can sync from GitHub. Why: the maintainer wants the tokens readable from the repository, and a git-ignored file never reaches GitHub.
-Recent updates: Earlier today: the mark was approved and added to `assets/`, which holds 16 approved files after the first 15 were approved by both approvers. Typography and Color went in progress in Figma, and the foundations' values were set to the design system's own format, in pixels. Before that, decks became Claude Slides styled by the Archie Labs Design System, and documents Claude Docs, brand-light.
+Latest update: No approval step: what the maintainer designs (colors, typography, tokens, logos, images) and new deliverable types are approved by default. The Approvers role and the pending markers are gone, and "Brand inputs needed" marks Color, Typography and the gradients resolved. Why: the maintainer asked to remove the approval process.
+Recent updates: Earlier today: the token file was committed in `foundations/tokens.json`, in the exact shape the Archie Labs Design System reads, so the Design System can sync from GitHub; the mark was added to `assets/`; and Typography and Color were designed in Figma. Before that, decks became Claude Slides styled by the Archie Labs Design System, and documents Claude Docs, brand-light.
 Scope: the whole Archie Labs Brand & Communications System, as an internal product: what it is, who it serves, what it produces, how people and AI agents use it, how it's checked and governed, and what the MVP includes. Format-level rules go in each format's SPEC.md, which this PRD links to.
 Purpose: the foundation for every architecture and implementation decision in this repository. Nothing is built (foundations, the design system, skills, checks) before this PRD defines it.
 -->
@@ -11,9 +11,9 @@ Purpose: the foundation for every architecture and implementation decision in th
 # Archie Labs Brand & Communications System
 
 **Audience:** everyone at Archie Labs who requests or writes deliverables, the AI agents that produce them, and the system's maintainer.
-**Description:** an AI-ready source of truth for the Archie Labs brand that turns approved design standards into consistent, editable, branded business deliverables.
+**Description:** an AI-ready source of truth for the Archie Labs brand that turns its design standards into consistent, editable, branded business deliverables.
 **Source:** this repository. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
-**Status:** Defined, not built. Of the brand foundations, only the logo and image files in `assets/` are approved so far ("Brand inputs needed"). The design system, skills and checks don't exist yet.
+**Status:** Defined, not built. The brand foundations designed so far (colors, typography, spacing, radius, shadows, gradients, the logo and images) are in `foundations/` and `assets/` ("Brand inputs needed"). The design system, skills and checks don't exist yet.
 
 ---
 
@@ -21,7 +21,7 @@ Purpose: the foundation for every architecture and implementation decision in th
 
 Archie Labs is Archie's professional services arm: custom builds and consulting. Clients and prospects judge much of its work through deliverables: presentations, proposals, reports and documents. This system makes the Archie Labs standard the default for every one of them. Anyone at Archie Labs asks for a deliverable in plain words, and a person or an AI agent produces it on brand, well structured and editable, without a designer working on each one.
 
-It's not a web application, a UI component library or a folder of templates. It's a set of approved standards that people and AI agents can read and apply, and the design system, skills and checks that put those standards to work. **The goal isn't only to standardize design. It's to make design standards executable by AI.**
+It's not a web application, a UI component library or a folder of templates. It's a set of standards that people and AI agents can read and apply, and the design system, skills and checks that put those standards to work. **The goal isn't only to standardize design. It's to make design standards executable by AI.**
 
 ℹ️ Related: a summary for leadership is in [documents/project-brief.md](documents/project-brief.md). How the repository is organized is in [ARCHITECTURE.md](ARCHITECTURE.md), the design language in [DESIGN.md](DESIGN.md), and the reasons behind significant decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -49,17 +49,16 @@ The approach mirrors Archie's own: clarity before code. Archie writes a blueprin
 | --- | --- | --- |
 | Consumer | Consultants, delivery and project leads, business development, leadership | Supplies content, states the objective and audience, requests deliverables, reviews and sends them |
 | Maintainer | Julio Caunedo, the designer responsible for the brand | Keeps brand definitions, design standards, the design system, skills, validation rules, versions and governance |
-| Approvers | Julio Caunedo and Albert Santalo | Both approve every change to brand standards and rules, and every new deliverable type. Albert Santalo also approves contract clauses ("Governance and ownership") |
-| AI agent | Claude, and other compatible AI environments where possible | Produces and reviews deliverables within the approved standards |
+| AI agent | Claude, and other compatible AI environments where possible | Produces and reviews deliverables within the standards |
 | Reader | Clients, prospects, partners, Archie leadership | Receives the deliverable. Rarely uses the system, but it's built for them in the end |
 
-✅ **Resolved:** Julio Caunedo maintains the system. Julio Caunedo and Albert Santalo are its approvers, and a change needs both of them to approve it.
+✅ **Resolved:** Julio Caunedo maintains the system. There are no approvers: what the maintainer designs is approved by default ("Governance and ownership").
 
 Consumers never need to know how the system works inside. Maintenance and consumption are separate: a consumer asks for a deliverable and reviews it; only the maintainer changes the standards.
 
 ## What users need
 
-- **Consumers:** to ask in plain words and get a deliverable they can send after a review; never to specify fonts, colors, margins or layouts; to see the brand (colors, typefaces, logos, approved examples) in one place, without opening the repository; to edit the result on claude.ai, or in PowerPoint or Word after an export, without breaking its design; to know what's missing or unconfirmed in a draft.
+- **Consumers:** to ask in plain words and get a deliverable they can send after a review; never to specify fonts, colors, margins or layouts; to see the brand (colors, typefaces, logos, examples) in one place, without opening the repository; to edit the result on claude.ai, or in PowerPoint or Word after an export, without breaking its design; to know what's missing or unconfirmed in a draft.
 - **The maintainer:** one place to change a standard and have the design system, every skill and every check follow; a way to tell whether a deliverable meets the standards without reviewing each one by eye.
 - **AI agents:** standards written as explicit rules with reasons and examples; specifications they can load for the format at hand; machine-readable values they use directly; a check to run on their own work.
 - **Readers:** clear, credible, consistent deliverables that read well on screen, as a PDF and printed.
@@ -72,7 +71,7 @@ The system starts with three formats. Each inherits the shared brand foundations
 
 - **Presentations:** Claude Slides decks on claude.ai, styled by the Archie Labs Design System ("Distribution and consumption"), exported to `.pptx` or PDF when needed. Specification: `deliverables/presentations/SPEC.md`.
 - **Documents:** Claude Docs on claude.ai, exported to Word (`.docx`) or PDF when needed. Specification: `deliverables/documents/SPEC.md`.
-- **PDF:** a distribution and publishing format, exported from an approved presentation or document. Specification: `deliverables/pdf/SPEC.md`.
+- **PDF:** a distribution and publishing format, exported from a finished presentation or document. Specification: `deliverables/pdf/SPEC.md`.
 
 ✅ **Resolved:** for now, the system makes no PowerPoint or Word files of its own: no `.potx` or `.dotx` templates, and no code that fills them. Decks are Claude Slides and documents are Claude Docs, both made on claude.ai, where the team works. Native Office templates move to "Future capabilities".
 
@@ -119,7 +118,7 @@ What a deliverable is about. Each gets a recipe: its purpose, audience, required
 
 ⚠️ **Assumption:** a pitch deck is made for one client opportunity, and a capabilities deck is general, for any audience. That's what tells the two apart. Also in Open questions.
 
-The MVP's approved examples are a pitch deck and a client proposal ("MVP scope"). Recipes for all five follow right after the MVP, starting with those two.
+The MVP's examples are a pitch deck and a client proposal ("MVP scope"). Recipes for all five follow right after the MVP, starting with those two.
 
 Later candidates, each added when the need shows: statements of work, discovery and findings reports, status reports, workshop decks, case studies, executive summaries, one-pagers, investor presentations, white papers, business reports, internal communications, marketing collateral, business stationery, branded spreadsheets.
 
@@ -144,10 +143,10 @@ The same workflow for an AI agent and, where it applies, a person working by han
 
 ### Brand foundations
 
-- One shared source of truth for the brand: identity, logo variants and usage, color palette and approved combinations, typography and hierarchy, spacing, composition and alignment, layout grids, graphic elements, iconography, photography and illustration, data visualization, voice and tone.
+- One shared source of truth for the brand: identity, logo variants and usage, color palette and the combinations to use, typography and hierarchy, spacing, composition and alignment, layout grids, graphic elements, iconography, photography and illustration, data visualization, voice and tone.
 - Values that tools consume directly (colors, type, spacing, grids) are machine-readable. Rules that need judgment (composition, imagery, voice) are written guidelines with examples and counterexamples.
-- A definition that isn't approved yet is marked pending, never filled with a guess.
-- The Archie Labs Design System, a claude.ai artifact, is both the brand guide people browse and the source every deck takes its styles from: colors and approved combinations, typography, logos and other assets, and the approved examples. It's published from the foundations, the assets and the examples, and never edited by hand, so it can't drift from them ("Distribution and consumption").
+- A definition that doesn't exist yet is marked to be defined, never filled with a guess.
+- The Archie Labs Design System, a claude.ai artifact, is both the brand guide people browse and the source every deck takes its styles from: colors and the combinations to use, typography, logos and other assets, and the examples. It's published from the foundations, the assets and the examples, and never edited by hand, so it can't drift from them ("Distribution and consumption").
 
 ### Presentations
 
@@ -165,7 +164,7 @@ A doc uses Docs' own headings, lists, tables and table of contents, so it keeps 
 
 ### PDF
 
-- A PDF is exported from an approved presentation or document, so it matches its source exactly.
+- A PDF is exported from its presentation or document, so it matches its source exactly.
 - The PDF rules under "Formats" apply to every PDF.
 
 ### AI skills
@@ -191,9 +190,9 @@ Every skill reads the shared foundations and specifications. No skill keeps its 
 
 ✅ **Resolved:** the foundations' values are stored in the design system's own format and units, so the design system is published from them as they are. Format-agnostic tokens in points, converted on publishing, were the other option: decks are the only consumer of the values for now, and a conversion is one more place for a value to drift.
 
-✅ **Resolved:** the token file is committed in `foundations/`, not kept in the ignored `output/` folder, so the Design System's Sync from GitHub can read it. Its values stay a draft, marked as such in the file and its README, until both approvers approve them.
+✅ **Resolved:** the token file is committed in `foundations/`, not kept in the ignored `output/` folder, so the Design System's Sync from GitHub can read it.
 
-- **No invented standards.** Colors, typefaces, logos and visual standards come only from approved brand material. A missing definition is marked pending.
+- **No invented standards.** Colors, typefaces, logos and visual standards come only from the brand's source, designed in Figma. A missing definition is marked to be defined.
 - **Shared foundations, format-specific adaptations.** A slide and a document page express the same brand differently. Each format's specification adapts the foundations without redefining them.
 - **Consistency without rigidity.** Layouts are chosen by what the content has to communicate. The standards set the boundaries. Agents apply professional judgment within them.
 - **Same bar for every deliverable.** An internal memo meets the same quality bar as a client proposal.
@@ -204,7 +203,7 @@ The overall design language is in [DESIGN.md](DESIGN.md).
 ## AI generation requirements
 
 - **Apply the standards without being asked.** The requester never has to specify typography, colors, margins or layout.
-- **Never redefine an approved standard.** An agent that finds a standard that doesn't fit a request says so. It doesn't work around the standard.
+- **Never redefine a standard.** An agent that finds a standard that doesn't fit a request says so. It doesn't work around the standard.
 - **Ask, don't guess.** When a required input is missing, the agent asks for it or leaves a visible placeholder.
 - **Facts come from people.** Agents never invent client names, results, metrics, quotes, prices, dates, team members or commitments.
 - **No legal drafting.** Agents never write contract or legal terms. A statement of work uses only approved clause text, word for word ("Governance and ownership").
@@ -246,7 +245,7 @@ Each skill shared outside the repository is packaged with the foundations and sp
 
 Every deliverable is checked for:
 
-- Brand compliance: approved typefaces, colors and logo usage.
+- Brand compliance: the brand's typefaces, colors and logo usage.
 - Layout: consistency, alignment, spacing and visual hierarchy.
 - Content density: no overcrowded slides or pages.
 - Text overflow and clipping.
@@ -262,8 +261,10 @@ Checks a program can make (fonts, colors, slide size, required sections, overflo
 
 - **One source of truth.** Every standard is defined once. The design system, skills and packages are built from it or point to it, and never duplicate it.
 - **Specifications before implementation.** A design system change, recipe or skill is built only after its specification exists.
-- **Changes are reviewed.** A change to a brand standard goes through a pull request, is recorded in [CHANGELOG.md](CHANGELOG.md), and is approved by both approvers, Julio Caunedo and Albert Santalo. A new deliverable type (a format or content-type recipe) needs the same approval before the team uses it. Each individual deliverable is still reviewed and sent by its requester ("How a deliverable gets made"). A decision someone might reopen gets its reason in [DECISIONS.md](DECISIONS.md).
+- **Changes are recorded.** A change to a brand standard is recorded in [CHANGELOG.md](CHANGELOG.md). It needs no approval, and neither does a new deliverable type (a format or content-type recipe). Each individual deliverable is still reviewed and sent by its requester ("How a deliverable gets made"). A decision someone might reopen gets its reason in [DECISIONS.md](DECISIONS.md).
 - **Versioned.** The system has a version, and each release is tagged ([CONVENTIONS.md](CONVENTIONS.md), "Versioning"). Packaged skills and the published design system carry the version they were built from.
+
+✅ **Resolved:** there's no approval process. What the maintainer designs in Figma (colors, typography, tokens, logos, images) and new deliverable types are approved by default. The review by two approvers, Julio Caunedo and Albert Santalo, was dropped.
 
 ✅ **Resolved:** Albert Santalo provides and keeps the approved clauses for statements of work. A new clause, or a change to one, needs Albert's approval before any deliverable uses it. When a statement of work needs a term no approved clause covers, the agent leaves a visible placeholder and says the clause needs Albert's approval.
 
@@ -271,42 +272,40 @@ Checks a program can make (fonts, colors, slide size, required sections, overflo
 
 ✅ **Resolved:** Archie Labs has its own brand identity, separate from Archie's. Its foundations are its own, and nothing is taken from the Archie brand.
 
-⚠️ **Pending:** the Archie Labs brand is being created in Figma. Only the logo and image files in `assets/` are approved so far.
+ℹ️ The Archie Labs brand is designed in Figma, and what's designed there is approved by default ("Governance and ownership"): the colors, typography, spacing, radius, shadows and gradients in `foundations/tokens.json`, and the logo and image files in `assets/`.
 
-ℹ️ The maintainer designs the brand in Figma: colors, typography, assets and example slides. The approved values and assets come into the repository from there.
+ℹ️ The maintainer designs the brand in Figma: colors, typography, assets and example slides. Its values and assets come into the repository from there.
 
-✅ **Resolved:** the 16 files in `assets/` are approved by both approvers, Julio Caunedo and Albert Santalo (Dec 02, 2026): the seven logo variants, the mark and the three mesh gradient images, each described below. The colors, the typography and the gradient styles in Figma are still pending, so their values are a draft in `foundations/tokens.json`, synced from Figma.
+Below, what's marked ✅ is designed. Anything else, and what a ⚠️ names, is still to define. None of it will be invented.
 
-Below, only what's marked ✅ is approved. Every other item stays pending until it's created and approved. None will be invented.
+- **Logo:** files for every variant (full, mark, light and dark backgrounds), clear space and minimum size, and misuse examples.
 
-- **Logo:** approved files for every variant (full, mark, light and dark backgrounds), clear space and minimum size, and misuse examples.
+  ✅ **Resolved:** the seven variants of the full logo and the mark are in `assets/`. The full logo: the default (dark gray wordmark, red badge), white with a red badge, all white, all red, all black, and two with a gradient wordmark (red badge, dark badge). The mark: the "A" on its own, in an angular gradient of the four main colors, with the same stops as the `gradient/spectrum/logo` style (`archielabs-mark.png`). The files are SVG and PNG; the two gradient logos and the mark are PNG only, because SVG has no angular gradient. Their source is `archielabs-brand.ds`, Logos page, one component each. ⚠️ Some of the logo's colors aren't in the palettes being designed: its red, #D8402F (pomegranate's main color is #EE221B), and three colors of the gradient wordmark (#7932E5, #E60034, #EE4F4A), whose gradient isn't the one the mark uses. ⚠️ Still to define: when each variant is used, clear space, minimum size and misuse examples.
+- **Color:** the palette with exact values, the combinations to use, and a chart palette.
 
-  ✅ **Resolved:** the seven variants of the full logo and the mark are approved, and kept in `assets/`. The full logo: the default (dark gray wordmark, red badge), white with a red badge, all white, all red, all black, and two with a gradient wordmark (red badge, dark badge). The mark: the "A" on its own, in an angular gradient of the four main colors, with the same stops as the `gradient/spectrum/logo` style (`archielabs-mark.png`). The files are SVG and PNG; the two gradient logos and the mark are PNG only, because SVG has no angular gradient. Their source is `archielabs-brand.ds`, Logos page, one component each. ⚠️ Some of the logo's colors aren't in the palettes being designed: its red, #D8402F (pomegranate's main color is #EE221B), and three colors of the gradient wordmark (#7932E5, #E60034, #EE4F4A), whose gradient isn't the one the mark uses. ⚠️ Still to define: when each variant is used, clear space, minimum size and misuse examples.
-- **Color:** the palette with exact values, approved combinations, and a chart palette.
+  ✅ **Resolved:** the four main colors are designed in Figma: #0F9EFE, #1866F7, #AD16DB and #EE221B, each with a 50–950 scale (`archielabs-brand.ds`, Color page and `primitives`). Their names (cerulean, denim, amethyst, pomegranate) are the nearest names from Name That Color (chir.ag). Combinations and the chart palette are still to be defined.
 
-  ℹ️ **In progress:** the four main colors are designed in Figma: #0F9EFE, #1866F7, #AD16DB and #EE221B, each with a 50–950 scale (`archielabs-brand.ds`, Color page and `primitives`). They're pending approval by Julio Caunedo and Albert Santalo. Their names (cerulean, denim, amethyst, pomegranate) are the nearest names from Name That Color (chir.ag), still working names until approval. Combinations and the chart palette are still to be defined.
-
-  ℹ️ **In progress:** a draft of the semantic color roles is in the same file's `semantic` collection, following archielabs.ds's tone model: `colors/tone/*` with brand (denim), accent (amethyst), emphasis (cerulean), highlight (pomegranate), neutral (gray), info (cerulean) and destructive (pomegranate); `colors/foreground/*` for text; `colors/background/*` for surfaces, with `colors/card/*` following it. Each core family's base variable carries its usage: brand for core identity (primary brand expression and key interactions), accent for complementary identity (supporting colors, secondary expression), emphasis for visual distinction (elements needing prominence or differentiation), highlight for selective attention (occasional highlights, special features, decorative elements), neutral as the UI foundation (backgrounds, surfaces, text, borders). ⚠️ success and warning wait for green and amber palettes, which don't exist yet. ⚠️ highlight and destructive share pomegranate, so a highlight and an error look the same; and info shares cerulean with emphasis.
+  ✅ **Resolved:** the semantic color roles are in the same file's `semantic` collection, following archielabs.ds's tone model: `colors/tone/*` with brand (denim), accent (amethyst), emphasis (cerulean), highlight (pomegranate), neutral (gray), info (cerulean) and destructive (pomegranate); `colors/foreground/*` for text; `colors/background/*` for surfaces, with `colors/card/*` following it. Each core family's base variable carries its usage: brand for core identity (primary brand expression and key interactions), accent for complementary identity (supporting colors, secondary expression), emphasis for visual distinction (elements needing prominence or differentiation), highlight for selective attention (occasional highlights, special features, decorative elements), neutral as the UI foundation (backgrounds, surfaces, text, borders). ⚠️ success and warning wait for green and amber palettes, which don't exist yet. ⚠️ highlight and destructive share pomegranate, so a highlight and an error look the same; and info shares cerulean with emphasis.
 - **Typography:** typefaces and their licenses (use in Claude Slides, embedding in exported PDFs and Office files), how they behave in Google Slides, and the closest fonts Claude Docs offers ("Formats").
 
-  ℹ️ **In progress:** the typeface is Geist. In Figma, the 55 text styles (11 sizes, each in 5 weights) take their font, weight, size, line height and paragraph gap from the type variables, and the Typography page shows each one with its specs. Pending approval by Julio Caunedo and Albert Santalo. ⚠️ Still to confirm: Geist's license for each use, and the closest font Claude Docs offers. The weights between the standard ones (350, 450, 550, 650) need Geist loaded as a variable font. ⚠️ `paragraph-gap/5xl` is 24 px, between 36 (`4xl`) and 64 (`6xl`): to confirm.
+  ✅ **Resolved:** the typeface is Geist. In Figma, the 55 text styles (11 sizes, each in 5 weights) take their font, weight, size, line height and paragraph gap from the type variables, and the Typography page shows each one with its specs. ⚠️ Still to confirm: Geist's license for each use, and the closest font Claude Docs offers. The weights between the standard ones (350, 450, 550, 650) need Geist loaded as a variable font. ⚠️ `paragraph-gap/5xl` is 24 px, between 36 (`4xl`) and 64 (`6xl`): to confirm.
 - **Imagery and illustration:** style, sources and licensing.
 - **Icons and graphic elements:** the icon set and any brand shapes or patterns.
 
-  ✅ **Resolved:** three mesh gradient images are approved: `archielabs-gradient-mesh-1.png` to `-3.png` in `assets/`, each 1920 × 1080. The other gradients, kept as paint styles in Figma, are still pending with the colors. ⚠️ Still to define: the icon set, and any other shapes or patterns.
+  ✅ **Resolved:** three mesh gradient images, `archielabs-gradient-mesh-1.png` to `-3.png` in `assets/`, each 1920 × 1080. The other 16 gradients are tokens, from Figma's paint styles. ⚠️ Still to define: the icon set, and any other shapes or patterns.
 - **Voice and tone:** how Archie Labs sounds, by audience.
-- **Approved text:** the confidentiality notice, standard disclaimers and statement-of-work clauses (Albert Santalo).
-- **Reference material:** current Archie Labs deliverables to audit, and content cleared for use in approved examples.
+- **Standard text:** the confidentiality notice, standard disclaimers and statement-of-work clauses (Albert Santalo).
+- **Reference material:** current Archie Labs deliverables to audit, and content cleared for use in examples.
 
 ## MVP scope
 
-1. Approved brand foundations.
-2. The Archie Labs Design System: a claude.ai artifact that shows the approved foundations, assets and examples, and styles every deck.
+1. The brand foundations.
+2. The Archie Labs Design System: a claude.ai artifact that shows the foundations, assets and examples, and styles every deck.
 3. The core repository documentation.
 4. The presentation specification.
 5. The document specification.
-6. One approved presentation example, as a Claude Slides deck.
-7. One approved document example, as a Claude Doc.
+6. One presentation example, as a Claude Slides deck.
+7. One document example, as a Claude Doc.
 8. The create-presentation skill.
 9. The create-document skill.
 10. The brand-review skill.
@@ -315,15 +314,15 @@ Below, only what's marked ✅ is approved. Every other item stays pending until 
 
 The MVP doesn't implement every content type. It proves the two formats end to end.
 
-✅ **Resolved:** the approved presentation example is a pitch deck, and the approved document example is a client proposal, both with made-up client data. They're the two deliverables that present a business opportunity and turn a prospect into a client, the system's first objective ("Business objectives").
+✅ **Resolved:** the presentation example is a pitch deck, and the document example is a client proposal, both with made-up client data. They're the two deliverables that present a business opportunity and turn a prospect into a client, the system's first objective ("Business objectives").
 
 ## Roadmap
 
 1. **Specifications and setup.** This PRD, the core documentation, the repository restructured for its purpose.
-2. **Brand foundations.** The brand assets created and approved ("Brand inputs needed"), then written as tokens and guidelines, and published as the Archie Labs Design System. It adds each approved example as phases 4 and 5 produce it.
+2. **Brand foundations.** The brand assets created ("Brand inputs needed"), then written as tokens and guidelines, and published as the Archie Labs Design System. It adds each example as phases 4 and 5 produce it.
 3. **Platform check.** What Claude Slides, Claude Docs and the Design System artifact can and can't do, tested against the requirements: the design system as everyone's default, the fidelity of exports (`.pptx`, `.docx`, PDF, fonts), and import into Google Slides ([ARCHITECTURE.md](ARCHITECTURE.md), "Platform check").
-4. **Presentations.** The specification, the design system's slide patterns, the approved example, the create-presentation skill and its checks.
-5. **Documents.** The specification, the approved example, the create-document skill and its checks, in Claude Docs.
+4. **Presentations.** The specification, the design system's slide patterns, the example, the create-presentation skill and its checks.
+5. **Documents.** The specification, the example, the create-document skill and its checks, in Claude Docs.
 6. **Review and distribution.** The brand-review skill, packaging for the chosen channels, onboarding for the team, tested with people who aren't designers.
 7. **After the MVP.** Recipes for the five core content types: pitch deck and client proposal first, then capabilities deck, project specifications and roadmap. Then the future capabilities, each when a need is shown.
 

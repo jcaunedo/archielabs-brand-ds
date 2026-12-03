@@ -1,12 +1,12 @@
 # Archie Labs Brand & Communications System
 
-An AI-ready brand and communications design system for Archie Labs. It turns approved design standards into consistent, editable, branded business deliverables, made on claude.ai: Claude Slides decks, Claude Docs documents, and their PowerPoint, Word and PDF exports.
+An AI-ready brand and communications design system for Archie Labs. It turns its design standards into consistent, editable, branded business deliverables, made on claude.ai: Claude Slides decks, Claude Docs documents, and their PowerPoint, Word and PDF exports.
 
 This repository is **not** a web application, a product UI design system or a component library. Don't bring in web conventions (React, CSS, Tailwind, pixels, breakpoints, components) or conventions from other repositories unless this file or [PRD.md](PRD.md) asks for them.
 
 ## Status
 
-Defined, not built. [PRD.md](PRD.md) is written. Of the brand foundations, only the logo and image files in [assets/](assets/) are approved; the colors and typography are a draft in [foundations/tokens.json](foundations/tokens.json), pending approval, and no design system, skills or checks exist. Until they do, don't generate a deliverable as if the system were complete: say what's missing ([PRD.md](PRD.md), "Brand inputs needed").
+Defined, not built. [PRD.md](PRD.md) is written. The brand foundations designed so far are in [foundations/](foundations/) (tokens) and [assets/](assets/) (logos and images), synced from Figma and approved by default. No design system, skills or checks exist yet. Until they do, don't generate a deliverable as if the system were complete: say what's missing ([PRD.md](PRD.md), "Brand inputs needed").
 
 ## Project
 
@@ -16,7 +16,7 @@ Defined, not built. [PRD.md](PRD.md) is written. Of the brand foundations, only 
 | Core deliverables | Pitch deck, capabilities deck, project specifications, roadmap, client proposal, generated on claude.ai ([PRD.md](PRD.md), "Content types") |
 | Formats | Presentations: Claude Slides, 16:9, styled by the Archie Labs Design System. Documents: Claude Docs, brand-light. PDF: exported from either, the main way deliverables are shared |
 | Users | Consumers request deliverables. The maintainer keeps the standards ([PRD.md](PRD.md), "Who it serves") |
-| Figma | `archielabs-brand.ds` (`fileKey` `QPbgTQK6WYk8UcJccYuYXo`): where the brand is designed. Its `primitives` collection started as a copy of `archielabs.ds` (`w8YHn6HqwgvKEyFOYkDFmW`): of that file's `primitives`, it keeps the spacing, the 14 base radius sizes, the font sizes and paragraph gaps, and only white, black and the gray and slate scales of the colors. The Archie Labs main colors (`color/cerulean`, `denim`, `amethyst`, `pomegranate`, each pointing to its main step of a 50–950 scale) are designed here and shown on the Color page, with the gray and slate scales. `font-family` and `font-weight` come from the source's `semantic` collection (Archie mode). The `shadow/*` variables and effect styles are shadcn's seven shadows (Tailwind v4, `2xs` to `2xl`), and the `line-height/*` values are Tailwind v4's default leading for each font size, in px (`xxs`, which Tailwind doesn't have, is 16). Its `semantic` collection drafts the color roles (`colors/tone/*`, `colors/foreground/*`, `colors/background/*` and `colors/card/*`) as aliases of `primitives`. Its gradient paint styles (`gradient/*`, Styles page) take their colors from the color variables. Its 55 text styles (11 sizes, each in 5 weights, in Geist) take every spec from the type variables, and its Typography page shows each one with its name, specs and a sample. Its Logos page holds eight components, the seven logo variants and the mark, exported to `assets/` with the mesh gradient images: those 16 files are approved. Its variables and styles are synced, as a draft, to `foundations/tokens.json`. Nothing else in the file is an approved Archie Labs value yet |
+| Figma | `archielabs-brand.ds` (`fileKey` `QPbgTQK6WYk8UcJccYuYXo`): where the brand is designed. Its `primitives` collection started as a copy of `archielabs.ds` (`w8YHn6HqwgvKEyFOYkDFmW`): of that file's `primitives`, it keeps the spacing, the 14 base radius sizes, the font sizes and paragraph gaps, and only white, black and the gray and slate scales of the colors. The Archie Labs main colors (`color/cerulean`, `denim`, `amethyst`, `pomegranate`, each pointing to its main step of a 50–950 scale) are designed here and shown on the Color page, with the gray and slate scales. `font-family` and `font-weight` come from the source's `semantic` collection (Archie mode). The `shadow/*` variables and effect styles are shadcn's seven shadows (Tailwind v4, `2xs` to `2xl`), and the `line-height/*` values are Tailwind v4's default leading for each font size, in px (`xxs`, which Tailwind doesn't have, is 16). Its `semantic` collection drafts the color roles (`colors/tone/*`, `colors/foreground/*`, `colors/background/*` and `colors/card/*`) as aliases of `primitives`. Its gradient paint styles (`gradient/*`, Styles page) take their colors from the color variables. Its 55 text styles (11 sizes, each in 5 weights, in Geist) take every spec from the type variables, and its Typography page shows each one with its name, specs and a sample. Its Logos page holds eight components, the seven logo variants and the mark, exported to `assets/` with the mesh gradient images. Its variables and styles are synced to `foundations/tokens.json`. What's designed in the file is approved by default |
 | Work tracking | ⚠️ Not set ([CONVENTIONS.md](CONVENTIONS.md), "IDs") |
 
 ## Where things are
@@ -29,9 +29,9 @@ Read these before working on the area they cover. Each one has one job; don't du
 - **[CONVENTIONS.md](CONVENTIONS.md):** naming, files, units, versions, commits, and how specs are written.
 - **[DECISIONS.md](DECISIONS.md):** why significant decisions were made, and the alternatives turned down. Grep it before proposing a change of direction.
 - **[CHANGELOG.md](CHANGELOG.md):** what changed in each version.
-- **[foundations/](foundations/):** the brand values: `tokens.json`, in the shape the Design System reads, and the README the design system opens with. A draft synced from Figma until both approvers approve it ([DESIGN.md](DESIGN.md), "The token file keeps the design system's shape and Figma's aliases").
+- **[foundations/](foundations/):** the brand values: `tokens.json`, in the shape the Design System reads, and the README the design system opens with. Synced from Figma ([DESIGN.md](DESIGN.md), "The token file keeps the design system's shape and Figma's aliases").
 - **`guidelines/`, `deliverables/<format>/SPEC.md`:** the rules that need judgment, and each format's rules, once they exist.
-- **[assets/](assets/):** the approved logo and image files, exported from Figma. A sync never replaces one without approval ([DESIGN.md](DESIGN.md), "Approved asset files change only with approval").
+- **[assets/](assets/):** the logo and image files, exported from Figma.
 - **[documents/](documents/):** project documents for people (the project brief). **[explorations/index.md](explorations/index.md):** the index of explorations.
 
 ## Producing a deliverable
@@ -52,7 +52,7 @@ Never write contract or legal terms: a statement of work uses only approved clau
 
 ## Rules that always hold
 
-- **Never redefine an approved brand standard,** and never invent one. A color, typeface, logo or visual rule comes only from approved material. A missing definition is marked pending and reported, never filled with a guess.
+- **Never redefine a brand standard,** and never invent one. A color, typeface, logo or visual rule comes only from the brand's source: what's designed in Figma, synced to `foundations/` and `assets/`, and approved by default. A missing definition is marked to be defined and reported, never filled with a guess.
 - **One source of truth.** A value lives in `foundations/`, a rule in one guideline or SPEC.md. Everything else refers to it by name.
 - **Names:** Archie, Archie Core and Archie Labs are three different things and are never used interchangeably. Competitors are described accurately and fairly: the critique is about the approach, never the company.
 - **No client content in the repository.** Examples and tests use made-up data. Generated deliverables go to `output/`, which Git ignores.

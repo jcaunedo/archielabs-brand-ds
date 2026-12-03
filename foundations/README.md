@@ -2,14 +2,12 @@
 
 The brand foundations of Archie Labs, Archie's professional services arm (custom builds and consulting): its colors, type, spacing, radius, shadows and gradients as tokens, and its logo and image files. Archie Labs has its own brand, separate from Archie's.
 
-> ⚠️ **Draft.** The tokens come from the brand being designed in Figma (`archielabs-brand.ds`) and wait for approval by both approvers. Don't use them as brand standards yet. Only the logo and image files are approved.
-
-## Approved
+## Logo and images
 
 - **Logo:** seven variants of the full logo and the mark. The full logo: the default (a dark gray wordmark with a red badge), white with a red badge, all white, all red, all black, and two with a gradient wordmark (with a red or a dark badge). The mark is the "A" on its own, in an angular gradient of the four main colors. SVG and PNG; the two gradient logos and the mark are PNG only, because SVG has no angular gradient.
 - **Gradient images:** three mesh gradients, 1920 × 1080 PNG.
 
-## Pending approval
+## Tokens
 
 - **Color:** four main colors, each with a 50–950 scale: cerulean #0F9EFE, denim #1866F7, amethyst #AD16DB and pomegranate #EE221B (working names). Gray and slate scales, white and black. The roles point to them: `brand` (denim), `accent` (amethyst), `emphasis` (cerulean), `highlight` (pomegranate), `neutral` (gray), `info` (cerulean), `destructive` (pomegranate), and `foreground` (text), `background` and `card` (surfaces). Each role has `-subtle`, `-muted`, `-defined`, `-prominent` and `-strong` steps (`info` and `destructive` have no `-defined`), and `on-<role>` for text on it.
 - **Type:** Geist, and Geist Mono for code. 55 text styles: 11 sizes from 12 to 80 px (`xs` to `7xl`), each in five weights: normal 350, medium 450, semibold 550, bold 650 and black 900. Sizes `xs` to `xl` use the bodytext family and `2xl` to `7xl` the headline family; both are Geist.
@@ -33,4 +31,4 @@ The brand foundations of Archie Labs, Archie's professional services arm (custom
 
 ## Where the values come from
 
-`tokens.json` is synced from Figma's variables and styles, in the shape the Archie Labs Design System reads. The four main colors and every role are aliases (`"{denim}"`), as in Figma, so a palette change reaches every role that uses it. Figma's `danger` roles, a deprecated copy of `destructive`, are left out. A value changes in Figma first, then here, through a reviewed pull request.
+`tokens.json` is synced from Figma's variables and styles, in the shape the Archie Labs Design System reads. The four main colors and every role are aliases (`"{denim}"`), as in Figma, so a palette change reaches every role that uses it. Figma's `danger` roles, a deprecated copy of `destructive`, are left out. A value changes in Figma first, then here.

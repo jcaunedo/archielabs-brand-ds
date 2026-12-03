@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Color, in "Brand inputs needed", is now in progress: the four main colors (#0F9EFE, #1866F7, #AD16DB, #EE221B) are designed in Figma with 50–950 scales, pending approval, named cerulean, denim, amethyst and pomegranate after their nearest names in Name That Color. A draft of the semantic color roles is in the same file: tone families (highlight added, on pomegranate), each core family's usage, foreground, background and card. success and warning wait for green and amber palettes; combinations and the chart palette are still to be defined.
-Recent updates: Decks became Claude Slides styled by the Archie Labs Design System artifact, and documents Claude Docs, brand-light; PowerPoint and Word templates moved to Future capabilities. Earlier the same day, the brand guide joined the MVP, the five core content types were set, and ownership and channels were settled.
+Latest update: The mark is approved and in `assets/` as `archielabs-mark.png`: the "A" on its own, now a component on Figma's Logos page. `assets/` holds 16 approved files. The Logo note also describes the gradient wordmark more exactly. Why: the maintainer confirmed the shape is the mark, and both approvers approved it.
+Recent updates: Earlier today: the first 15 files in `assets/` (seven logo variants and three mesh gradient images) were approved by both approvers, after being kept there as drafts. Typography and Color went in progress in Figma, and how the foundations' values are stored was settled (the Archie Labs Design System's own format, in pixels). Before that, decks became Claude Slides styled by the Archie Labs Design System, and documents Claude Docs, brand-light.
 Scope: the whole Archie Labs Brand & Communications System, as an internal product: what it is, who it serves, what it produces, how people and AI agents use it, how it's checked and governed, and what the MVP includes. Format-level rules go in each format's SPEC.md, which this PRD links to.
 Purpose: the foundation for every architecture and implementation decision in this repository. Nothing is built (foundations, the design system, skills, checks) before this PRD defines it.
 -->
@@ -13,7 +13,7 @@ Purpose: the foundation for every architecture and implementation decision in th
 **Audience:** everyone at Archie Labs who requests or writes deliverables, the AI agents that produce them, and the system's maintainer.
 **Description:** an AI-ready source of truth for the Archie Labs brand that turns approved design standards into consistent, editable, branded business deliverables.
 **Source:** this repository. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
-**Status:** Defined, not built. The brand foundations aren't approved yet ("Brand inputs needed"). The design system, skills and checks don't exist yet.
+**Status:** Defined, not built. Of the brand foundations, only the logo and image files in `assets/` are approved so far ("Brand inputs needed"). The design system, skills and checks don't exist yet.
 
 ---
 
@@ -186,10 +186,10 @@ Every skill reads the shared foundations and specifications. No skill keeps its 
 
 ## Design requirements
 
-- **Format-agnostic tokens.** Design tokens never depend on CSS, Tailwind, browsers or other web concepts.
-- **Explicit units.** Measurements are given in units each format understands (points, inches, millimeters), with explicit mappings where a format needs a conversion. Never pixels.
+- **Tokens in the design system's format.** The foundations' values are stored as the Archie Labs Design System reads them: a list of `{name, value, usage}` entries per family.
+- **Explicit units.** Every length carries its unit: pixels, on Claude Slides' 1920 × 1080 canvas.
 
-⚠️ **Decision needed:** how the foundations' values are stored. The Design System artifact, which styles every deck, reads only its own list of tokens, in pixels on Slides' 1920 × 1080 canvas (2 px per point), and can't read the W3C Design Tokens format. Options: keep the foundations in the design system's own format and units, so it's published from them as they are; or keep format-agnostic tokens in points and convert them when the design system is published. Recommended: the first, since decks are the only consumer of the values for now, and a conversion is one more place for a value to drift. Also in Open questions.
+✅ **Resolved:** the foundations' values are stored in the design system's own format and units, so the design system is published from them as they are. Format-agnostic tokens in points, converted on publishing, were the other option: decks are the only consumer of the values for now, and a conversion is one more place for a value to drift.
 - **No invented standards.** Colors, typefaces, logos and visual standards come only from approved brand material. A missing definition is marked pending.
 - **Shared foundations, format-specific adaptations.** A slide and a document page express the same brand differently. Each format's specification adapts the foundations without redefining them.
 - **Consistency without rigidity.** Layouts are chosen by what the content has to communicate. The standards set the boundaries. Agents apply professional judgment within them.
@@ -268,21 +268,29 @@ Checks a program can make (fonts, colors, slide size, required sections, overflo
 
 ✅ **Resolved:** Archie Labs has its own brand identity, separate from Archie's. Its foundations are its own, and nothing is taken from the Archie brand.
 
-⚠️ **Pending:** the Archie Labs brand assets don't exist yet. They're to be created.
+⚠️ **Pending:** the Archie Labs brand is being created in Figma. Only the logo and image files in `assets/` are approved so far.
 
 ℹ️ The maintainer designs the brand in Figma: colors, typography, assets and example slides. The approved values and assets come into the repository from there.
 
-Nothing below is defined yet. Each item stays pending until it's created and approved. None will be invented.
+✅ **Resolved:** the 16 files in `assets/` are approved by both approvers, Julio Caunedo and Albert Santalo (Dec 02, 2026): the seven logo variants, the mark and the three mesh gradient images, each described below. The colors, the typography and the gradient styles in Figma are still pending, so their values stay a dry run in `output/`, and `foundations/` doesn't exist yet.
+
+Below, only what's marked ✅ is approved. Every other item stays pending until it's created and approved. None will be invented.
 
 - **Logo:** approved files for every variant (full, mark, light and dark backgrounds), clear space and minimum size, and misuse examples.
+
+  ✅ **Resolved:** the seven variants of the full logo and the mark are approved, and kept in `assets/`. The full logo: the default (dark gray wordmark, red badge), white with a red badge, all white, all red, all black, and two with a gradient wordmark (red badge, dark badge). The mark: the "A" on its own, in an angular gradient of the four main colors, with the same stops as the `gradient/spectrum/logo` style (`archielabs-mark.png`). The files are SVG and PNG; the two gradient logos and the mark are PNG only, because SVG has no angular gradient. Their source is `archielabs-brand.ds`, Logos page, one component each. ⚠️ Some of the logo's colors aren't in the palettes being designed: its red, #D8402F (pomegranate's main color is #EE221B), and three colors of the gradient wordmark (#7932E5, #E60034, #EE4F4A), whose gradient isn't the one the mark uses. ⚠️ Still to define: when each variant is used, clear space, minimum size and misuse examples.
 - **Color:** the palette with exact values, approved combinations, and a chart palette.
 
   ℹ️ **In progress:** the four main colors are designed in Figma: #0F9EFE, #1866F7, #AD16DB and #EE221B, each with a 50–950 scale (`archielabs-brand.ds`, Color page and `primitives`). They're pending approval by Julio Caunedo and Albert Santalo. Their names (cerulean, denim, amethyst, pomegranate) are the nearest names from Name That Color (chir.ag), still working names until approval. Combinations and the chart palette are still to be defined.
 
   ℹ️ **In progress:** a draft of the semantic color roles is in the same file's `semantic` collection, following archielabs.ds's tone model: `colors/tone/*` with brand (denim), accent (amethyst), emphasis (cerulean), highlight (pomegranate), neutral (gray), info (cerulean) and destructive (pomegranate); `colors/foreground/*` for text; `colors/background/*` for surfaces, with `colors/card/*` following it. Each core family's base variable carries its usage: brand for core identity (primary brand expression and key interactions), accent for complementary identity (supporting colors, secondary expression), emphasis for visual distinction (elements needing prominence or differentiation), highlight for selective attention (occasional highlights, special features, decorative elements), neutral as the UI foundation (backgrounds, surfaces, text, borders). ⚠️ success and warning wait for green and amber palettes, which don't exist yet. ⚠️ highlight and destructive share pomegranate, so a highlight and an error look the same; and info shares cerulean with emphasis.
 - **Typography:** typefaces and their licenses (use in Claude Slides, embedding in exported PDFs and Office files), how they behave in Google Slides, and the closest fonts Claude Docs offers ("Formats").
+
+  ℹ️ **In progress:** the typeface is Geist. In Figma, the 55 text styles (11 sizes, each in 5 weights) take their font, weight, size, line height and paragraph gap from the type variables, and the Typography page shows each one with its specs. Pending approval by Julio Caunedo and Albert Santalo. ⚠️ Still to confirm: Geist's license for each use, and the closest font Claude Docs offers. The weights between the standard ones (350, 450, 550, 650) need Geist loaded as a variable font.
 - **Imagery and illustration:** style, sources and licensing.
 - **Icons and graphic elements:** the icon set and any brand shapes or patterns.
+
+  ✅ **Resolved:** three mesh gradient images are approved: `archielabs-gradient-mesh-1.png` to `-3.png` in `assets/`, each 1920 × 1080. The other gradients, kept as paint styles in Figma, are still pending with the colors. ⚠️ Still to define: the icon set, and any other shapes or patterns.
 - **Voice and tone:** how Archie Labs sounds, by audience.
 - **Approved text:** the confidentiality notice, standard disclaimers and statement-of-work clauses (Albert Santalo).
 - **Reference material:** current Archie Labs deliverables to audit, and content cleared for use in approved examples.
@@ -343,7 +351,6 @@ The MVP doesn't implement every content type. It proves the two formats end to e
 ## Open questions
 
 - 🙋 Is the difference between a pitch deck and a capabilities deck right: a pitch deck for one client opportunity, a capabilities deck for any audience? (Assumption.)
-- 🙋 How are the foundations' values stored: in the Design System's own format, in pixels, or as format-agnostic tokens in points converted on publishing? ("Design requirements".)
 - 🙋 Should the system track numbers (time from request to first draft, share of deliverables made through it), and with what targets?
 
 ## Out of scope

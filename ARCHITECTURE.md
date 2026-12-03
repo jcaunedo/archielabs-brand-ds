@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Rewritten for decks made as Claude Slides with the Archie Labs Design System, and documents made as Claude Docs: no Office templates or generators in the structure; the design system as a layer and a channel; recommendations for Slides, Docs, tokens, Figma and validation; a platform check in place of the technology check. Why: the PRD moved deliverables to claude.ai's Slides and Docs. Earlier today: added the brand guide, the technology check's first results, and the claude.ai channel.
-Recent updates: Rewritten for the brand and communications system: the repository's structure, how its parts work together, distribution, and the technical recommendations. Why: the repository was repurposed from a React component library template (DECISIONS.md).
+Latest update: `assets/` holds 16 approved files: the mark was added (`archielabs-mark.png`), PNG only like the two gradient logos. Why: the maintainer confirmed the gradient "A" on the Logos page is the mark, and both approvers approved it.
+Recent updates: Earlier today: `assets/` was created with the three mesh gradient images and seven logo variants exported from Figma, first as drafts, then approved by both approvers. "From Figma" came to say how a logo, and a fill CSS can't express, come over, and that a sync doesn't replace an approved file on its own. "Tokens" said the foundations are stored in the design system's own format, in px. Before that, the file was rewritten for decks made as Claude Slides with the Archie Labs Design System and documents made as Claude Docs.
 Scope: how this repository is organized and how its parts (foundations, guidelines, deliverable modules, the design system, skills, validation, distribution) work together.
 Purpose: let anyone, person or agent, find where a thing lives and what it depends on, and add a format or content type without restructuring the repository.
 -->
@@ -33,7 +33,7 @@ archielabs-brand-ds/
 ├── foundations/         planned: brand values, machine-readable
 │   ├── README.md            The brand book the design system opens with
 │   └── tokens.json          Colors, type, spacing, radius (format: PRD.md, "Design requirements")
-├── assets/              planned: approved logo, icon, image and font files
+├── assets/              Approved logo and image files, from Figma. Planned: icons, fonts
 ├── guidelines/          planned: written rules that need judgment
 │   ├── visual-identity.md, composition.md, imagery.md
 │   ├── data-visualization.md, accessibility.md
@@ -89,9 +89,11 @@ A brand change follows the same path: the token changes in `foundations/`, the d
 
 **Documents: Claude Docs.** A doc is written through Claude's Docs connector: headings, lists, tables and a table of contents that stays current. Its brand is limited to a body and a heading font from Docs' list ([PRD.md](PRD.md), "Formats").
 
-**Tokens.** The Design System artifact reads one `tokens.json`: a list of `{name, value, usage}` entries per family (color, type, spacing, radius), with lengths in px. It can't read the W3C Design Tokens format, where names map to values. How the foundations are stored is open ([PRD.md](PRD.md), "Design requirements").
+**Tokens.** The Design System artifact reads one `tokens.json`: a list of `{name, value, usage}` entries per family (color, type, spacing, radius), with lengths in px. It can't read the W3C Design Tokens format, where names map to values. The foundations are stored in this format ([PRD.md](PRD.md), "Design requirements").
 
-**From Figma.** The maintainer designs the brand in Figma ([CLAUDE.md](CLAUDE.md), "Project"). Its variables and assets are read with the Figma tools and written into `foundations/` and `assets/`, through a reviewed pull request. Slide frames in Figma are 1920 × 1080, Claude Slides' own canvas, so values carry over without conversion.
+**From Figma.** The maintainer designs the brand in Figma ([CLAUDE.md](CLAUDE.md), "Project"). Its variables and assets are read with the Figma tools and written into `foundations/` and `assets/`, through a reviewed pull request. Slide frames in Figma are 1920 × 1080, Claude Slides' own canvas, so values carry over without conversion. A fill that CSS can't express, such as the shader behind the mesh gradients, comes over as an image: a 1920 × 1080 PNG in `assets/`, named after its style (`archielabs-gradient-mesh-1.png`). It's rendered from a screenshot of a rectangle that has the style, because Figma's asset export returns a blank image for a shader fill. A logo comes over as an SVG and a PNG at its designed size, on a transparent background, named after its component ([CONVENTIONS.md](CONVENTIONS.md), "Files and folders"). The PNG is a screenshot of the component on its own. The SVG is the Figma tools' asset export, which adds the page's background as a rectangle; that rectangle is removed. A logo filled with an angular gradient, like the two gradient logos and the mark, is PNG only: SVG has no angular gradient, and the export writes it as a CSS fill that only browsers draw.
+
+The 16 files in `assets/` are approved ([PRD.md](PRD.md), "Brand inputs needed"). A sync doesn't replace an approved file on its own: when Figma differs from it, the difference is reported, and the file changes only with both approvers' approval ([DESIGN.md](DESIGN.md), "Approved asset files change only with approval"). The token values aren't approved yet: they're a dry run in `output/`, and `foundations/` doesn't exist yet.
 
 **Validation.** Automated checks read what a deck or doc is made of: a slide's colors, fonts and sizes against the tokens, slide size, required sections from the recipe, text below the size floor, the brand's name. AI review covers what code can't judge, from the rendered slides or pages.
 

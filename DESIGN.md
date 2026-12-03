@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Renamed the semantic rule to "Semantic color roles point to primitives, with deliberate exceptions" and extended it to the `background` and `card` groups: every group names its base and text color after itself (`card/card`, `on-background`, `on-card`), and `card` points to `background`. Why: `on-foreground` had come to mean two opposite colors, and `card` duplicated `background` with values that could drift. Later: added the highlight family (pomegranate) to the rule; `on-highlight` shares `on-destructive`'s 4.3:1 limit.
-Recent updates: Earlier today: added the semantic rule (on-emphasis and on-info dark for contrast, `prominent` in the status families, `danger` pointing to `destructive`), "Main colors stay exact in their scales", "Line-height variables are pixels" and "Figma variables are scoped to what they style".
+Latest update: "Approved asset files change only with approval" now covers 16 files: the mark was added to `assets/` and approved. Why: the maintainer confirmed the gradient "A" on the Logos page is the mark, and both approvers approved it.
+Recent updates: Earlier today: that rule was added when both approvers approved the first 15 files in `assets/`; `on-info` became white to match `on-emphasis`; and the text styles rule added the cleared descriptions and the Typography page. Before that, "Text styles take every spec from this file's variables" was added, and the semantic rule was extended to the `background`, `card` and highlight groups.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -30,9 +30,9 @@ This file has two jobs:
 
 ## Design language
 
-⚠️ **Pending:** none of the brand's visual expression is approved yet ([PRD.md](PRD.md), "Brand inputs needed"). Each part below is written once the approved material arrives. Until then, agents and people don't invent it.
+⚠️ **Pending:** of the brand's visual expression, only the logo and image files in `assets/` are approved so far ([PRD.md](PRD.md), "Brand inputs needed"). Each part below is written once its approved material arrives. Until then, agents and people don't invent it.
 
-- **Brand expression:** the character of the Archie Labs brand in deliverables. Archie Labs has its own identity, separate from Archie's. ⚠️ Pending: its assets are to be created.
+- **Brand expression:** the character of the Archie Labs brand in deliverables. Archie Labs has its own identity, separate from Archie's. ⚠️ Pending: the logo, its mark and three mesh gradient images are approved; the rest is being created in Figma.
 - **Color usage:** roles (background, text, accent, data) and approved combinations. Values in `foundations/tokens.json`.
 - **Typography:** typefaces, the hierarchy and how each level is used. Values in `foundations/tokens.json`.
 - **Composition:** grids, alignment, white space and density. Values in `foundations/tokens.json`; rules in `guidelines/composition.md`.
@@ -114,12 +114,28 @@ This file has two jobs:
 
 **Rule:** in `archielabs-brand.ds`, every variable in the `semantic` collection is an alias, never a raw value. Every group names its base after itself (`brand/brand`, `background/background`, `card/card`) and the color for text on it `on-<group>`. Within `colors/tone`, each family keeps its own role set: brand, accent, emphasis, highlight and neutral have `subtle`, `muted`, `defined`, `prominent`, `strong` and `on-<family>`; info and destructive have `subtle`, `muted`, `prominent`, `strong` and `on-<family>`. `colors/foreground` (text), `colors/background` and `colors/card` (surfaces) are separate groups with `subtle` to `strong`. These exceptions are deliberate:
 
-1. **`on-emphasis` and `on-info` are dark** (`color/gray/950`), while the other tone `on-*` colors are white: white on cerulean (#0F9EFE) is about 2.9:1, below the 4.5:1 text needs. `on-destructive` and `on-highlight` are white at about 4.3:1 on pomegranate, enough for large or bold text only (dark gray isn't better, also about 4.3:1).
+1. **`on-emphasis` and `on-info` are white,** like every other tone's `on-*` color, by the maintainer's decision. White on cerulean (#0F9EFE) is about 2.9:1, below 4.5:1 for small text and 3:1 for large text. It isn't an oversight, so neither is changed to dark gray (`color/gray/950`, about 6.5:1), which both were first drafted as. Where the text must be readable, white on `emphasis/prominent` or `info/prominent` (cerulean/700) is about 5.6:1. `on-destructive` and `on-highlight` are white at about 4.3:1 on pomegranate, enough for large or bold text only (dark gray isn't better, also about 4.3:1).
 2. **The status families' fourth role is `prominent`, not `emphasis`.** It sits where the core families' `prominent` sits (step 700), and `emphasis` is already a family's name. archielabs.ds still calls it `emphasis`.
 3. **`danger` has no values of its own.** Each of its roles points to the same role in `destructive`, and its descriptions mark it deprecated. It mirrors archielabs.ds's `danger`, which duplicates `destructive` in every mode.
 4. **`card` has no values of its own.** Each of its roles points to the same role in `background` (`card/on-card` to `background/on-background`), so cards match the page until someone deliberately changes a card role.
 5. **`foreground/on-foreground` is white, and `background/on-background` is the dark text color.** They're opposites by design: the first is text on a foreground-colored (dark) surface, the second text on the background.
 
-**Why:** copying archielabs.ds again, or "making it consistent", would bring back white text on cerulean, the clashing `emphasis` role, or families that drift apart (`danger` from `destructive`, `card` from `background`). Naming the text color on a surface after `foreground` (as `background/on-foreground` once did) made one name mean two opposite colors.
+**Why:** copying archielabs.ds again, or "making it consistent", would bring back the clashing `emphasis` role or families that drift apart (`danger` from `destructive`, `card` from `background`), or undo a text color chosen on purpose: `on-emphasis` or `on-info` back to dark gray for contrast. Naming the text color on a surface after `foreground` (as `background/on-foreground` once did) made one name mean two opposite colors.
 
-**Check:** `colors/tone/emphasis/on-emphasis` and `colors/tone/info/on-info` point to `color/gray/950`; no status family has an `emphasis` role; every `colors/tone/danger/*` variable points to its `colors/tone/destructive/*` counterpart and every `colors/card/*` to its `colors/background/*` counterpart; no group other than `foreground` has an `on-foreground`.
+**Check:** `colors/tone/info/on-info` and `colors/tone/emphasis/on-emphasis` both point to `color/white`; no status family has an `emphasis` role; every `colors/tone/danger/*` variable points to its `colors/tone/destructive/*` counterpart and every `colors/card/*` to its `colors/background/*` counterpart; no group other than `foreground` has an `on-foreground`.
+
+### Text styles take every spec from this file's variables
+
+**Rule:** in `archielabs-brand.ds`, each of the 55 text styles (11 sizes, `xs` to `7xl`, each in 5 weights) has its font family, weight, size, line height and paragraph gap linked to the variable of that name in this file's `primitives`. Sizes `xs` to `xl` use `font-family/bodytext`, and `2xl` to `7xl` use `font-family/headline`; both point to `font-family/font` (Geist).
+
+**Why:** the styles came from archielabs.ds still linked to that file's variables. They looked linked, but showed that file's values (Figtree, its line heights) whatever this file's variables said. Pasting styles from archielabs.ds again brings those links back, and with them the descriptions five of the styles carried (`h1`, `h2`, `h3`, `h4`, `Page Title`, `Modal Title`). Those name product screens, and were removed here.
+
+**Check:** no text style is linked to a variable from another file (in the plugin API, `remote` is `false` for every variable in a style's `boundVariables`), each style has all five links, and every style's font is Geist. No style carries one of those product descriptions. On the Typography page, each sample uses the text style its row is named after, so it follows the variables; the name and specs beside it are plain text, updated by hand when a type variable changes.
+
+### Approved asset files change only with approval
+
+**Rule:** the 16 files in `assets/` (the seven logo variants, the mark and the three mesh gradient images) are the versions both approvers approved on Dec 02, 2026. A sync or re-export from Figma never replaces one on its own: when the Figma source differs from the approved file, the difference is reported, and the file changes only once both approvers approve the new version.
+
+**Why:** the Figma file keeps changing while the rest of the brand is designed, and most of it isn't approved. A re-export would quietly swap an approved logo for whatever is in Figma that day, and it would reach every deliverable made after that.
+
+**Check:** after a sync, `git status assets/` shows no change, unless the change comes with an approval recorded in [PRD.md](PRD.md), "Brand inputs needed". The approved versions are the ones in the commit that first adds these files.

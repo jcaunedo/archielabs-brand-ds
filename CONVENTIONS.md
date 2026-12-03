@@ -2,8 +2,8 @@
 Created: Nov 09, 2026
 Created by: Julio Caunedo
 Last updated: Dec 02, 2026
-Latest update: Flagged the units as open (the design system reads pixels), dropped template naming, and moved examples, versioning and maintenance to the design system and Claude Slides and Docs. Why: the PRD moved deliverables to Claude Slides and Docs. Earlier today: "Maintenance" now ends a foundations change by republishing the brand guide. Earlier today: named the approvers in "Maintenance": both Julio Caunedo and Albert Santalo approve every change to brand standards.
-Recent updates: Rewritten for the brand and communications system: added file naming and organization, measurement units, formats, output and maintenance; versioning now tracks the system through the changelog and tags, with no npm package; spec writing now covers PRD.md and each format's SPEC.md. Why: the repository was repurposed from a React component library template.
+Latest update: Asset names now cover the mark: it's its own element, `archielabs-mark.png`, from the component `Archie Labs Mark`. Why: the mark was added to `assets/`.
+Recent updates: Earlier today: asset names came to say where the variant comes from (the component's or style's name in Figma, with none for the default), and "Units" and "Formats" came to follow the Archie Labs Design System: lengths in pixels on the 1920 × 1080 canvas, tokens as `{name, value, usage}` entries. Before that, the file was rewritten for the brand and communications system.
 Scope: how this repository's work is named, organized, measured, branched, committed, versioned and traced, and how its specs are written.
 Purpose: keep the team's workflow and writing rules in the repository, so they're the same for every person, machine and AI agent.
 -->
@@ -17,23 +17,20 @@ How we name, organize, measure, version and trace work in this repository, and h
 - **Names:** lowercase kebab-case for folders and files (`voice-and-tone.md`, `data-visualization.md`). The exceptions are the root docs and each format's `SPEC.md`, which are uppercase so they stand out.
 - **A folder only with a job.** Create a folder when its first real content arrives, and give it a defined responsibility in [ARCHITECTURE.md](ARCHITECTURE.md). No empty placeholder folders.
 - **One home per thing.** A value lives in `foundations/`, a rule that needs judgment in `guidelines/`, a format rule in its `SPEC.md`. Elsewhere, refer to it by its name or link to it.
-- **Assets:** `archielabs-<element>-<variant>.<ext>`, for example `archielabs-logo-full-dark.svg`. Keep the source file and the formats Office needs (SVG and PNG).
+- **Assets:** `archielabs-<element>-<variant>.<ext>`, for example `archielabs-logo-white-red.svg`. The variant is the component's or style's name in Figma, in lowercase with hyphens: `Archie Labs Logo - (White, Red)` is `archielabs-logo-white-red`, and `gradient/mesh/1` is `archielabs-gradient-mesh-1`. The default variant has none (`archielabs-logo.svg`), and the mark is its own element (`Archie Labs Mark` is `archielabs-mark.png`). Keep the source file and the formats Office needs (SVG and PNG).
 
 ## Units
 
-⚠️ **Decision needed:** these units assume format-agnostic tokens in points. The Archie Labs Design System, which styles every deck, reads only its own token list in pixels on a 1920 × 1080 canvas (2 px per point). Which way the foundations go is open ([PRD.md](PRD.md), "Design requirements"); this section changes with it. Figma slide frames are 1920 × 1080 either way.
+✅ **Resolved:** tokens use the Archie Labs Design System's format and units ([PRD.md](PRD.md), "Design requirements").
 
-- **Never pixels.** Tokens are format-agnostic and never depend on web or CSS concepts.
-- **Type:** points (pt).
-- **Slide and page dimensions, margins and grids:** inches (in), the unit PowerPoint and Word use for US Letter and widescreen. Millimeters only where a supplier or print spec gives them.
-- **Spacing:** points.
-- **Every value carries its unit** in the token file (`{ "value": 12, "unit": "pt" }`). A conversion a format needs (EMU in PowerPoint, twips in Word) happens in the generator, never in the tokens.
-- **Colors:** hex (`#RRGGBB`), the format Office themes use.
+- **Lengths:** pixels (px), on Claude Slides' 1920 × 1080 canvas: type sizes, line heights, spacing, radius, margins and grids. Figma slide frames are the same size, so values carry over as they are.
+- **Every length carries its unit** in the token file (`"value": "16px"`).
+- **Colors:** hex (`#RRGGBB`). A translucent color, as in a shadow, is `rgb(r g b / alpha)`.
 
 ## Formats
 
 - **Markdown** for everything people and agents read: specs, guidelines, skills.
-- **JSON in the W3C Design Tokens format** for machine-readable brand values.
+- **JSON in the design system's token format** for machine-readable brand values: `{name, value, usage}` entries per family.
 - **Approved examples:** the deck's or doc's link, plus its PDF export, in the format module's `examples/` folder.
 
 ## Output

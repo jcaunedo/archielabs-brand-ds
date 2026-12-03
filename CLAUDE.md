@@ -6,7 +6,7 @@ This repository is **not** a web application, a product UI design system or a co
 
 ## Status
 
-Defined, not built. [PRD.md](PRD.md) is written. The brand foundations aren't approved yet, and no design system, skills or checks exist. Until they do, don't generate a deliverable as if the system were complete: say what's missing ([PRD.md](PRD.md), "Brand inputs needed").
+Defined, not built. [PRD.md](PRD.md) is written. Of the brand foundations, only the logo and image files in [assets/](assets/) are approved; the colors and typography aren't yet, and no design system, skills or checks exist. Until they do, don't generate a deliverable as if the system were complete: say what's missing ([PRD.md](PRD.md), "Brand inputs needed").
 
 ## Project
 
@@ -16,7 +16,7 @@ Defined, not built. [PRD.md](PRD.md) is written. The brand foundations aren't ap
 | Core deliverables | Pitch deck, capabilities deck, project specifications, roadmap, client proposal, generated on claude.ai ([PRD.md](PRD.md), "Content types") |
 | Formats | Presentations: Claude Slides, 16:9, styled by the Archie Labs Design System. Documents: Claude Docs, brand-light. PDF: exported from either, the main way deliverables are shared |
 | Users | Consumers request deliverables. The maintainer keeps the standards ([PRD.md](PRD.md), "Who it serves") |
-| Figma | `archielabs-brand.ds` (`fileKey` `QPbgTQK6WYk8UcJccYuYXo`): where the brand is designed. Its `primitives` collection started as a copy of `archielabs.ds` (`w8YHn6HqwgvKEyFOYkDFmW`): of that file's `primitives`, it keeps the spacing, the 14 base radius sizes, the font sizes and paragraph gaps, and only white, black and the gray and slate scales of the colors. The Archie Labs main colors (`color/cerulean`, `denim`, `amethyst`, `pomegranate`, each pointing to its main step of a 50–950 scale) are designed here and shown on the Color page, with the gray and slate scales. `font-family` and `font-weight` come from the source's `semantic` collection (Archie mode). The `shadow/*` variables and effect styles are shadcn's seven shadows (Tailwind v4, `2xs` to `2xl`), and the `line-height/*` values are Tailwind v4's default leading for each font size, in px (`xxs`, which Tailwind doesn't have, is 16). Its `semantic` collection drafts the color roles (`colors/tone/*`, `colors/foreground/*`, `colors/background/*` and `colors/card/*`) as aliases of `primitives`. Its gradient paint styles (`gradient/*`, Styles page) take their colors from the color variables. None of it is an approved Archie Labs value yet |
+| Figma | `archielabs-brand.ds` (`fileKey` `QPbgTQK6WYk8UcJccYuYXo`): where the brand is designed. Its `primitives` collection started as a copy of `archielabs.ds` (`w8YHn6HqwgvKEyFOYkDFmW`): of that file's `primitives`, it keeps the spacing, the 14 base radius sizes, the font sizes and paragraph gaps, and only white, black and the gray and slate scales of the colors. The Archie Labs main colors (`color/cerulean`, `denim`, `amethyst`, `pomegranate`, each pointing to its main step of a 50–950 scale) are designed here and shown on the Color page, with the gray and slate scales. `font-family` and `font-weight` come from the source's `semantic` collection (Archie mode). The `shadow/*` variables and effect styles are shadcn's seven shadows (Tailwind v4, `2xs` to `2xl`), and the `line-height/*` values are Tailwind v4's default leading for each font size, in px (`xxs`, which Tailwind doesn't have, is 16). Its `semantic` collection drafts the color roles (`colors/tone/*`, `colors/foreground/*`, `colors/background/*` and `colors/card/*`) as aliases of `primitives`. Its gradient paint styles (`gradient/*`, Styles page) take their colors from the color variables. Its 55 text styles (11 sizes, each in 5 weights, in Geist) take every spec from the type variables, and its Typography page shows each one with its name, specs and a sample. Its Logos page holds eight components, the seven logo variants and the mark, exported to `assets/` with the mesh gradient images: those 16 files are approved. Nothing else in the file is an approved Archie Labs value yet |
 | Work tracking | ⚠️ Not set ([CONVENTIONS.md](CONVENTIONS.md), "IDs") |
 
 ## Where things are
@@ -30,6 +30,7 @@ Read these before working on the area they cover. Each one has one job; don't du
 - **[DECISIONS.md](DECISIONS.md):** why significant decisions were made, and the alternatives turned down. Grep it before proposing a change of direction.
 - **[CHANGELOG.md](CHANGELOG.md):** what changed in each version.
 - **`foundations/`, `guidelines/`, `deliverables/<format>/SPEC.md`:** the brand values, the rules that need judgment, and each format's rules, once they exist.
+- **[assets/](assets/):** the approved logo and image files, exported from Figma. A sync never replaces one without approval ([DESIGN.md](DESIGN.md), "Approved asset files change only with approval").
 - **[documents/](documents/):** project documents for people (the project brief). **[explorations/index.md](explorations/index.md):** the index of explorations.
 
 ## Producing a deliverable

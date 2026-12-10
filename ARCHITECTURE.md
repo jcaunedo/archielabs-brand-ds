@@ -1,9 +1,9 @@
 <!--
 Created: Dec 02, 2026
 Created by: Julio Caunedo
-Last updated: Dec 02, 2026
-Latest update: No approval step: `foundations/` and `assets/` are no longer drafts or "approved files", and "From Figma" says a sync brings what Figma holds as it is. Why: the maintainer removed the approval process; what's designed is approved by default.
-Recent updates: Earlier today: `foundations/` was created, with `tokens.json` in the exact shape the Design System reads and its README; "Tokens" describes that shape, "Distribution" names the Design System's Sync from GitHub, and "Platform check" records the first test publish. Before that, `assets/` came to hold the logos, the mark and the mesh gradient images.
+Last updated: Dec 10, 2026
+Latest update: `deliverables/presentations/SPEC.md` exists, holding the slide footer and lists; the structure marks the rest of `deliverables/` as still planned. "Tokens" names the new `listGap` family.
+Recent updates: Dec 02: no approval step, so `foundations/` and `assets/` are no longer drafts, and "From Figma" says a sync brings what Figma holds as it is. Earlier that day, `foundations/` was created with `tokens.json` in the exact shape the Design System reads, and "Platform check" recorded the first test publish.
 Scope: how this repository is organized and how its parts (foundations, guidelines, deliverable modules, the design system, skills, validation, distribution) work together.
 Purpose: let anyone, person or agent, find where a thing lives and what it depends on, and add a format or content type without restructuring the repository.
 -->
@@ -38,14 +38,14 @@ archielabs-brand-ds/
 │   ├── visual-identity.md, composition.md, imagery.md
 │   ├── data-visualization.md, accessibility.md
 │   └── voice-and-tone.md
-├── deliverables/        planned: one module per format
+├── deliverables/        One module per format
 │   ├── presentations/
-│   │   ├── SPEC.md          Format rules and slide patterns, for Claude Slides
-│   │   ├── recipes/         One per content type: pitch deck, capabilities deck…
-│   │   └── examples/        Reference decks: link and PDF export
-│   ├── documents/       The same for Claude Docs
+│   │   ├── SPEC.md          Format rules and slide patterns, for Claude Slides (started: the footer)
+│   │   ├── recipes/         planned: one per content type: pitch deck, capabilities deck…
+│   │   └── examples/        planned: reference decks: link and PDF export
+│   ├── documents/       planned: the same for Claude Docs
 │   └── pdf/
-│       └── SPEC.md          Export rules
+│       └── SPEC.md          planned: export rules
 ├── skills/              planned: create-presentation, create-document, brand-review
 ├── validation/          planned: automated checks
 ├── scripts/             planned: publishing the design system, packaging skills
@@ -89,7 +89,7 @@ A brand change follows the same path: the token changes in `foundations/`, the d
 
 **Documents: Claude Docs.** A doc is written through Claude's Docs connector: headings, lists, tables and a table of contents that stays current. Its brand is limited to a body and a heading font from Docs' list ([PRD.md](PRD.md), "Formats").
 
-**Tokens.** `foundations/tokens.json` is in the exact shape the Design System artifact reads, so it's published as it is, and its Sync from GitHub copies it. Every family but `type` is `{"tokens": [{name, value, usage}]}`. `color` adds `themes` and keeps the palette and the roles in one list, the roles as aliases (`"{denim}"`) of palette tokens, as in Figma. `type` holds the font families (Geist, from Google Fonts, so there are no font files) and the 55 text styles in 11 groups. Families the page doesn't define (`fontSize`, `lineHeight`, `paragraphGap`, `fontWeight`, `gradient`) are its "other" families: plain CSS values, each shown as a section of its own. A W3C Design Tokens file, where names map to values, shows empty. Lengths are in px. The file is written one token per line, so a change reads as a one-line diff ([PRD.md](PRD.md), "Design requirements"; [DESIGN.md](DESIGN.md), "The token file keeps the design system's shape and Figma's aliases").
+**Tokens.** `foundations/tokens.json` is in the exact shape the Design System artifact reads, so it's published as it is, and its Sync from GitHub copies it. Every family but `type` is `{"tokens": [{name, value, usage}]}`. `color` adds `themes` and keeps the palette and the roles in one list, the roles as aliases (`"{denim}"`) of palette tokens, as in Figma. `type` holds the font families (Geist, from Google Fonts, so there are no font files) and the 55 text styles in 11 groups. Families the page doesn't define (`fontSize`, `lineHeight`, `paragraphGap`, `listGap`, `fontWeight`, `gradient`) are its "other" families: plain CSS values, each shown as a section of its own. A W3C Design Tokens file, where names map to values, shows empty. Lengths are in px. The file is written one token per line, so a change reads as a one-line diff ([PRD.md](PRD.md), "Design requirements"; [DESIGN.md](DESIGN.md), "The token file keeps the design system's shape and Figma's aliases").
 
 **From Figma.** The maintainer designs the brand in Figma ([CLAUDE.md](CLAUDE.md), "Project"). Its variables and assets are read with the Figma tools and written into `foundations/` and `assets/`. Slide frames in Figma are 1920 × 1080, Claude Slides' own canvas, so values carry over without conversion. A fill that CSS can't express, such as the shader behind the mesh gradients, comes over as an image: a 1920 × 1080 PNG in `assets/`, named after its style (`archielabs-gradient-mesh-1.png`). It's rendered from a screenshot of a rectangle that has the style, because Figma's asset export returns a blank image for a shader fill. A logo comes over as an SVG and a PNG at its designed size, on a transparent background, named after its component ([CONVENTIONS.md](CONVENTIONS.md), "Files and folders"). The PNG is a screenshot of the component on its own. The SVG is the Figma tools' asset export, which adds the page's background as a rectangle; that rectangle is removed. A logo filled with an angular gradient, like the two gradient logos and the mark, is PNG only: SVG has no angular gradient, and the export writes it as a CSS fill that only browsers draw.
 

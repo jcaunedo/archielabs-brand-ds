@@ -1,9 +1,9 @@
 <!--
 Created: Dec 02, 2026
 Created by: Julio Caunedo
-Last updated: Dec 02, 2026
-Latest update: "Approved asset files change only with approval" is removed, and the Design language note no longer waits for approved material. Why: the maintainer removed the approval process; what's designed is approved by default.
-Recent updates: Earlier today: "The token file keeps the design system's shape and Figma's aliases" was added when `foundations/tokens.json` was committed; `on-info` became white to match `on-emphasis`; and the text styles rule added the cleared descriptions and the Typography page.
+Last updated: Dec 10, 2026
+Latest update: "Slide bullets are a component, not Figma's list" is added, with the `list-gap` variable and the text styles' list spacing. Earlier the same day, a sync with Figma: amethyst's and pomegranate's main colors are now #9200BA (step 700) and #CD0004 (step 600), so "Main colors stay exact in their scales" names those steps, and `on-highlight` and `on-destructive` reach 5.8:1; `line-height/5xl` is 56, so the line-height rule makes it an exception to Tailwind; the token file holds 73 aliases. Why: the maintainer moved the two main colors in Figma, and what's designed there is approved by default.
+Recent updates: Dec 02: "Approved asset files change only with approval" was removed with the approval process; "The token file keeps the design system's shape and Figma's aliases" was added when `foundations/tokens.json` was committed; and `on-info` became white to match `on-emphasis`.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -96,25 +96,25 @@ This file has two jobs:
 
 ### Line-height variables are pixels
 
-**Rule:** each `line-height/*` variable in `archielabs-brand.ds` is a pixel value for the font size of the same name: Tailwind v4's default leading (`sm` 14 px → 20, `base` 16 → 24, and so on; `5xl` and up equal their font size). `xxs` (11 px), which Tailwind doesn't have, is 16.
+**Rule:** each `line-height/*` variable in `archielabs-brand.ds` is a pixel value for the font size of the same name: Tailwind v4's default leading (`sm` 14 px → 20, `base` 16 → 24, and so on; `6xl` and up equal their font size). Two differ from Tailwind: `xxs` (11 px), which Tailwind doesn't have, is 16; and `5xl` (48 px) is 56, set in Figma, where Tailwind has 48.
 
 **Why:** Figma reads a number variable bound to line height as pixels and has no percent option. A value entered as a ratio or a percent (1.5, 150) would set a 1.5 px or 150 px line height.
 
-**Check:** every `line-height/*` value is larger than its `font-size/*` value up to `4xl`, equals it from `5xl` up, and none is below 10.
+**Check:** every `line-height/*` value is larger than its `font-size/*` value up to `5xl`, equals it from `6xl` up, and none is below 10. `line-height/5xl` is 56.
 
 ### Main colors stay exact in their scales
 
-**Rule:** each Archie Labs main color is the exact value of one step of its scale: #0F9EFE is `color/cerulean/500`, #1866F7 is `color/denim/600`, #AD16DB is `color/amethyst/600` and #EE221B is `color/pomegranate/500`. `color/cerulean`, `color/denim`, `color/amethyst` and `color/pomegranate` name the main colors: each points to its main step, never a value of its own. The other steps are derived from it in OKLCH (same hue, lightness from about 0.975 at 50 to 0.28 at 950, chroma tapering toward both ends) and can be regenerated; the main color's step can't.
+**Rule:** each Archie Labs main color is the exact value of one step of its scale: #0F9EFE is `color/cerulean/500`, #1866F7 is `color/denim/600`, #9200BA is `color/amethyst/700` and #CD0004 is `color/pomegranate/600`. `color/cerulean`, `color/denim`, `color/amethyst` and `color/pomegranate` name the main colors: each points to its main step, never a value of its own. The scales were derived in OKLCH (same hue, lightness from about 0.975 at 50 to 0.28 at 950, chroma tapering toward both ends), amethyst's and pomegranate's from their first main colors, #AD16DB (step 600) and #EE221B (step 500), which stay in the scales. A scale can be regenerated as long as its main color's step keeps its exact value.
 
 **Why:** the main color is the brand value. A regenerated or "evened out" scale would shift it by a few units, and every deck would then use a color slightly off the brand without anyone noticing.
 
-**Check:** the four variables above hold exactly those hex values, and their description reads "Archie Labs main color" with the hex. `color/cerulean` and the other three are aliases of those four steps. On the Color page, the main color's swatch is the circle (corner radius `radius/full`).
+**Check:** the four steps above hold exactly those hex values, and their description reads "Archie Labs main color" with the hex; no other step has that description. `color/cerulean` and the other three are aliases of those four steps. On the Color page, the main color's swatch is the circle (corner radius `radius/full`).
 
 ### Semantic color roles point to primitives, with deliberate exceptions
 
 **Rule:** in `archielabs-brand.ds`, every variable in the `semantic` collection is an alias, never a raw value. Every group names its base after itself (`brand/brand`, `background/background`, `card/card`) and the color for text on it `on-<group>`. Within `colors/tone`, each family keeps its own role set: brand, accent, emphasis, highlight and neutral have `subtle`, `muted`, `defined`, `prominent`, `strong` and `on-<family>`; info and destructive have `subtle`, `muted`, `prominent`, `strong` and `on-<family>`. `colors/foreground` (text), `colors/background` and `colors/card` (surfaces) are separate groups with `subtle` to `strong`. These exceptions are deliberate:
 
-1. **`on-emphasis` and `on-info` are white,** like every other tone's `on-*` color, by the maintainer's decision. White on cerulean (#0F9EFE) is about 2.9:1, below 4.5:1 for small text and 3:1 for large text. It isn't an oversight, so neither is changed to dark gray (`color/gray/950`, about 6.5:1), which both were first drafted as. Where the text must be readable, white on `emphasis/prominent` or `info/prominent` (cerulean/700) is about 5.6:1. `on-destructive` and `on-highlight` are white at about 4.3:1 on pomegranate, enough for large or bold text only (dark gray isn't better, also about 4.3:1).
+1. **`on-emphasis` and `on-info` are white,** like every other tone's `on-*` color, by the maintainer's decision. White on cerulean (#0F9EFE) is about 2.9:1, below 4.5:1 for small text and 3:1 for large text. It isn't an oversight, so neither is changed to dark gray (`color/gray/950`, about 6.5:1), which both were first drafted as. Where the text must be readable, white on `emphasis/prominent` or `info/prominent` (cerulean/700) is about 5.6:1. `on-destructive` and `on-highlight` are white at about 5.8:1 on pomegranate (#CD0004), enough for small text.
 2. **The status families' fourth role is `prominent`, not `emphasis`.** It sits where the core families' `prominent` sits (step 700), and `emphasis` is already a family's name. archielabs.ds still calls it `emphasis`.
 3. **`danger` has no values of its own.** Each of its roles points to the same role in `destructive`, and its descriptions mark it deprecated. It mirrors archielabs.ds's `danger`, which duplicates `destructive` in every mode.
 4. **`card` has no values of its own.** Each of its roles points to the same role in `background` (`card/on-card` to `background/on-background`), so cards match the page until someone deliberately changes a card role.
@@ -132,10 +132,18 @@ This file has two jobs:
 
 **Check:** no text style is linked to a variable from another file (in the plugin API, `remote` is `false` for every variable in a style's `boundVariables`), each style has all five links, and every style's font is Geist. No style carries one of those product descriptions. On the Typography page, each sample uses the text style its row is named after, so it follows the variables; the name and specs beside it are plain text, updated by hand when a type variable changes.
 
+### Slide bullets are a component, not Figma's list
+
+**Rule:** in `archielabs-brand.ds`, a bulleted list on a slide is a vertical auto-layout of `List item` instances (Content page), with its gap bound to `list-gap`. The bullet is a 6 px dot (`spacing/1_5`), flush with the text block's left edge, its center on the middle of the first line's x-height: 15.7 px down the 28 px `xl` line. Its frame is `line-height/xl` tall, aligned to the top, with a 12.7 px top padding (15.7 minus the dot's radius). Every text style's list spacing is 8, the value of `list-gap`.
+
+**Why:** Figma's native list can't do either: it indents every bullet by a fixed amount, and its bullet is a glyph at the text's size, with no setting to enlarge it. Turning the points back into one text with native bullets brings back the indent and the small bullet. Centering the dot in its frame ("fixing" the odd 12.7) puts it at 14 px, the middle of the line box and of the capitals, which reads high next to lowercase text. 15.7 was measured from Geist's outlined `x` in the `xl/xl` style. A text style's list spacing can't be bound to a variable, so the 8 in the styles is a copy of `list-gap`, kept by hand.
+
+**Check:** in `List item`, the Bullet frame is top-aligned with `paddingTop` 12.7, and the dot's center is 15.7 px below the top of the text. No text on a slide uses Figma's list option (`listOptions.type` is `NONE` for every segment); each list is a frame whose `itemSpacing` is bound to `list-gap`; and every text style's `listSpacing` equals `list-gap`.
+
 ### The token file keeps the design system's shape and Figma's aliases
 
 **Rule:** `foundations/tokens.json` stays in the exact shape the Archie Labs Design System reads ([ARCHITECTURE.md](ARCHITECTURE.md), "Tokens"). The four main colors and every color role are aliases of the token their Figma variable points to (`"brand": "{denim}"`, `"card": "{background}"`), never a copied hex.
 
 **Why:** the page shows a family it can't read as empty, so converting the file to the W3C format, or to a map of names to values, would blank the design system without an error. And the Figma connector, like the design system's own sync from a design tool, returns colors resolved to hex: a re-sync that writes them as they come would cut the roles off the palette, so a palette change would no longer reach them, and `card` would stop following `background`.
 
-**Check:** every family but `type` is `{"tokens": [...]}`, and `color.tokens` is one list. Every color token that isn't `white`, `black` or a scale step (`denim-600`) has a `{…}` value, 72 in all. Resolving the aliases gives the values Figma shows.
+**Check:** every family but `type` is `{"tokens": [...]}`, and `color.tokens` is one list. Every color token that isn't `white`, `black` or a scale step (`denim-600`) has a `{…}` value, 73 in all. Resolving the aliases gives the values Figma shows.

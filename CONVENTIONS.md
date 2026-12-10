@@ -1,9 +1,9 @@
 <!--
 Created: Nov 09, 2026
 Created by: Julio Caunedo
-Last updated: Dec 02, 2026
-Latest update: No approval step: brand standards change without approval, and "approved examples" are now examples. Why: the maintainer removed the approval process.
-Recent updates: Earlier today: "Token names" came to say how a Figma name becomes a token name, "Formats" to point to `foundations/tokens.json`, and asset names to cover the mark. "Units" and "Formats" follow the Archie Labs Design System: lengths in pixels, tokens as `{name, value, usage}` entries.
+Last updated: Dec 10, 2026
+Latest update: "Token names" turns spaces into `-` as well as `/`, for Figma names like `gradient/neutral/dark top-bottom`.
+Recent updates: Dec 02: no approval step, so brand standards change without approval and "approved examples" are now examples. Earlier that day, "Token names" came to say how a Figma name becomes a token name, and "Units" and "Formats" came to follow the Archie Labs Design System: lengths in pixels, tokens as `{name, value, usage}` entries.
 Scope: how this repository's work is named, organized, measured, branched, committed, versioned and traced, and how its specs are written.
 Purpose: keep the team's workflow and writing rules in the repository, so they're the same for every person, machine and AI agent.
 -->
@@ -18,7 +18,7 @@ How we name, organize, measure, version and trace work in this repository, and h
 - **A folder only with a job.** Create a folder when its first real content arrives, and give it a defined responsibility in [ARCHITECTURE.md](ARCHITECTURE.md). No empty placeholder folders.
 - **One home per thing.** A value lives in `foundations/`, a rule that needs judgment in `guidelines/`, a format rule in its `SPEC.md`. Elsewhere, refer to it by its name or link to it.
 - **Assets:** `archielabs-<element>-<variant>.<ext>`, for example `archielabs-logo-white-red.svg`. The variant is the component's or style's name in Figma, in lowercase with hyphens: `Archie Labs Logo - (White, Red)` is `archielabs-logo-white-red`, and `gradient/mesh/1` is `archielabs-gradient-mesh-1`. The default variant has none (`archielabs-logo.svg`), and the mark is its own element (`Archie Labs Mark` is `archielabs-mark.png`). Keep the source file and the formats Office needs (SVG and PNG).
-- **Token names** come from Figma's names, with `/` turned into `-` and the group's prefix dropped: `color/denim/600` is `denim-600`, `colors/tone/brand/brand` is `brand`, `colors/tone/brand/on-brand` is `on-brand`, `spacing/0_5` is `space-0_5`, `radius/full` is `radius-full`, `font-size/xs` is `size-xs`, `line-height/xs` is `leading-xs`, `font-weight/bold` is `weight-bold`, the text style `xs/xs -medium` is `text-xs-medium`, and the paint style `gradient/spectrum/logo` is `gradient-spectrum-logo`. A renamed token breaks the decks that use it, so it's a major change ("Versioning").
+- **Token names** come from Figma's names, with `/` and spaces turned into `-` and the group's prefix dropped: `color/denim/600` is `denim-600`, `colors/tone/brand/brand` is `brand`, `colors/tone/brand/on-brand` is `on-brand`, `spacing/0_5` is `space-0_5`, `radius/full` is `radius-full`, `font-size/xs` is `size-xs`, `line-height/xs` is `leading-xs`, `font-weight/bold` is `weight-bold`, the text style `xs/xs -medium` is `text-xs-medium`, the paint style `gradient/spectrum/logo` is `gradient-spectrum-logo`, and `gradient/neutral/dark top-bottom` is `gradient-neutral-dark-top-bottom`. A renamed token breaks the decks that use it, so it's a major change ("Versioning").
 
 ## Units
 

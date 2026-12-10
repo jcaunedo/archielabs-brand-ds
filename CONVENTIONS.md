@@ -2,7 +2,7 @@
 Created: Nov 09, 2026
 Created by: Julio Caunedo
 Last updated: Dec 10, 2026
-Latest update: "Token names" turns spaces into `-` as well as `/`, for Figma names like `gradient/neutral/dark top-bottom`.
+Latest update: "Files and folders" names the slide parts and references without the `archielabs-` prefix. "Figma sources" is added: a rule designed in Figma links to its page and node. Earlier the same day, "Token names" came to turn spaces into `-` as well as `/`, for Figma names like `gradient/neutral/dark top-bottom`.
 Recent updates: Dec 02: no approval step, so brand standards change without approval and "approved examples" are now examples. Earlier that day, "Token names" came to say how a Figma name becomes a token name, and "Units" and "Formats" came to follow the Archie Labs Design System: lengths in pixels, tokens as `{name, value, usage}` entries.
 Scope: how this repository's work is named, organized, measured, branched, committed, versioned and traced, and how its specs are written.
 Purpose: keep the team's workflow and writing rules in the repository, so they're the same for every person, machine and AI agent.
@@ -17,7 +17,7 @@ How we name, organize, measure, version and trace work in this repository, and h
 - **Names:** lowercase kebab-case for folders and files (`voice-and-tone.md`, `data-visualization.md`). The exceptions are the root docs and each format's `SPEC.md`, which are uppercase so they stand out.
 - **A folder only with a job.** Create a folder when its first real content arrives, and give it a defined responsibility in [ARCHITECTURE.md](ARCHITECTURE.md). No empty placeholder folders.
 - **One home per thing.** A value lives in `foundations/`, a rule that needs judgment in `guidelines/`, a format rule in its `SPEC.md`. Elsewhere, refer to it by its name or link to it.
-- **Assets:** `archielabs-<element>-<variant>.<ext>`, for example `archielabs-logo-white-red.svg`. The variant is the component's or style's name in Figma, in lowercase with hyphens: `Archie Labs Logo - (White, Red)` is `archielabs-logo-white-red`, and `gradient/mesh/1` is `archielabs-gradient-mesh-1`. The default variant has none (`archielabs-logo.svg`), and the mark is its own element (`Archie Labs Mark` is `archielabs-mark.png`). Keep the source file and the formats Office needs (SVG and PNG).
+- **Assets:** `archielabs-<element>-<variant>.<ext>`, for example `archielabs-logo-white-red.svg`. The variant is the component's or style's name in Figma, in lowercase with hyphens: `Archie Labs Logo - (White, Red)` is `archielabs-logo-white-red`, and `gradient/mesh/1` is `archielabs-gradient-mesh-1`. The default variant has none (`archielabs-logo.svg`), and the mark is its own element (`Archie Labs Mark` is `archielabs-mark.png`). Keep the source file and the formats Office needs (SVG and PNG). Files in `assets/slide-parts/` and `assets/slide-references/` keep the names the design system and SPEC.md use for them (`divider-number-01.svg`, `content-leader.png`), without the prefix: they are parts and images of slides, not brand assets to hand out.
 - **Token names** come from Figma's names, with `/` and spaces turned into `-` and the group's prefix dropped: `color/denim/600` is `denim-600`, `colors/tone/brand/brand` is `brand`, `colors/tone/brand/on-brand` is `on-brand`, `spacing/0_5` is `space-0_5`, `radius/full` is `radius-full`, `font-size/xs` is `size-xs`, `line-height/xs` is `leading-xs`, `font-weight/bold` is `weight-bold`, the text style `xs/xs -medium` is `text-xs-medium`, the paint style `gradient/spectrum/logo` is `gradient-spectrum-logo`, and `gradient/neutral/dark top-bottom` is `gradient-neutral-dark-top-bottom`. A renamed token breaks the decks that use it, so it's a major change ("Versioning").
 
 ## Units
@@ -108,6 +108,12 @@ Every inline prose note that flags a gap, risk, decision, confirmation or fix ge
 Lists where every line already starts with the same emoji don't need labels.
 
 **Why:** specs must be scannable for status at a glance. The word names the status, so a reader doesn't rely on the icon alone and doesn't mistake framing text for an open risk.
+
+### Figma sources
+
+A rule designed in Figma links to it: the page it's on, and the component, component set or frame it comes from, as a `figma.com/design/<fileKey>/…?node-id=<id>` link. A format's SPEC.md also lists its Figma pages near the top. Link text names what the link opens (the component's or page's name), and a new or moved Figma node updates its link in the same change.
+
+**Why:** the spec states the rule in token names; the link takes a reader, or Claude with the Figma tools, to the design it was read from, to check it or sync it again.
 
 ### Superseded decisions
 

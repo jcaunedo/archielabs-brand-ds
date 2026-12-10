@@ -1,0 +1,87 @@
+<!-- @dsCard group="Slides" height=640 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archie Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+<style>
+  html, body { margin:0; }
+  body { background:var(--background-muted); font-family:Geist, sans-serif; color:var(--foreground); padding:var(--space-4); box-sizing:border-box; }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-4); }
+  .tile { margin:0; }
+  .tile figcaption { font-size:13px; line-height:20px; color:var(--foreground-muted); margin-bottom:var(--space-1); }
+  .frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:var(--radius-2); box-shadow:var(--shadow-xs); }
+  .frame > section { position:absolute; left:0; top:0; transform-origin:0 0; }
+  /* ---- Slide CSS: copy from here into the deck's CSS ---- */
+  section.slide { width:1920px; height:1080px; position:relative; overflow:hidden; font-family:Geist, sans-serif; }
+  section.slide p, section.slide h1, section.slide h2 { margin:0; }
+  /* SectionDivider (slides.md, "Section divider"). Section 01 shown: accent cerulean (02 amethyst, 03 denim, 04 pomegranate). */
+  .div-number { position:absolute; left:164px; top:165px; height:139px; }
+  .div-title { position:absolute; left:160px; width:1600px; font-size:96px; line-height:104px; font-weight:650; color:var(--white); }
+  .div-sub { font-size:48px; line-height:56px; font-weight:350; color:var(--white); }
+  .div-text { position:absolute; left:160px; width:1600px; display:flex; flex-direction:column; gap:40px; }
+  .div-text .div-title { position:static; }
+  .div-a .div-text { top:728px; }
+  .div-b .div-text, .div-c .div-text, .div-d .div-text { top:493px; }
+  /* A (the default): gradient-neutral-horizontal-dark, and lines copied from Figma per section */
+  .div-a { background:linear-gradient(270deg, #131313 0%, #262628 10.8%, #303133 21.3%, #313234 23.8%, #313235 27.3%, #151616 100%); }
+  .div-line { position:absolute; height:4px; }
+  /* B: gray-900, a panel from the accent to transparent at 40%, and a 12 px accent edge */
+  .div-b { background:var(--gray-900); }
+  .div-panel { position:absolute; left:1125px; top:0; width:795px; height:1080px; opacity:.4; background:linear-gradient(270deg, #0F9EFE 0%, rgba(15,158,254,0) 100%); }
+  .div-edge { position:absolute; left:1908px; top:0; width:12px; height:1080px; background:var(--cerulean); }
+  /* C: gradient-neutral-dark-top-bottom, one accent line */
+  .div-c { background:linear-gradient(180deg, #111B28 0%, #232C38 68.8%, #2E3742 83.2%, #363E4A 91.8%, #444C56 100%); }
+  .div-vline { position:absolute; left:1748px; top:0; width:4px; height:1080px; background:var(--cerulean); }
+  /* D: #111B28 to the accent's 950 step, and the large number image */
+  .div-d { background:linear-gradient(180deg, #111B28 0%, var(--cerulean-950) 100%); }
+  .div-big { position:absolute; left:472px; top:246px; height:835px; }
+  /* ---- end of slide CSS ---- */
+</style>
+</head>
+<body>
+<div class="grid">
+<figure class="tile"><figcaption>Style=A (default), Section=01</figcaption><div class="frame">
+<section class="slide div-a">
+<div class="div-line" style="left:1473px; top:392px; width:482px; background:var(--cerulean);"></div>
+<div class="div-line" style="left:1679px; top:292px; width:482px; background:var(--amethyst);"></div>
+<div class="div-line" style="left:1473px; top:798px; width:229px; background:var(--pomegranate);"></div>
+<div class="div-line" style="left:1375px; top:99px; width:229px; background:var(--cerulean);"></div>
+<div class="div-line" style="left:1287px; top:596px; width:88px; background:var(--amethyst);"></div>
+<div class="div-line" style="left:1725px; top:673px; width:229px; background:var(--denim);"></div>
+<div class="div-line" style="left:1371px; top:969px; width:467px; background:var(--amethyst);"></div>
+<img class="div-number" src="{{blob:SlideParts/divider-number-01.svg}}" data-asset="assets/SlideParts/divider-number-01.svg" alt="01">
+<div class="div-text"><h2 class="div-title">[Section title]</h2><p class="div-sub">[One line on what the section covers]</p></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=B, Section=01</figcaption><div class="frame">
+<section class="slide div-b">
+<div class="div-panel"></div>
+<div class="div-edge"></div>
+<img class="div-number" src="{{blob:SlideParts/divider-number-01.svg}}" data-asset="assets/SlideParts/divider-number-01.svg" alt="01">
+<div class="div-text"><h2 class="div-title">[Section title]</h2><p class="div-sub">[One line on what the section covers]</p></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=C, Section=01</figcaption><div class="frame">
+<section class="slide div-c">
+<div class="div-vline"></div>
+<img class="div-number" src="{{blob:SlideParts/divider-number-01.svg}}" data-asset="assets/SlideParts/divider-number-01.svg" alt="01">
+<div class="div-text"><h2 class="div-title">[Section title]</h2><p class="div-sub">[One line on what the section covers]</p></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=D, Section=01</figcaption><div class="frame">
+<section class="slide div-d">
+<img class="div-big" src="{{blob:SlideParts/divider-d-number-01.svg}}" data-asset="assets/SlideParts/divider-d-number-01.svg" alt="">
+<img class="div-number" src="{{blob:SlideParts/divider-number-01.svg}}" data-asset="assets/SlideParts/divider-number-01.svg" alt="01">
+<div class="div-text"><h2 class="div-title">[Section title]</h2><p class="div-sub">[One line on what the section covers]</p></div>
+</section>
+</div></figure>
+</div>
+<script>
+  // Preview only: scale each 1920 × 1080 slide to its tile.
+  const fit = () => document.querySelectorAll('.frame').forEach(f => { f.firstElementChild.style.transform = `scale(${f.clientWidth / 1920})`; });
+  new ResizeObserver(fit).observe(document.body); fit();
+</script>
+</body>
+</html>

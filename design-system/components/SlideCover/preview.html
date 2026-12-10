@@ -1,0 +1,111 @@
+<!-- @dsCard group="Slides" height=900 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archie Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+<style>
+  html, body { margin:0; }
+  body { background:var(--background-muted); font-family:Geist, sans-serif; color:var(--foreground); padding:var(--space-4); box-sizing:border-box; }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-4); }
+  .tile { margin:0; }
+  .tile figcaption { font-size:13px; line-height:20px; color:var(--foreground-muted); margin-bottom:var(--space-1); }
+  .frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:var(--radius-2); box-shadow:var(--shadow-xs); }
+  .frame > section { position:absolute; left:0; top:0; transform-origin:0 0; }
+  /* ---- Slide CSS: copy from here into the deck's CSS ---- */
+  section.slide { width:1920px; height:1080px; position:relative; overflow:hidden; font-family:Geist, sans-serif; }
+  section.slide p, section.slide h1, section.slide h2 { margin:0; }
+  /* SlideCover (slides.md, "Cover") */
+  .cover-bg { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+  .cover-logo { position:absolute; left:160px; top:144px; height:60px; width:480px; object-fit:contain; object-position:left center; }
+  .cover-kicker { position:absolute; left:160px; top:332px; width:1600px; font-size:64px; line-height:64px; font-weight:350; opacity:.6; }
+  .cover-title { position:absolute; left:160px; top:428px; width:1099px; font-size:104px; line-height:104px; font-weight:650; }
+  .cover-for { position:absolute; left:160px; top:844px; width:1600px; font-size:30px; line-height:36px; font-weight:450; }
+  .cover-row { position:absolute; left:160px; top:892px; width:1600px; display:flex; justify-content:space-between; font-size:24px; line-height:32px; font-weight:350; }
+  .cover-bar { position:absolute; left:160px; top:972px; width:1600px; height:12px; border-radius:16px; }
+  /* Light (the default): gradient-neutral-light */
+  .cover-light { background:linear-gradient(180deg, #E2E2E2 0%, #FFFFFF 100%); }
+  .cover-light .cover-kicker, .cover-light .cover-title, .cover-light .cover-for { color:var(--foreground); }
+  .cover-light .cover-row { color:var(--foreground-muted); }
+  /* Dark: gradient-neutral-dark-1 */
+  .cover-dark { background:linear-gradient(180deg, #444C56 0%, #111B28 100%); }
+  .cover-dark .cover-row { color:var(--foreground-subtle); }
+  /* Spectrum 1: gradient-spectrum-to-bottom-right */
+  .cover-spectrum-1 { background:linear-gradient(135deg, #0083D5 3.5%, #0742AC 30%, #9200BA 66.2%, #CD0004 99.5%); }
+  /* Spectrum 2: gradient-denim-amethyst-pomegranate-to-bottom-left */
+  .cover-spectrum-2 { background:linear-gradient(225deg, #1866F7 3.1%, #9200BA 51%, #CD0004 100%); }
+  /* Spectrum 3: the mesh image, as the first element */
+  .cover-spectrum-3 { background:var(--gray-900); }
+  .cover-dark .cover-kicker, .cover-spectrum-1 .cover-kicker, .cover-spectrum-2 .cover-kicker, .cover-spectrum-3 .cover-kicker { color:var(--white); }
+  .cover-dark .cover-title, .cover-spectrum-1 .cover-title, .cover-spectrum-2 .cover-title, .cover-spectrum-3 .cover-title,
+  .cover-dark .cover-for, .cover-spectrum-1 .cover-for, .cover-spectrum-2 .cover-for, .cover-spectrum-3 .cover-for { color:var(--background); }
+  .cover-spectrum-1 .cover-row, .cover-spectrum-2 .cover-row, .cover-spectrum-3 .cover-row { color:var(--background-defined); }
+  /* The bar: gradient-spectrum-to-right; gradient-spectrum-to-left on Spectrum 1; white on Spectrum 3 */
+  .cover-bar { background:linear-gradient(90deg, #0F9EFE 3.1%, #1866F7 26%, #9200BA 66.5%, #CD0004 100%); }
+  .cover-spectrum-1 .cover-bar { background:linear-gradient(90deg, #CD0004 0%, #9200BA 33.5%, #1866F7 74%, #0F9EFE 96.9%); }
+  .cover-spectrum-3 .cover-bar { background:var(--white); }
+  /* ---- end of slide CSS ---- */
+</style>
+</head>
+<body>
+<div class="grid">
+<figure class="tile"><figcaption>Style=Light (default)</figcaption><div class="frame">
+<section class="slide cover-light">
+<img class="cover-logo" src="{{blob:Logos/archielabs-logo-gradient-black.png}}" data-asset="assets/Logos/archielabs-logo-gradient-black.png" alt="Archie Labs">
+<p class="cover-kicker">An introduction to Archie Labs</p>
+<h1 class="cover-title">[Deck title, two lines at most]</h1>
+<p class="cover-for">Prepared for [Client] by Archie Labs</p>
+<div class="cover-row"><p>[Month Year]</p><p>© 2026 Archie Labs · Proprietary and confidential</p></div>
+<div class="cover-bar"></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=Dark</figcaption><div class="frame">
+<section class="slide cover-dark">
+<img class="cover-logo" src="{{blob:Logos/archielabs-logo-white-red.png}}" data-asset="assets/Logos/archielabs-logo-white-red.png" alt="Archie Labs">
+<p class="cover-kicker">An introduction to Archie Labs</p>
+<h1 class="cover-title">[Deck title, two lines at most]</h1>
+<p class="cover-for">Prepared for [Client] by Archie Labs</p>
+<div class="cover-row"><p>[Month Year]</p><p>© 2026 Archie Labs · Proprietary and confidential</p></div>
+<div class="cover-bar"></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=Spectrum 1</figcaption><div class="frame">
+<section class="slide cover-spectrum-1">
+<img class="cover-logo" src="{{blob:Logos/archielabs-logo-white-red.png}}" data-asset="assets/Logos/archielabs-logo-white-red.png" alt="Archie Labs">
+<p class="cover-kicker">An introduction to Archie Labs</p>
+<h1 class="cover-title">[Deck title, two lines at most]</h1>
+<p class="cover-for">Prepared for [Client] by Archie Labs</p>
+<div class="cover-row"><p>[Month Year]</p><p>© 2026 Archie Labs · Proprietary and confidential</p></div>
+<div class="cover-bar"></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=Spectrum 2</figcaption><div class="frame">
+<section class="slide cover-spectrum-2">
+<img class="cover-logo" src="{{blob:Logos/archielabs-logo-white-red.png}}" data-asset="assets/Logos/archielabs-logo-white-red.png" alt="Archie Labs">
+<p class="cover-kicker">An introduction to Archie Labs</p>
+<h1 class="cover-title">[Deck title, two lines at most]</h1>
+<p class="cover-for">Prepared for [Client] by Archie Labs</p>
+<div class="cover-row"><p>[Month Year]</p><p>© 2026 Archie Labs · Proprietary and confidential</p></div>
+<div class="cover-bar"></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=Spectrum 3</figcaption><div class="frame">
+<section class="slide cover-spectrum-3">
+<img class="cover-bg" src="{{blob:Gradients/archielabs-gradient-mesh-2.png}}" data-asset="assets/Gradients/archielabs-gradient-mesh-2.png" alt="">
+<img class="cover-logo" src="{{blob:Logos/archielabs-logo-white-red.png}}" data-asset="assets/Logos/archielabs-logo-white-red.png" alt="Archie Labs">
+<p class="cover-kicker">An introduction to Archie Labs</p>
+<h1 class="cover-title">[Deck title, two lines at most]</h1>
+<p class="cover-for">Prepared for [Client] by Archie Labs</p>
+<div class="cover-row"><p>[Month Year]</p><p>© 2026 Archie Labs · Proprietary and confidential</p></div>
+<div class="cover-bar"></div>
+</section>
+</div></figure>
+</div>
+<script>
+  // Preview only: scale each 1920 × 1080 slide to its tile.
+  const fit = () => document.querySelectorAll('.frame').forEach(f => { f.firstElementChild.style.transform = `scale(${f.clientWidth / 1920})`; });
+  new ResizeObserver(fit).observe(document.body); fit();
+</script>
+</body>
+</html>

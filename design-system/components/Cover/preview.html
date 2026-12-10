@@ -1,0 +1,60 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archie Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--background); color:var(--foreground); font-family:var(--font-headline); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .cerulean { fill:var(--cerulean); }
+  .denim { fill:var(--denim); }
+  .amethyst { fill:var(--amethyst); }
+  .pomegranate { fill:var(--pomegranate); }
+  /* an 8px disc: rx = half its side = radius-1 */
+  .dot { fill:var(--denim); rx:var(--radius-1); }
+  .words { position:absolute; left:var(--space-12); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-size:112px; line-height:.95; font-weight:var(--weight-bold); letter-spacing:-.03em; color:var(--foreground); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--foreground-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      cerulean 96 wide, denim 192 (the brand: the largest), amethyst 96, pomegranate 48, each rising from the bottom edge; about 30% of 960×288
+  arrangement four slabs side by side in the mark's gradient order (cerulean, denim, amethyst, pomegranate), tops at 96, 0, 96 and 192
+  pattern     each slab's top corner is a quarter circle as wide as the slab (radius-full), from the mark's angular sweep; a 4×3 dot grid in denim on the ground above cerulean, the grid builds are drawn on
+  scales      widths and tops in space-12 (48px) multiples; dot pitch space-8 (32px); dots 8px with rx radius-1 (4px)
+-->
+<rect class="dot" x="12" y="12" width="8" height="8" rx="4"/>
+<rect class="dot" x="44" y="12" width="8" height="8" rx="4"/>
+<rect class="dot" x="76" y="12" width="8" height="8" rx="4"/>
+<rect class="dot" x="108" y="12" width="8" height="8" rx="4"/>
+<rect class="dot" x="12" y="44" width="8" height="8" rx="4"/>
+<rect class="dot" x="44" y="44" width="8" height="8" rx="4"/>
+<rect class="dot" x="76" y="44" width="8" height="8" rx="4"/>
+<rect class="dot" x="108" y="44" width="8" height="8" rx="4"/>
+<rect class="dot" x="12" y="76" width="8" height="8" rx="4"/>
+<rect class="dot" x="44" y="76" width="8" height="8" rx="4"/>
+<rect class="dot" x="76" y="76" width="8" height="8" rx="4"/>
+<rect class="dot" x="108" y="76" width="8" height="8" rx="4"/>
+<path class="cerulean" d="M48 288V96A96 96 0 0 1 144 192V288Z"/>
+<path class="denim" d="M144 288V0A192 192 0 0 1 336 192V288Z"/>
+<path class="amethyst" d="M336 288V96A96 96 0 0 1 432 192V288Z"/>
+<path class="pomegranate" d="M432 288V192A48 48 0 0 1 480 240V288Z"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Archie<br>Labs</h1>
+<p class="tag">Brand foundations, synced from Figma</p>
+</div>
+</div>
+</body>
+</html>

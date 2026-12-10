@@ -8,7 +8,7 @@ Meaningful changes to the Archie Labs Brand & Communications System: brand stand
 
 - [PRD.md](PRD.md): the system's specification, from purpose and users to the MVP, roadmap and success criteria.
 - The core documentation: [README.md](README.md), [CLAUDE.md](CLAUDE.md), [DESIGN.md](DESIGN.md), [CONVENTIONS.md](CONVENTIONS.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md) and this changelog.
-- The [project brief](documents/project-brief.md) for leadership.
+- The project brief for leadership (`documents/project-brief.md`, kept locally).
 - Format rules: 16:9 presentations, portrait US Letter documents, PDF as the main way deliverables are shared.
 - Brand identity: Archie Labs has its own, separate from Archie's. The name is always written "Archie Labs".
 - The brand guide in the MVP: a claude.ai artifact, generated from the repository, where people see the brand.
@@ -21,10 +21,21 @@ Meaningful changes to the Archie Labs Brand & Communications System: brand stand
 - Figma (`archielabs-brand.ds`): the `Footer` component on the Footer page, with `Section name` and `Page number` as text properties.
 - Figma (`archielabs-brand.ds`): the `List item` component (Content page) for slide bullets, a 6 px dot flush with the text's left edge; the `list-gap` variable (8 px), and the same list spacing in every text style.
 - [foundations/tokens.json](foundations/tokens.json): `list-gap`, 8 px, the space between list items. [deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md): "Lists".
+- Figma (`archielabs-brand.ds`): the `Cover` component set on the Presentation Covers page, five styles (Light, Dark, Spectrum 1 to 3), with the kicker, title, "Prepared for", date and notice as text properties.
+- Figma (`archielabs-brand.ds`): the `Section divider` component set on a new Section dividers page, styles A to D × sections 01 to 04, A the default, with `Title` and `Subtitle` as text properties.
+- [deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md): "Cover", "Section divider", "Content slides: the reference set" (17 designed content slides from Figma's Content page) and "Building slides in Claude Slides", each pattern linked to its page and node in Figma; [CONVENTIONS.md](CONVENTIONS.md), "Figma sources", makes that the rule for specs.
+- The Archie Labs Design System: `slides.md` (the slide rules), the `SlideCover` and `SectionDivider` components, the `SlideParts` asset group (the outlined divider numbers as SVG) and the `SlideReferences` group (26 images of the designed slides); its README, from [foundations/README.md](foundations/README.md), gains "Making presentations".
+- The repository is the Archie Labs Design System's whole source: [design-system/](design-system/) (components, asset group READMEs, the asset index), [assets/slide-parts/](assets/slide-parts/) (the 13 outlined divider numbers) and [assets/slide-references/](assets/slide-references/) (26 images of the designed slides), built by [scripts/design_system.py](scripts/design_system.py), the first script.
+- Figma (`archielabs-brand.ds`): the `8xl` step of the type scale (`font-size/8xl`, `line-height/8xl`, `paragraph-gap/8xl`, 104 px, and five `8xl/8xl` text styles, on the Typography page) and `opacity/60`. [foundations/tokens.json](foundations/tokens.json): `size-8xl`, `leading-8xl`, `paragraph-gap-8xl`, the `text-8xl` styles and the `opacity` family with `opacity-60`.
 - [foundations/](foundations/): the tokens, synced from Figma (`archielabs-brand.ds`), in the Archie Labs Design System's format: 141 colors (the four main colors and their scales, gray, slate, and the roles as aliases), Geist with 55 text styles, spacing, radius, shadows and 23 gradients; and a README. Committed so the design system can read them from GitHub.
 
 ### Changed
 
+- `documents/` and `explorations/` are ignored by Git: the project brief, client material and the index of exploration artifacts stay local.
+- The cover's values are all tokens: its title is `text-8xl-bold`, its kicker `opacity-60`, and its gaps, 13 and 51 px, snap to `space-3` and `space-12` (the "Prepared for" line and the date row move down 3 to 4 px; the bar stays).
+- Figma: the reference content slides' client text (a government client's questions, a wealth-tech and an influencer-market pitch) is replaced with generic text of the same length and line count.
+- The Archie Labs Design System's tokens and README now match the repository: amethyst #9200BA, pomegranate #CD0004 and 23 gradients.
+- Slide eyebrows and the footer's section name are filled with their gradient as CSS gradient text in Claude Slides, their box as wide as their words.
 - Amethyst's and pomegranate's main colors moved to darker steps of their scales: #AD16DB (600) to #9200BA (700), and #EE221B (500) to #CD0004 (600). Every role, gradient and the footer built on them follows. White text on pomegranate now reaches 5.8:1.
 - Tokens resynced from Figma: `neutral-subtle` and `neutral-muted` are one step darker (gray-100, gray-200); `leading-5xl` and the `text-5xl` styles have a 56 px line height; every `deep` and `soft` gradient and `gradient-spectrum-to-bottom-right` have new stops; `gradient-spectrum-to-left` and six `gradient-neutral-*` gradients are new.
 

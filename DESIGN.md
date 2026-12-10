@@ -2,7 +2,7 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 10, 2026
-Latest update: "Slide bullets are a component, not Figma's list" is added, with the `list-gap` variable and the text styles' list spacing. Earlier the same day, a sync with Figma: amethyst's and pomegranate's main colors are now #9200BA (step 700) and #CD0004 (step 600), so "Main colors stay exact in their scales" names those steps, and `on-highlight` and `on-destructive` reach 5.8:1; `line-height/5xl` is 56, so the line-height rule makes it an exception to Tailwind; the token file holds 73 aliases. Why: the maintainer moved the two main colors in Figma, and what's designed there is approved by default.
+Latest update: "Design system previews name pictures, never upload addresses" is added, and the text-style rule counts the new `8xl` step (60 styles). "Section divider numbers are typed text in Figma and images on slides" is added. "Gradient text needs a box as wide as its words" is added, for eyebrows and the footer's section name in Claude Slides. Earlier, "Slide bullets are a component, not Figma's list" was added, with the `list-gap` variable and the text styles' list spacing. Earlier the same day, a sync with Figma: amethyst's and pomegranate's main colors are now #9200BA (step 700) and #CD0004 (step 600), so "Main colors stay exact in their scales" names those steps, and `on-highlight` and `on-destructive` reach 5.8:1; `line-height/5xl` is 56, so the line-height rule makes it an exception to Tailwind; the token file holds 73 aliases. Why: the maintainer moved the two main colors in Figma, and what's designed there is approved by default.
 Recent updates: Dec 02: "Approved asset files change only with approval" was removed with the approval process; "The token file keeps the design system's shape and Figma's aliases" was added when `foundations/tokens.json` was committed; and `on-info` became white to match `on-emphasis`.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
@@ -126,7 +126,7 @@ This file has two jobs:
 
 ### Text styles take every spec from this file's variables
 
-**Rule:** in `archielabs-brand.ds`, each of the 55 text styles (11 sizes, `xs` to `7xl`, each in 5 weights) has its font family, weight, size, line height and paragraph gap linked to the variable of that name in this file's `primitives`. Sizes `xs` to `xl` use `font-family/bodytext`, and `2xl` to `7xl` use `font-family/headline`; both point to `font-family/font` (Geist).
+**Rule:** in `archielabs-brand.ds`, each of the 60 text styles (12 sizes, `xs` to `8xl`, each in 5 weights) has its font family, weight, size, line height and paragraph gap linked to the variable of that name in this file's `primitives`. Sizes `xs` to `xl` use `font-family/bodytext`, and `2xl` to `8xl` use `font-family/headline`; both point to `font-family/font` (Geist).
 
 **Why:** the styles came from archielabs.ds still linked to that file's variables. They looked linked, but showed that file's values (Figtree, its line heights) whatever this file's variables said. Pasting styles from archielabs.ds again brings those links back, and with them the descriptions five of the styles carried (`h1`, `h2`, `h3`, `h4`, `Page Title`, `Modal Title`). Those name product screens, and were removed here.
 
@@ -139,6 +139,30 @@ This file has two jobs:
 **Why:** Figma's native list can't do either: it indents every bullet by a fixed amount, and its bullet is a glyph at the text's size, with no setting to enlarge it. Turning the points back into one text with native bullets brings back the indent and the small bullet. Centering the dot in its frame ("fixing" the odd 12.7) puts it at 14 px, the middle of the line box and of the capitals, which reads high next to lowercase text. 15.7 was measured from Geist's outlined `x` in the `xl/xl` style. A text style's list spacing can't be bound to a variable, so the 8 in the styles is a copy of `list-gap`, kept by hand.
 
 **Check:** in `List item`, the Bullet frame is top-aligned with `paddingTop` 12.7, and the dot's center is 15.7 px below the top of the text. No text on a slide uses Figma's list option (`listOptions.type` is `NONE` for every segment); each list is a frame whose `itemSpacing` is bound to `list-gap`; and every text style's `listSpacing` equals `list-gap`.
+
+### Gradient text needs a box as wide as its words
+
+**Rule:** on a Claude Slides deck, text the design fills with a gradient (the eyebrow, `gradient-spectrum-to-right`; the footer's section name, `gradient-denim-amethyst-pomegranate-to-bottom-left`) is CSS gradient text (`background-clip: text`, `-webkit-text-fill-color: transparent`, `color` as the fallback), and its box hugs the words: `align-self: flex-start` in a flex column, or `display: inline-block`.
+
+**Why:** a text box fills its column by default, so the gradient spreads over the whole width and the words show only its first color, blue. Coloring each letter on its own was tried and dropped: one span per letter uses up Slides' limit of 100 inline marks a slide, and the words break into pieces when edited.
+
+**How to check:** the eyebrow's words run from blue to red, as in Figma's Content page. In the deck's CSS, `.eyebrow` has `align-self: flex-start` and the background-clip lines. Don't take `align-self` out to "make the label full width".
+
+### Section divider numbers are typed text in Figma and images on slides
+
+**Rule:** in Figma's `Section divider` set, the number is a plain text layer named "Number" in each variant, typed over in an instance; it isn't a component property. On a Claude Slides deck, the number is the image `divider-number-<NN>.svg` (style D's large number `divider-d-number-<NN>.svg`) from the design system's `SlideParts` group, at the position SPEC.md gives.
+
+**Why:** a shared `Number` text property sets one value on every variant, so all 16 showed "01" when it was added. On slides, the number is outlined with a gradient stroke, and Claude Slides has neither text outlines nor live text inside an SVG.
+
+**How to check:** each variant of the set shows its own section's digits, and the set's properties are `Title` and `Subtitle` only. On a deck, the divider's number is an `<img>`, not text. A new number (10 and up, or D after 04) is a new export from Figma, not a CSS outline.
+
+### Design system previews name pictures, never upload addresses
+
+**Rule:** a preview in `design-system/components/` points at a picture as `src="{{blob:<Group>/<file>}}"`, with `data-asset="assets/<Group>/<file>"` beside it. `scripts/design_system.py build` puts the upload's `/_blob/<id>` in its place, from `design-system/assets.json`.
+
+**Why:** an upload address changes each time a picture is uploaded again. Written into a preview, it would go stale silently when the picture changes; named, the build always takes the current one, and fails if a picture was never uploaded.
+
+**How to check:** `grep -r "/_blob/" design-system/` finds nothing. Don't paste a preview back from the published design system: its `/_blob/` addresses would replace the names.
 
 ### The token file keeps the design system's shape and Figma's aliases
 

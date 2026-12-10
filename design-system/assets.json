@@ -1,0 +1,474 @@
+{
+  "note": "The design system's pictures: each group, its tiles and order, and each file's source in this repository and its upload in the claude.ai design system (blob). scripts/design_system.py reads and updates it; sha256 is the source file's hash when it was uploaded, so a changed file is uploaded again.",
+  "artifact": "https://claude.ai/artifact/UTRH7GH9oqoeQ82HLasxRL",
+  "groups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "readme": "design-system/assets/Logos/README.md",
+      "files": [
+        {
+          "name": "archielabs-logo.svg",
+          "source": "assets/archielabs-logo.svg",
+          "type": "image/svg+xml",
+          "blob": "4ca2609878bef665b2abf51fb759c846",
+          "size": 9832,
+          "sha256": "82667043702a9cae6628169c7bf5a5ee2e177e31247943fb073e5cdefcb93ba4"
+        },
+        {
+          "name": "archielabs-logo.png",
+          "source": "assets/archielabs-logo.png",
+          "type": "image/png",
+          "blob": "a45c690124b970dfd9fe58b71e1cab7a",
+          "size": 63379,
+          "sha256": "5356e43139346ce0637b0fab31964dc8ab91a7d264848750567d70dfe786fdb9"
+        },
+        {
+          "name": "archielabs-logo-white-red.svg",
+          "source": "assets/archielabs-logo-white-red.svg",
+          "type": "image/svg+xml",
+          "blob": "8e7b34c94251b47b71487c97bda733d9",
+          "size": 9849,
+          "sha256": "1056c0881a98e66c1378fb3e5abcac1e7589015a2877494de4e09a7ef56963f8"
+        },
+        {
+          "name": "archielabs-logo-white-red.png",
+          "source": "assets/archielabs-logo-white-red.png",
+          "type": "image/png",
+          "blob": "8d2479eabf1a5267e2608288c4394edf",
+          "size": 56006,
+          "sha256": "fad2601f358d7939a924d84f8f2d1bba0c9a1e83b9f28c089a183c718071c970"
+        },
+        {
+          "name": "archielabs-logo-white.svg",
+          "source": "assets/archielabs-logo-white.svg",
+          "type": "image/svg+xml",
+          "blob": "a991656ab4b8f3a0ad2b440df1bcae5b",
+          "size": 9762,
+          "sha256": "5a37e5b9cfbe91b93a68eaf1c115488f1b977fc95ff7d599994bec2de8e6dbe4"
+        },
+        {
+          "name": "archielabs-logo-white.png",
+          "source": "assets/archielabs-logo-white.png",
+          "type": "image/png",
+          "blob": "7bb2ad6ff092dd0126441a0e8a849e3e",
+          "size": 46310,
+          "sha256": "b1ae95636e4ba033d38e0e232d58bcb3dde5429fa5ea9c62ac741597b6220573"
+        },
+        {
+          "name": "archielabs-logo-red.svg",
+          "source": "assets/archielabs-logo-red.svg",
+          "type": "image/svg+xml",
+          "blob": "a53311a7de86a144a28cb1dde3614758",
+          "size": 9836,
+          "sha256": "e3c29524649e3d85dfac7b147d9fbc4725049548168f6ff05c8c0b8c6477da43"
+        },
+        {
+          "name": "archielabs-logo-red.png",
+          "source": "assets/archielabs-logo-red.png",
+          "type": "image/png",
+          "blob": "fdf977e41080ae2d86acc03736fd8b04",
+          "size": 62298,
+          "sha256": "68e94e0dbb48d2ead66b93b217175fa5f81837a9c70bcfac59457e06cfdf461a"
+        },
+        {
+          "name": "archielabs-logo-black.svg",
+          "source": "assets/archielabs-logo-black.svg",
+          "type": "image/svg+xml",
+          "blob": "e74df134bb16d38388ed0016713856e3",
+          "size": 9835,
+          "sha256": "cb8394f04e3a45bd844973a8d44f83545a74c7b91c9e7cf3ac8f150b8afc58f7"
+        },
+        {
+          "name": "archielabs-logo-black.png",
+          "source": "assets/archielabs-logo-black.png",
+          "type": "image/png",
+          "blob": "a641a87f821a0de31bac88f40985c9d3",
+          "size": 46131,
+          "sha256": "b41ee7d25e44d906c7e4a506c7b197cc70db90ff420a1d0e4c480578979d2c66"
+        },
+        {
+          "name": "archielabs-logo-gradient-red.png",
+          "source": "assets/archielabs-logo-gradient-red.png",
+          "type": "image/png",
+          "blob": "dfe8e3619ee57af8f79381af58a3d58c",
+          "size": 366858,
+          "sha256": "a3a8a8005454fc7840e030782703dabc1edc803c12d1143f62ea77fce06cc84d"
+        },
+        {
+          "name": "archielabs-logo-gradient-black.png",
+          "source": "assets/archielabs-logo-gradient-black.png",
+          "type": "image/png",
+          "blob": "f15b7ad0ce5cb50bd116c8cd4ac965fc",
+          "size": 369585,
+          "sha256": "488162865fe48b8a35a438f82d3598c64266ed4d92e8690f7139c4594937c249"
+        },
+        {
+          "name": "archielabs-mark.png",
+          "source": "assets/archielabs-mark.png",
+          "type": "image/png",
+          "blob": "6bd007aed993a802f707abecc9fe0947",
+          "size": 526848,
+          "sha256": "16bc04eb166bcd322973eb8297773324e9fea5ef37f4ccc7bfd9dbac6410d628"
+        }
+      ]
+    },
+    {
+      "name": "Gradients",
+      "tile": "l",
+      "readme": "design-system/assets/Gradients/README.md",
+      "files": [
+        {
+          "name": "archielabs-gradient-mesh-1.png",
+          "source": "assets/archielabs-gradient-mesh-1.png",
+          "type": "image/png",
+          "blob": "efc8bf32f4d4ff8ba1ada7675a026059",
+          "size": 516475,
+          "sha256": "9ebfa8eefc609daa4c43cf2c936cd2d87153a0bb0d7a47a9b22e62fffb46ed53"
+        },
+        {
+          "name": "archielabs-gradient-mesh-2.png",
+          "source": "assets/archielabs-gradient-mesh-2.png",
+          "type": "image/png",
+          "blob": "dd250641bb0c9a9dc559a2486bed4bb3",
+          "size": 479888,
+          "sha256": "75a69b2c486bcc373fb4c76cf91bf70fcf36a3557788e2ce9b8e58007d1d03f8"
+        },
+        {
+          "name": "archielabs-gradient-mesh-3.png",
+          "source": "assets/archielabs-gradient-mesh-3.png",
+          "type": "image/png",
+          "blob": "185fbc8a3e62378342487bce1315899c",
+          "size": 508537,
+          "sha256": "b6da11a8e8e5e19bec05aca8150f020bacf0e47078f55f7774882ea53b08ab08"
+        }
+      ]
+    },
+    {
+      "name": "SlideParts",
+      "tile": "s",
+      "readme": "design-system/assets/SlideParts/README.md",
+      "files": [
+        {
+          "name": "divider-number-01.svg",
+          "source": "assets/slide-parts/divider-number-01.svg",
+          "type": "image/svg+xml",
+          "blob": "6443a48d15d34e799051a63eb57d340a",
+          "size": 3211,
+          "sha256": "417a56ffdcd4ad568876a7b2586e909faf7777b080e8b3fe95cdadf95ae02809"
+        },
+        {
+          "name": "divider-number-02.svg",
+          "source": "assets/slide-parts/divider-number-02.svg",
+          "type": "image/svg+xml",
+          "blob": "17c105ad271dfa6eecadfa9f5b0e4a9f",
+          "size": 4793,
+          "sha256": "b39f2ebcd8c7f5f85e361cd30f60f35412f1db9c2fea3482e6b440cfdb431be5"
+        },
+        {
+          "name": "divider-number-03.svg",
+          "source": "assets/slide-parts/divider-number-03.svg",
+          "type": "image/svg+xml",
+          "blob": "8258a355bcedc65a1f73327b68bbc950",
+          "size": 5413,
+          "sha256": "d34e4fcdde433203f7a4130ea8358563a58910aa3708d743f1490df71beb3fc1"
+        },
+        {
+          "name": "divider-number-04.svg",
+          "source": "assets/slide-parts/divider-number-04.svg",
+          "type": "image/svg+xml",
+          "blob": "9003933fadbe3f78da29e72a7a7c828e",
+          "size": 3117,
+          "sha256": "cc0ce9079e7d738b4d6d36e7ffc5989f65cddf2b21db883fce08750aef3a54a8"
+        },
+        {
+          "name": "divider-number-05.svg",
+          "source": "assets/slide-parts/divider-number-05.svg",
+          "type": "image/svg+xml",
+          "blob": "18d282e6de5abd9a28df00fce71b7da2",
+          "size": 4981,
+          "sha256": "788a5e8fe62ccc1989fb3d974919b6a2e88d10c8d759b5d3f2757990e82109e2"
+        },
+        {
+          "name": "divider-number-06.svg",
+          "source": "assets/slide-parts/divider-number-06.svg",
+          "type": "image/svg+xml",
+          "blob": "122f824f479b0021b5f3bce901cb9ef5",
+          "size": 5971,
+          "sha256": "5416b2217f55b6178bca0eb18ec44d00220a57d320d36c2f0cb4443b769ce849"
+        },
+        {
+          "name": "divider-number-07.svg",
+          "source": "assets/slide-parts/divider-number-07.svg",
+          "type": "image/svg+xml",
+          "blob": "6f466c49e60301465c34f6c9b3d525b5",
+          "size": 3467,
+          "sha256": "aee18e5d03a20ce2e8b2f7464d24169b8813b873471bec82321ce9fe9c07343f"
+        },
+        {
+          "name": "divider-number-08.svg",
+          "source": "assets/slide-parts/divider-number-08.svg",
+          "type": "image/svg+xml",
+          "blob": "2a0524a1facd05a41ff4ad031b8174da",
+          "size": 6243,
+          "sha256": "fe0e27c40760ff3f7d66443dd75202aecb1aea83e5335cf057cb1933202a4247"
+        },
+        {
+          "name": "divider-number-09.svg",
+          "source": "assets/slide-parts/divider-number-09.svg",
+          "type": "image/svg+xml",
+          "blob": "237769bfe3fc59d31c34b589a075dc06",
+          "size": 5941,
+          "sha256": "6c5f1fdaf978aa112251df93b61976c5affe18503c03e831d7fa6f9cc2a6da10"
+        },
+        {
+          "name": "divider-d-number-01.svg",
+          "source": "assets/slide-parts/divider-d-number-01.svg",
+          "type": "image/svg+xml",
+          "blob": "8c1c2d611f34a7cc5481944872add6f7",
+          "size": 3792,
+          "sha256": "46d7f808fcf024e40ecb4a44670cb7876aa708dade8b187174a6d39bb0c0748b"
+        },
+        {
+          "name": "divider-d-number-02.svg",
+          "source": "assets/slide-parts/divider-d-number-02.svg",
+          "type": "image/svg+xml",
+          "blob": "9320dc626b6818fb7854b93899dbd40d",
+          "size": 5476,
+          "sha256": "424690e36605320e92b0000d92f7b71fa28c4be72566f6d26ace1324ba06558c"
+        },
+        {
+          "name": "divider-d-number-03.svg",
+          "source": "assets/slide-parts/divider-d-number-03.svg",
+          "type": "image/svg+xml",
+          "blob": "d73ab8e9d069f6b8d0fec0129f21b0e7",
+          "size": 6078,
+          "sha256": "195fe58ea78dd5073652c1618d850c78b9d44629bc051a0a401d777c27c5b67c"
+        },
+        {
+          "name": "divider-d-number-04.svg",
+          "source": "assets/slide-parts/divider-d-number-04.svg",
+          "type": "image/svg+xml",
+          "blob": "ccb2849f81b9b53bda2dc84039e367d2",
+          "size": 3680,
+          "sha256": "aae759315e7c9007fbc4526391a890e92d0b16dd56e8fb568f516c0384ea671d"
+        }
+      ]
+    },
+    {
+      "name": "SlideReferences",
+      "tile": "m",
+      "readme": "design-system/assets/SlideReferences/README.md",
+      "files": [
+        {
+          "name": "cover-light.png",
+          "source": "assets/slide-references/cover-light.png",
+          "type": "image/png",
+          "blob": "51100ce60142fa71b9189a8f87b0c6d1",
+          "size": 412295,
+          "sha256": "c477dd2789bba8bf00dfb6690432906d642b58470e51f056046e932337d5ac58"
+        },
+        {
+          "name": "cover-dark.png",
+          "source": "assets/slide-references/cover-dark.png",
+          "type": "image/png",
+          "blob": "b398e191596e7457d5ec33710c24b61a",
+          "size": 401063,
+          "sha256": "2e6f1823353da3ebedc46601d252f4a181ad2ee644f3c6c243d563fa0da7c74d"
+        },
+        {
+          "name": "cover-spectrum-1.png",
+          "source": "assets/slide-references/cover-spectrum-1.png",
+          "type": "image/png",
+          "blob": "22ede4cbbd24a22c606565006fb91a73",
+          "size": 1554289,
+          "sha256": "a2a9a4d11f3e564093e06f182181b36fd4c5308fae8996e58878064af4e7b656"
+        },
+        {
+          "name": "cover-spectrum-2.png",
+          "source": "assets/slide-references/cover-spectrum-2.png",
+          "type": "image/png",
+          "blob": "a819f623afcbb800d2fa368250963bd6",
+          "size": 1560059,
+          "sha256": "b25a4be62d928f717a636494697ba118785143203d603aba4afa771b79897998"
+        },
+        {
+          "name": "cover-spectrum-3.png",
+          "source": "assets/slide-references/cover-spectrum-3.png",
+          "type": "image/png",
+          "blob": "addb114bb0c3613823bcffc97fa3813f",
+          "size": 549697,
+          "sha256": "45d6d8aa938ec69b2382364f3205d2ee273847cbbfabb710186b6dc4c981a59b"
+        },
+        {
+          "name": "divider-a.png",
+          "source": "assets/slide-references/divider-a.png",
+          "type": "image/png",
+          "blob": "cd138e3db45cd2466d4c84c201c94824",
+          "size": 881363,
+          "sha256": "78c41ce359affb035b9737b4f1608432a389da2b4c104fd4df8507fa6e5663ec"
+        },
+        {
+          "name": "divider-b.png",
+          "source": "assets/slide-references/divider-b.png",
+          "type": "image/png",
+          "blob": "fb98dd61253680b4004df6c635dd37de",
+          "size": 786376,
+          "sha256": "b0f0f8a236253ef15af02f6a002bfe04626c8864b805eee1e24ddec3bfb6d212"
+        },
+        {
+          "name": "divider-c.png",
+          "source": "assets/slide-references/divider-c.png",
+          "type": "image/png",
+          "blob": "ebfeafc3ec6b5dc23c79b992495c5cba",
+          "size": 315173,
+          "sha256": "d736d7f850f2fdfa5d666678e39d57796649a7a0c109ddacfb6630054aed2cb3"
+        },
+        {
+          "name": "divider-d.png",
+          "source": "assets/slide-references/divider-d.png",
+          "type": "image/png",
+          "blob": "5fb3d901470df498c5b9d004dd34ebeb",
+          "size": 357515,
+          "sha256": "a2ed605019853be2859416566928399d33972d9d6a39624cb8998c2420030ec1"
+        },
+        {
+          "name": "content-stat-reasons.png",
+          "source": "assets/slide-references/content-stat-reasons.png",
+          "type": "image/png",
+          "blob": "785ea84ef4604821b9413bc0aac0b7bf",
+          "size": 111246,
+          "sha256": "9c739d91337cda736d0d87c3888f3b712d639daa12c872b7f3c8fde202214e6d"
+        },
+        {
+          "name": "content-stat-pair.png",
+          "source": "assets/slide-references/content-stat-pair.png",
+          "type": "image/png",
+          "blob": "a76682e463820fe8b5650cf427009286",
+          "size": 75472,
+          "sha256": "a17b678b4332fa1dd00519e14c9a74300dc534a3226f238c0e2422d299cf10c9"
+        },
+        {
+          "name": "content-stat-mosaic.png",
+          "source": "assets/slide-references/content-stat-mosaic.png",
+          "type": "image/png",
+          "blob": "385fc37f61c7b3b5b7b110f998f1235d",
+          "size": 100988,
+          "sha256": "cd154c6f7b0976857e66b3ab862dbbcb816bb0ccd9b29d993c1806e3ee18844f"
+        },
+        {
+          "name": "content-market-circles.png",
+          "source": "assets/slide-references/content-market-circles.png",
+          "type": "image/png",
+          "blob": "aee97376fb976658dd370aa5ab7f2802",
+          "size": 92882,
+          "sha256": "609161e4b0a015538c0f62f6b0ccb55137b8adf70aaa7a47b6dc616f85dc8dea"
+        },
+        {
+          "name": "content-dot-circle.png",
+          "source": "assets/slide-references/content-dot-circle.png",
+          "type": "image/png",
+          "blob": "81849aeab5a46de7ca63f35dc1b618c1",
+          "size": 156442,
+          "sha256": "ae52b3b234f45bbcd247e7ce0b94286999fa59725d525d08ff3550f6d9c891da"
+        },
+        {
+          "name": "content-pictogram-dark.png",
+          "source": "assets/slide-references/content-pictogram-dark.png",
+          "type": "image/png",
+          "blob": "d92db31d8b1c04424797649932b01f45",
+          "size": 61257,
+          "sha256": "a24594e932a74c13e6dcf7a5d63141b22adb98d5604ccf80b8532cb44be777ab"
+        },
+        {
+          "name": "content-pictogram-light.png",
+          "source": "assets/slide-references/content-pictogram-light.png",
+          "type": "image/png",
+          "blob": "281e87458387cb5c1d251a62bedfc489",
+          "size": 66573,
+          "sha256": "45c5df457a23874a899f432bc85aefcf005cd55c1928ec605f128a2f037c34d8"
+        },
+        {
+          "name": "content-line-chart.png",
+          "source": "assets/slide-references/content-line-chart.png",
+          "type": "image/png",
+          "blob": "52dc8fe6cda75c777e80e8c3a0ff0beb",
+          "size": 121888,
+          "sha256": "dfb503e14e9f89c8e4969140a78284894978ede86c5c39e9d7e611d640e6ef87"
+        },
+        {
+          "name": "content-growth-curve.png",
+          "source": "assets/slide-references/content-growth-curve.png",
+          "type": "image/png",
+          "blob": "0e4df60ad5c6d2de18f378d62e4d911e",
+          "size": 109811,
+          "sha256": "c6f623d8787e847c20dabb0615dcd03a840980bee743e802b6c56da9dec5c1f3"
+        },
+        {
+          "name": "content-bar-comparison.png",
+          "source": "assets/slide-references/content-bar-comparison.png",
+          "type": "image/png",
+          "blob": "f05fdced9a3fafe127f2e87cc1e950af",
+          "size": 82752,
+          "sha256": "5fba5d874ff669100b3db0bebed5e92c0f1155cf88b160bbed3cd471fff9467d"
+        },
+        {
+          "name": "content-big-word-bars.png",
+          "source": "assets/slide-references/content-big-word-bars.png",
+          "type": "image/png",
+          "blob": "9210bff6fda88900615f22825f8ae0a6",
+          "size": 59511,
+          "sha256": "2d692141af561baa546facc140cf2408437a591fa5dc3d462c6f05678aa444db"
+        },
+        {
+          "name": "content-four-columns.png",
+          "source": "assets/slide-references/content-four-columns.png",
+          "type": "image/png",
+          "blob": "c5b74837742293ed7b5011c591aed408",
+          "size": 121951,
+          "sha256": "0e219ee05e85f1474bf3d9a77b2c1a0d318100d6d9e1622366b93456b7484a47"
+        },
+        {
+          "name": "content-four-cards.png",
+          "source": "assets/slide-references/content-four-cards.png",
+          "type": "image/png",
+          "blob": "075682c9abcd9fd8958aad6046ced24e",
+          "size": 142575,
+          "sha256": "456a44309982e73e83eb01944b2fba13de556dc26f8be27a9bddb62af894ca98"
+        },
+        {
+          "name": "content-statement-venn.png",
+          "source": "assets/slide-references/content-statement-venn.png",
+          "type": "image/png",
+          "blob": "103a9ca88baf8819bd81f62f8593ec39",
+          "size": 105879,
+          "sha256": "7eb24c30c76eb1b49ca231e41d5a69d7cc396d0adcfc05ee7965d2bae5674883"
+        },
+        {
+          "name": "content-numbered-list-panel.png",
+          "source": "assets/slide-references/content-numbered-list-panel.png",
+          "type": "image/png",
+          "blob": "5d0aae735724f4cf3c19fd7b00fc2cc3",
+          "size": 658347,
+          "sha256": "e284cef729eaa6d7a6a220c9cda09fecd261838de31348377bb99aa103bec011"
+        },
+        {
+          "name": "content-questions-panel.png",
+          "source": "assets/slide-references/content-questions-panel.png",
+          "type": "image/png",
+          "blob": "2072a8ab40fc43b738465742c505a6d1",
+          "size": 94155,
+          "sha256": "f0b388ac502b38f0ec646ebafd9a1a59f69ea527c74b5c00655cc0212fb4b7b8"
+        },
+        {
+          "name": "content-leader.png",
+          "source": "assets/slide-references/content-leader.png",
+          "type": "image/png",
+          "blob": "58deb5da041fd85f91284fbe6cef78e9",
+          "size": 218645,
+          "sha256": "bd0e6b7dbd2a4f53a5b82a704c116cd25deb1e649eb24cdb385963c9f492de9f"
+        }
+      ]
+    }
+  ]
+}

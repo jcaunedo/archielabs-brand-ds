@@ -1,0 +1,21 @@
+# SlideReferences
+
+Images of the designed Archie Labs slides, 1920 × 1080, from Figma's `archielabs-brand.ds`: the five cover styles, the four section divider styles, and 17 content slides from the Content page.
+
+They're references, not templates and not pictures to place on a slide. A new slide takes the composition that fits what it has to say and builds it with the tokens, Geist and the logo files. The words and figures in them are placeholders, generic text and samples: never reuse them as facts. `slides.md`, "Content slides: the reference set", says what each content slide communicates and which tokens it uses.
+
+## Covers and dividers
+
+- `cover-light.png`: The cover, style Light (the default).
+- `cover-dark.png`: The cover, style Dark.
+- `cover-spectrum-1.png`: The cover, style Spectrum 1.
+- `cover-spectrum-2.png`: The cover, style Spectrum 2.
+- `cover-spectrum-3.png`: The cover, style Spectrum 3, on the mesh image.
+- `divider-a.png`: The section divider, style A (the default), section 01.
+- `divider-b.png`: Style B, section 01.
+- `divider-c.png`: Style C, section 01.
+- `divider-d.png`: Style D, section 01.
+
+## Content slides
+
+The 17 `content-*.png` images, in the order and with the descriptions of `slides.md`: `content-stat-reasons.png`, `content-stat-pair.png`, `content-stat-mosaic.png`, `content-market-circles.png`, `content-dot-circle.png`, `content-pictogram-dark.png`, `content-pictogram-light.png`, `content-line-chart.png`, `content-growth-curve.png`, `content-bar-comparison.png`, `content-big-word-bars.png`, `content-four-columns.png`, `content-four-cards.png`, `content-statement-venn.png`, `content-numbered-list-panel.png`, `content-questions-panel.png` and `content-leader.png`.

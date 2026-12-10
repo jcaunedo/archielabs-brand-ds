@@ -45,8 +45,8 @@ Each one asks for missing information instead of inventing it, agrees the outlin
 | [DECISIONS.md](DECISIONS.md) | Why significant decisions were made |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
 | [CLAUDE.md](CLAUDE.md) | How Claude works in this repository |
-| [documents/](documents/) | Project documents for people, such as the [project brief](documents/project-brief.md) |
-| [explorations/](explorations/) | The index of explorations published as claude.ai artifacts |
+| `documents/` | Project documents for people, such as the project brief. Local only: ignored by Git |
+| `explorations/` | The index of explorations published as claude.ai artifacts. Local only: ignored by Git |
 | [foundations/](foundations/) | The brand values as tokens, in the design system's format. Synced from Figma |
 | [assets/](assets/) | The logo and image files |
 

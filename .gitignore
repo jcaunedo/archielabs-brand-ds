@@ -13,3 +13,9 @@ output/
 
 # Decision history: kept locally, not shared
 /DECISIONS.md
+
+# Explorations: the index of claude.ai artifacts used to explore ideas, kept locally, not shared
+explorations/
+
+# Project documents for people (the brief, client material): kept locally, not shared. Root only: deliverables/documents/ stays tracked
+/documents/

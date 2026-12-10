@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 10, 2026
-Latest update: Amethyst's and pomegranate's main colors are now #9200BA and #CD0004, darker steps of the same scales, and the tokens were resynced from Figma (seven new gradients, six of them neutral with colors outside the palette). The presentation specification is started: `deliverables/presentations/SPEC.md` holds the slide footer designed in Figma. Why: the maintainer changed the main colors in Figma, where what's designed is approved by default; and a format rule's home is its SPEC.md.
-Recent updates: Dec 02: no approval step; what the maintainer designs and new deliverable types are approved by default, and "Brand inputs needed" marks Color, Typography and the gradients resolved. Earlier that day, the token file was committed in `foundations/tokens.json` in the shape the Archie Labs Design System reads, and the mark was added to `assets/`.
+Latest update: the cover, the section divider and a reference set of 17 content slides are designed and specified, and published to the Archie Labs Design System with the rules for building them in Claude Slides, so claude.ai can generate new decks from them. Why: the maintainer designed them in Figma and asked for them in the design system, as the reference for new slides.
+Recent updates: earlier the same day, amethyst's and pomegranate's main colors became #9200BA and #CD0004, the tokens were resynced from Figma, and the presentation specification was started with the slide footer. Dec 02: no approval step; what the maintainer designs is approved by default.
 Scope: the whole Archie Labs Brand & Communications System, as an internal product: what it is, who it serves, what it produces, how people and AI agents use it, how it's checked and governed, and what the MVP includes. Format-level rules go in each format's SPEC.md, which this PRD links to.
 Purpose: the foundation for every architecture and implementation decision in this repository. Nothing is built (foundations, the design system, skills, checks) before this PRD defines it.
 -->
@@ -23,7 +23,7 @@ Archie Labs is Archie's professional services arm: custom builds and consulting.
 
 It's not a web application, a UI component library or a folder of templates. It's a set of standards that people and AI agents can read and apply, and the design system, skills and checks that put those standards to work. **The goal isn't only to standardize design. It's to make design standards executable by AI.**
 
-ℹ️ Related: a summary for leadership is in [documents/project-brief.md](documents/project-brief.md). How the repository is organized is in [ARCHITECTURE.md](ARCHITECTURE.md), the design language in [DESIGN.md](DESIGN.md), and the reasons behind significant decisions in [DECISIONS.md](DECISIONS.md).
+ℹ️ Related: a summary for leadership is in the project brief, `documents/project-brief.md`, kept locally (ignored by Git). How the repository is organized is in [ARCHITECTURE.md](ARCHITECTURE.md), the design language in [DESIGN.md](DESIGN.md), and the reasons behind significant decisions in [DECISIONS.md](DECISIONS.md).
 
 ## Vision
 
@@ -155,6 +155,10 @@ The presentation specification defines: slide dimensions, margins and grid; typo
 It supports these layout patterns: cover, agenda, executive summary, section divider, single column, two columns, image and text, comparison, key metrics, chart or table, process or workflow, timeline or roadmap, case study, quote, closing.
 
 ✅ **Resolved:** the footer and page numbers are designed: the logo on the left; the section name, a divider and the page number on the right ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Footer"). The rest of the list above is still to define there.
+
+✅ **Resolved:** the cover and the section divider are designed: five cover styles (Light the default) and four divider styles (A the default), each in four section accents, as Figma components and as the design system's `SlideCover` and `SectionDivider` components. Seventeen designed content slides are the reference set new slides take their composition from, as images in the design system ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Cover", "Section divider" and "Content slides: the reference set"). Agenda, executive summary, timeline, quote and the other patterns above have no design yet.
+
+✅ **Resolved:** the design system tells claude.ai how to build each pattern so Claude Slides draws it: gradient text, the divider numbers as images, mesh backgrounds as images ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Building slides in Claude Slides").
 
 A deck uses the design system's colors, fonts and assets, never values of its own, so a brand change in the design system reaches every new deck. It stays editable on claude.ai, and in PowerPoint or Google Slides after an export.
 
@@ -290,7 +294,7 @@ Below, what's marked ✅ is designed. Anything else, and what a ⚠️ names, is
   ✅ **Resolved:** the semantic color roles are in the same file's `semantic` collection, following archielabs.ds's tone model: `colors/tone/*` with brand (denim), accent (amethyst), emphasis (cerulean), highlight (pomegranate), neutral (gray), info (cerulean) and destructive (pomegranate); `colors/foreground/*` for text; `colors/background/*` for surfaces, with `colors/card/*` following it. Each core family's base variable carries its usage: brand for core identity (primary brand expression and key interactions), accent for complementary identity (supporting colors, secondary expression), emphasis for visual distinction (elements needing prominence or differentiation), highlight for selective attention (occasional highlights, special features, decorative elements), neutral as the UI foundation (backgrounds, surfaces, text, borders). ⚠️ success and warning wait for green and amber palettes, which don't exist yet. ⚠️ highlight and destructive share pomegranate, so a highlight and an error look the same; and info shares cerulean with emphasis. ⚠️ Since amethyst moved to step 700, `accent` and `accent/prominent` are the same color, #9200BA.
 - **Typography:** typefaces and their licenses (use in Claude Slides, embedding in exported PDFs and Office files), how they behave in Google Slides, and the closest fonts Claude Docs offers ("Formats").
 
-  ✅ **Resolved:** the typeface is Geist. In Figma, the 55 text styles (11 sizes, each in 5 weights) take their font, weight, size, line height and paragraph gap from the type variables, and the Typography page shows each one with its specs. ⚠️ Still to confirm: Geist's license for each use, and the closest font Claude Docs offers. The weights between the standard ones (350, 450, 550, 650) need Geist loaded as a variable font. ⚠️ `paragraph-gap/5xl` is 24 px, between 36 (`4xl`) and 64 (`6xl`): to confirm.
+  ✅ **Resolved:** the typeface is Geist. In Figma, the 60 text styles (12 sizes, each in 5 weights) take their font, weight, size, line height and paragraph gap from the type variables, and the Typography page shows each one with its specs. ⚠️ Still to confirm: Geist's license for each use, and the closest font Claude Docs offers. The weights between the standard ones (350, 450, 550, 650) need Geist loaded as a variable font. ⚠️ `paragraph-gap/5xl` is 24 px, between 36 (`4xl`) and 64 (`6xl`): to confirm.
 - **Imagery and illustration:** style, sources and licensing.
 - **Icons and graphic elements:** the icon set and any brand shapes or patterns.
 

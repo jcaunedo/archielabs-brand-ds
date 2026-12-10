@@ -2,8 +2,8 @@
 Created: Dec 10, 2026
 Created by: Julio Caunedo
 Last updated: Dec 10, 2026
-Latest update: The cover's values are all tokens now: its title is the new `text-8xl-bold`, its kicker `opacity-60`, and its 13 and 51 px gaps became `space-3` and `space-12`. Every pattern links to its source in Figma (page, component set, and each reference slide's frame), with a list of the Figma pages at the top. Added "Building slides in Claude Slides", how each part is written so Claude Slides draws it: gradient text with a box as wide as its words, the divider numbers as SVG images, mesh backgrounds as images. Added the cover (five styles), the section divider (four styles, A the default, each in four section accents) and the reference set of 17 content slides, from Figma's `Cover` and `Section divider` components and the Content page. "Still to define" lists the slide patterns no reference covers yet. Why: the maintainer designed them in Figma and asked for them in the design system, as the reference for new slides.
-Recent updates: Created earlier the same day with the slide footer and bulleted lists, designed in Figma: the footer's section name is `text-base` (16 / 24 px); a list's bullet is a 6 px dot flush with the text block's left edge, and items are `list-gap` (8 px) apart.
+Latest update: Five content slides joined the reference set (17 to 21: features and bars, figures and bars, a roadmap, a title with a product screen, a list with a radar chart), designed in Figma from outside references in the brand's colors and components, and rebuilt in the layout components. The shared CSS gained a bar chart card, chart legends and the smaller text styles. Why: the set had no roadmap, no bar or radar chart with a legend, and no slide that shows a product.
+Recent updates: Earlier the same day, "Content slide layouts" put the reference set in three layout components (ContentSplit, ContentDark, ContentLight) whose previews rebuild every reference slide as HTML at Figma's positions. Before that, the cover's values all became tokens, every pattern got a link to its Figma source, and "Building slides in Claude Slides" was added, after the cover, the section divider and the first 17 content slides came in from Figma.
 Scope: the format rules for Archie Labs presentations, made as Claude Slides decks styled by the Archie Labs Design System: slide size, margins and grid, type hierarchy, the footer, backgrounds, the logo, images, charts, tables and diagrams, and the slide patterns.
 Purpose: give people and the create-presentation skill one place for each presentation rule, written in token names, so every deck applies it the same way.
 -->
@@ -137,20 +137,20 @@ Section dividers have no footer.
 
 ## Content slides: the reference set
 
-Seventeen designed content slides that show how the brand's colors, type and graphics come together. They're references for new slides, not templates: a new slide takes the composition that fits its content and changes the words, numbers and art to suit.
+Twenty-two designed content slides that show how the brand's colors, type and graphics come together. They're references for new slides, not templates: a new slide takes the composition that fits its content and changes the words, numbers and art to suit.
 
-ℹ️ Their source is the [Content](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-1142) page of `archielabs-brand.ds`; each one below links to its frame. The design system holds an image of each in its `SlideReferences` asset group (`assets/SlideReferences/<name>`), named as below, with an image of each cover style and divider style.
+ℹ️ Their source is the [Content](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-1142) page of `archielabs-brand.ds`; each one below links to its frame. The design system holds an image of each in its `SlideReferences` asset group (`assets/SlideReferences/<name>`), named as below, with an image of each cover style and divider style, and rebuilds each one as HTML in its layout component ("Content slide layouts").
 
 **What they share:**
 
 - **Margins:** content starts `space-28` (112 px) from the edges. Panels and color blocks run to the slide's edges.
-- **Backgrounds:** white; `gray-100` and `gray-200` for light panels; `denim-100` for a soft panel; `denim-950` as the main dark color, then `amethyst-950`, `gray-900` and `gradient-deep-denim`. A dark panel and a white one side by side, split vertically, is the most common layout.
+- **Backgrounds:** white; `gray-100` and `gray-200` for light panels; `denim-100` for a soft panel; `denim-950` as the main dark color, then `amethyst-950`, `gray-900` and `gradient-deep-denim`; `gradient-neutral-dark-1` for a whole dark slide and `gradient-neutral-dark-top-bottom` for a dark panel. A dark panel and a white one side by side, split vertically, is the most common layout.
 - **Logo:** on slides with no footer, top left at 112 px, 28 px high: `archielabs-logo-white.png` on dark, `archielabs-logo-gradient-black.png` on light.
 - **Eyebrow:** a short uppercase label above the title. Geist 24 / 28 px, weight 450, letter spacing 20%: `gradient-spectrum-to-right` on light slides, as gradient text ([Building slides in Claude Slides](#building-slides-in-claude-slides)); white or `slate-300` on dark.
 - **Title:** `text-7xl-bold` (80 / 80 px), or `text-6xl-bold` on a dense slide. A key phrase can take `cerulean` (on dark) or `amethyst-500` (on `amethyst-950`).
 - **Big numbers:** the slide's one figure, Geist weight 650 at 120 to 260 px, in `white`, `foreground`, `denim` or `cerulean`.
 - **Body text:** `text-xl` and `text-2xl`; list and card titles `text-3xl` and `text-4xl`.
-- **Charts:** bars and lines in `denim`, `cerulean`, `amethyst` and `pomegranate`; bar tracks in `gray-100`; axis lines and labels in `slate-300` to `slate-600`.
+- **Charts:** bars and lines in `denim`, `cerulean`, `amethyst` and `pomegranate`, in that order for a chart's series; bar tracks in `gray-100`; axis lines and labels in `slate-300` to `slate-600`. A chart with more than one series has a legend: a 16 px dot in the series color and its name in `text-lg`. A bar chart can sit in a card (`background-muted`, 24 px corners) with its title and legend; its bars are 64 px wide with 8 px rounded tops, 8 px apart in a group, on a `slate-300` baseline. On a dark slide, a chart's lines are `white` and its areas take the series color at 25%.
 - **Footer:** on light slides with a chart or cards ([Footer](#footer)).
 
 **The set,** by what each slide communicates:
@@ -171,10 +171,41 @@ Seventeen designed content slides that show how the brand's colors, type and gra
 14. `content-numbered-list-panel.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=85-1290)): questions or topics for the audience. A `gradient-deep-denim` panel with an eyebrow and title; on white, four numbered points, each a title and a line.
 15. `content-questions-panel.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=101-677)): the same, on `amethyst-950`, the numbers in `amethyst-500`.
 16. `content-leader.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=86-1808)): a leader's profile. On white, the eyebrow, a statement and four figures in `denim`; a `gray-900` side panel with the photo, name and role, and the career in three steps (see slide 6 of the first deck built with the system).
+17. `content-features-bars.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=139-1298)): three features and the chart they explain. On white, the eyebrow, title and lead, and three features (an icon, a title and a line); a bar chart card on the right, two series. Has the footer.
+18. `content-figures-bars.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=139-1369)): two figures and the chart behind them. The same layout, with two 140 px figures in `denim` and `cerulean` and their captions instead of the features; the chart has three series. Has the footer.
+19. `content-roadmap.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=140-1316)): a plan over time. On `gradient-neutral-dark-1`, the eyebrow, title and lead; below, four periods split by dashed `slate-700` lines, and workstreams as 56 px pills placed over the periods they span: `gradient-soft-*` with `gray-900` text, or `cerulean` with white text.
+20. `content-title-screenshot.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=140-1364)): a product or project and its screen. On white, the eyebrow, a large title and a lead, and a line for the confidentiality notice; on the right, a `gradient-neutral-dark-top-bottom` panel with the screen in a `denim-950` frame (28 px corners, `shadow-2xl`) that runs off the edge.
+21. `content-list-radar.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=140-1390)): points and how two options compare. On `amethyst-950`, the title with a key phrase in `amethyst-500`, a lead and four bullets; on the right, a six-axis radar chart, `white` rings and spokes, two series in `cerulean` and `pomegranate`, with its legend.
+
+ℹ️ Slides 17 to 21 were designed from outside references, redrawn in the brand's colors, type and components; their source's brands, text and images aren't kept. In Figma, their charts and icons are the `Chart / Bar`, `Chart / Legend item`, `Roadmap / Bar` and `Icon slot` components, beside `List item` on the Content page.
+
+✅ **Resolved:** the timeline or roadmap pattern has its reference, slide 19.
 
 ⚠️ **Gap:** the big numbers (120 to 260 px), the eyebrow's 24 / 28 px and its letter spacing aren't on the type scale or in the tokens.
 
-⚠️ **Gap:** the reference slides hold placeholder and generic text (lorem ipsum, "[Company]"; text from client decks was replaced) and sample figures. They show the composition only: a new slide never reuses their numbers or words as facts.
+⚠️ **Gap:** the reference slides hold placeholder and generic text (lorem ipsum, "[Company]"; text from client decks was replaced) and sample figures and chart shapes. They show the composition only: a new slide never reuses their numbers or words as facts.
+
+## Content slide layouts
+
+The reference set comes in three layouts. Each one is a design system component whose preview rebuilds its reference slides as HTML, at Figma's positions, so a new slide starts from working code instead of an image. They're layouts, not templates: a slide takes the reference whose composition fits what it has to say, then changes the words, figures and art.
+
+ℹ️ Their source is the same [Content](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-1142) page; each preview tile names the image of the slide it rebuilds.
+
+1. **ContentSplit:** a dark panel, full height, beside a white side. Slides 1, 2, 9, 13, 14, 15, 16 and 20 of the set (the leader's profile and the product screen put their panel on the right).
+2. **ContentDark:** a dark background from edge to edge (`denim-950`, or `amethyst-950` and `gradient-neutral-dark-1`), the words on the left or above, the art on the right or below. Slides 4, 5, 6 (dark), 7, 19 and 21.
+3. **ContentLight:** white, or `gray-200`, with color blocks, columns and cards, most of them running to the slide's edges. Slides 3, 6 (light), 8, 10, 11, 12, 17 and 18.
+
+**Shared parts,** one CSS for the three layouts:
+
+- **Text:** classes named after the text styles in the tokens (`text-4xl-medium`, `text-7xl-bold`).
+- **Big numbers:** `.big` (Geist 650, Figma's automatic line height, 1.3) and `.big-tight` (100%, a figure beside its unit), with the size set on each slide.
+- **The eyebrow** and gradient text, **the logo** (28 px high), **the footer** ("Footer"), **the bulleted list** ("Lists").
+- **Charts and diagrams:** SVG shapes with HTML labels over them ("Building slides in Claude Slides"). The person pictogram is the `Pictogram / Person` component drawn as an SVG path; a person split into two halves shows a fraction. The bar chart card is HTML (`.bar-card`, `.plot`, `.bar-group`, `.bar`, `.bar-labels`), each bar's height set from its value, and legends are `.legend` and `.legend-item` with a `.swatch`.
+- **Placeholders:** bracketed text and figures written as zeros, an icon slot where the reference has an icon (`.icon-slot`, 48 px with `.lg`), "[Photo]" for a person's photo and "[Product screenshot]" for a product's screen.
+
+✅ **Resolved:** content slides reach claude.ai as three layout components with HTML, as well as the images and descriptions above. Before, they were images and descriptions only, and Claude rebuilt each composition by eye.
+
+⚠️ **Risk:** the line chart's spectrum stroke is an SVG `linearGradient`, untested in Claude Slides. If Slides draws it flat, the line takes `denim`.
 
 ## Building slides in Claude Slides
 
@@ -191,7 +222,7 @@ How the patterns above are written as a Claude Slides deck, so Slides draws them
 - **Charts and diagrams:** shapes in an `<svg>`, their labels as text placed over it; an SVG's own text doesn't load fonts.
 - **Small text:** the brand's 16 and 20 px sizes (the footer's section name, list text) are below Slides' advice of 24 px at least. They follow the brand.
 
-⚠️ **Gap:** the reference slides' icons and the `Pictogram / Person` component aren't exported, and Slides' own icon set isn't the brand's. A slide that needs them leaves a placeholder.
+⚠️ **Gap:** the reference slides' icons aren't exported, and Slides' own icon set isn't the brand's. A slide that needs one leaves the layouts' icon slot. The `Pictogram / Person` component is drawn as an SVG path in the layout components ("Content slide layouts").
 
 ## Still to define
 
@@ -205,4 +236,4 @@ From the list in [PRD.md](../../PRD.md), "Presentations", nothing below is desig
 - Chart, table and diagram styling as a rule (the reference set shows charts, no tables).
 - Alignment and composition.
 - Narrative and presentation structure.
-- The slide patterns no reference covers yet: agenda, executive summary, single column, image and text, timeline or roadmap, case study, quote, closing.
+- The slide patterns no reference covers yet: agenda, executive summary, single column, image and text, case study, quote, closing.

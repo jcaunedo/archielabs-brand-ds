@@ -467,6 +467,46 @@
           "blob": "58deb5da041fd85f91284fbe6cef78e9",
           "size": 218645,
           "sha256": "bd0e6b7dbd2a4f53a5b82a704c116cd25deb1e649eb24cdb385963c9f492de9f"
+        },
+        {
+          "name": "content-features-bars.png",
+          "source": "assets/slide-references/content-features-bars.png",
+          "type": "image/png",
+          "blob": "80ffdfa1ec8fbc67c02a5f9f2eb0e861",
+          "size": 64963,
+          "sha256": "6a34e034c222fcfd5db116d0de60d55098afb983deddad0e7baffd5db7f4cdb8"
+        },
+        {
+          "name": "content-figures-bars.png",
+          "source": "assets/slide-references/content-figures-bars.png",
+          "type": "image/png",
+          "blob": "f697a442488d845d5cb13b9daa2e623e",
+          "size": 71458,
+          "sha256": "dbc883141ab913916fb56ba205a382a2cff4edc5f405bd89301a2e899a71a1fe"
+        },
+        {
+          "name": "content-roadmap.png",
+          "source": "assets/slide-references/content-roadmap.png",
+          "type": "image/png",
+          "blob": "10e34bb6f5e395faf4f2efed4fade6f3",
+          "size": 455411,
+          "sha256": "731a26c7d5633dc64eaae09300fddb63f2cbbc9e68e2ad50c509af6caa67f496"
+        },
+        {
+          "name": "content-title-screenshot.png",
+          "source": "assets/slide-references/content-title-screenshot.png",
+          "type": "image/png",
+          "blob": "6cc33dc41b92898eee39d3937f682c2b",
+          "size": 203738,
+          "sha256": "59b5b1629137b5ccf42702d496853248496965d497427ce3a78555eabcbbed17"
+        },
+        {
+          "name": "content-list-radar.png",
+          "source": "assets/slide-references/content-list-radar.png",
+          "type": "image/png",
+          "blob": "ae52a2426151356f1acf08ed63eb3011",
+          "size": 128909,
+          "sha256": "8b3a5c3a2c32dd0bafdd64b5a4eeddb10d86cff928a5b5d56664ab14f888cb65"
         }
       ]
     }

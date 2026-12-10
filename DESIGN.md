@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 10, 2026
-Latest update: "Design system previews name pictures, never upload addresses" is added, and the text-style rule counts the new `8xl` step (60 styles). "Section divider numbers are typed text in Figma and images on slides" is added. "Gradient text needs a box as wide as its words" is added, for eyebrows and the footer's section name in Claude Slides. Earlier, "Slide bullets are a component, not Figma's list" was added, with the `list-gap` variable and the text styles' list spacing. Earlier the same day, a sync with Figma: amethyst's and pomegranate's main colors are now #9200BA (step 700) and #CD0004 (step 600), so "Main colors stay exact in their scales" names those steps, and `on-highlight` and `on-destructive` reach 5.8:1; `line-height/5xl` is 56, so the line-height rule makes it an exception to Tailwind; the token file holds 73 aliases. Why: the maintainer moved the two main colors in Figma, and what's designed there is approved by default.
-Recent updates: Dec 02: "Approved asset files change only with approval" was removed with the approval process; "The token file keeps the design system's shape and Figma's aliases" was added when `foundations/tokens.json` was committed; and `on-info` became white to match `on-emphasis`.
+Latest update: "Content layouts share one CSS, written in at build" and "Big figures sit where Figma draws them, not where its text box starts" are added, with the three content layout components. Why: both are easy to undo, by editing one preview's copy of a part, or by copying a figure's top from Figma.
+Recent updates: Earlier the same day, "Design system previews name pictures, never upload addresses", "Section divider numbers are typed text in Figma and images on slides", "Gradient text needs a box as wide as its words" and "Slide bullets are a component, not Figma's list" were added, and the color and line-height rules followed a sync with Figma (amethyst #9200BA, pomegranate #CD0004, `line-height/5xl` 56).
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -163,6 +163,22 @@ This file has two jobs:
 **Why:** an upload address changes each time a picture is uploaded again. Written into a preview, it would go stale silently when the picture changes; named, the build always takes the current one, and fails if a picture was never uploaded.
 
 **How to check:** `grep -r "/_blob/" design-system/` finds nothing. Don't paste a preview back from the published design system: its `/_blob/` addresses would replace the names.
+
+### Content layouts share one CSS, written in at build
+
+**Rule:** the three content layout components (ContentSplit, ContentDark, ContentLight) take their shared parts (text classes, `.big`, the eyebrow, the logo, the footer, the list, the icon slot) from one file, `design-system/partials/content-parts.css`. Each preview holds the marker `/* {{include:content-parts.css}} */` in its slide CSS, and `scripts/design_system.py build` puts the file in its place. A part's rule changes in that file only; a layout's own rules sit below the marker in its preview.
+
+**Why:** Claude Slides copies a preview's slide CSS whole, so each published preview needs the parts in full. Three hand-kept copies would drift: a fix to the footer in one layout would leave the other two wrong, with nothing to say so.
+
+**How to check:** `grep -n "include:content-parts" design-system/components/*/preview.html` finds one marker in each of the three, and none of them defines `.big`, `.footer` or `.li` itself. The build fails on a marker whose file is missing.
+
+### Big figures sit where Figma draws them, not where its text box starts
+
+**Rule:** in the content layouts, a big figure (`.big`, line height 1.3) is placed at the top Figma renders it at. When Figma's text box is shorter than the line (stat pair: 200 px "70%" in a 142 px box, 80 px "1.5 : 1" in 57, 260 px "73%" in 185), Figma centers the line on the box, so the HTML top is the box's top minus half the difference: 425, 802 and 587 px, not 484, 826 and 663.
+
+**Why:** copying the box's top from Figma puts the figure 24 to 76 px low, onto the caption under it. Every other big figure has a box as tall as its line, so its top is Figma's.
+
+**How to check:** render the layout preview next to `assets/slide-references/content-stat-pair.png`: the figures and captions line up. When a figure is synced again from Figma, compare its text box height to its font size × 1.3 before taking the top.
 
 ### The token file keeps the design system's shape and Figma's aliases
 

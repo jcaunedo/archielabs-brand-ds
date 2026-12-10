@@ -10,7 +10,9 @@ see ARCHITECTURE.md, "Distribution".
 Usage:
   python3 scripts/design_system.py build
       Writes output/design-system/project/ (README, tokens, slides.md,
-      components, asset group READMEs), files.json (what to publish) and
+      components, with the shared CSS of design-system/partials/ put in
+      place of each /* {{include:<file>}} */, asset group READMEs),
+      files.json (what to publish) and
       to-upload.json (pictures that are new or changed since their upload).
   python3 scripts/design_system.py record GROUP/NAME BLOB_ID
       After uploading a picture, records its blob id, size and hash in
@@ -39,6 +41,16 @@ OUT = ROOT / "output" / "design-system"
 PROJECT = OUT / "project"
 BLOB_RE = re.compile(r"\{\{blob:([^}]+)\}\}")
 RELATIVE_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://)[^)]+\)")
+INCLUDE_RE = re.compile(r"/\* \{\{include:([^}]+)\}\} \*/")
+PARTIALS = SRC / "partials"
+
+
+def include(name, into):
+    """A shared CSS file from design-system/partials/, put in place of its include marker."""
+    part = PARTIALS / name
+    if not part.is_file():
+        sys.exit(f"{into.relative_to(ROOT)} includes a missing partial: {name}")
+    return part.read_text().rstrip("\n")
 
 
 def sha256(path):
@@ -101,6 +113,7 @@ def build(_args):
             continue
         text = path.read_text()
         if path.suffix == ".html":
+            text = INCLUDE_RE.sub(lambda m: include(m.group(1), path), text)
             def resolve(m):
                 blob = blobs.get(m.group(1))
                 if not blob:

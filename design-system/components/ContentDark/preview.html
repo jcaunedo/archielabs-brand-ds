@@ -1,0 +1,240 @@
+<!-- @dsCard group="Slides" height=940 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archie Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+<style>
+  html, body { margin:0; }
+  body { background:var(--background-muted); font-family:Geist, sans-serif; color:var(--foreground); padding:var(--space-4); box-sizing:border-box; }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-4); }
+  .tile { margin:0; }
+  .tile figcaption { font-size:13px; line-height:20px; color:var(--foreground-muted); margin-bottom:var(--space-1); }
+  .frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:var(--radius-2); box-shadow:var(--shadow-xs); }
+  .frame > section { position:absolute; left:0; top:0; transform-origin:0 0; }
+  /* ---- Slide CSS: copy from here into the deck's CSS ---- */
+/* {{include:content-parts.css}} */
+  /* ContentDark: denim-950 behind the whole slide, the art on the right */
+  section.slide.dark { background:var(--denim-950); color:var(--white); }
+  .chart { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+  .eyebrow-rule { display:flex; align-items:center; gap:32px; }
+  .eyebrow-rule > span { width:64px; height:1px; background:var(--slate-400); flex:none; }
+  .center-label { position:absolute; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; }
+  .f-white { fill:var(--white); } .f-slate-500 { fill:var(--slate-500); } .f-pomegranate { fill:var(--pomegranate); }
+  .f-denim { fill:var(--denim); } .f-denim-100 { fill:var(--denim-100); } .f-cerulean-300 { fill:var(--cerulean-300); }
+  /* ---- end of slide CSS ---- */
+</style>
+</head>
+<body>
+<div class="grid">
+
+<figure class="tile"><figcaption>Nested market sizes (content-market-circles.png)</figcaption><div class="frame">
+<section class="slide dark">
+<div class="pin round" style="left:843px; top:-222px; width:1188px; height:1188px; background:var(--denim); opacity:.14;"></div>
+<div class="pin round" style="left:926px; top:99px; width:832px; height:832px; background:var(--denim); opacity:.14;"></div>
+<div class="pin round" style="left:981px; top:388px; width:500px; height:500px; background:var(--denim); opacity:.14;"></div>
+<div class="center-label" style="left:1600px; top:154px; width:230px;"><p class="text-7xl">$00B</p><p class="text-xl" style="width:90px; color:var(--slate-300);">[Total market]</p></div>
+<div class="center-label" style="left:1311px; top:325px; width:230px;"><p class="text-7xl">$0.0B</p><p class="text-xl" style="width:130px; color:var(--slate-300);">[Serviceable market]</p></div>
+<div class="center-label" style="left:1000px; top:578px; width:216px;"><p class="text-7xl">$0B</p><p class="text-xl" style="width:120px; color:var(--slate-300);">[Obtainable market]</p></div>
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<h2 class="pin text-7xl-bold" style="left:112px; top:358px; width:568px;">[What the market is, in three lines]</h2>
+<p class="pin big" style="left:112px; top:630px; font-size:260px; color:var(--cerulean);">$00B</p>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>A share of a whole, as a field of dots (content-dot-circle.png)</figcaption><div class="frame">
+<section class="slide dark">
+<svg class="chart" viewBox="0 0 1920 1080" aria-hidden="true">
+<circle cx="1358" cy="568" r="402" style="fill:var(--white); fill-opacity:.06; stroke:var(--slate-400); stroke-width:2; stroke-dasharray:8 8;"/>
+<circle cx="1358" cy="568" r="302" style="fill:var(--denim-950); stroke:var(--slate-400); stroke-width:2; stroke-dasharray:8 8;"/>
+<g style="stroke:var(--slate-500); stroke-width:1.5;"><line x1="1041" y1="156" x2="1247" y2="362"/><line x1="915" y1="870" x2="1235" y2="654"/><line x1="1499" y1="704" x2="1779" y2="931"/></g>
+<g class="f-cerulean-300"><circle cx="1356" cy="268.2" r="18"/><circle cx="1503.9" cy="309.5" r="10"/><circle cx="1171.9" cy="364.8" r="17"/><circle cx="1345.9" cy="371.8" r="12"/><circle cx="1554.2" cy="386.9" r="10"/><circle cx="1515.9" cy="407" r="18"/><circle cx="1258.4" cy="435.2" r="12"/><circle cx="1151.8" cy="519.7" r="10"/><circle cx="1161.8" cy="576" r="10"/><circle cx="1091.4" cy="605.2" r="10"/><circle cx="1325.8" cy="629.4" r="12"/><circle cx="1593.4" cy="585.1" r="10"/><circle cx="1490.8" cy="669.6" r="18"/><circle cx="1533" cy="642.4" r="10"/><circle cx="1237.3" cy="693.8" r="12"/><circle cx="1480.7" cy="768.2" r="18"/></g>
+<g class="f-denim"><circle cx="1225.2" cy="305.4" r="13"/><circle cx="1424.4" cy="298.4" r="20"/><circle cx="1265.4" cy="339.6" r="20"/><circle cx="1478.7" cy="361.8" r="14"/><circle cx="1309.7" cy="425.1" r="9"/><circle cx="1475.7" cy="439.2" r="9"/><circle cx="1222.2" cy="501.6" r="13"/><circle cx="1381.1" cy="502.6" r="13"/><circle cx="1246.3" cy="596.2" r="20"/><circle cx="1175.9" cy="624.3" r="13"/><circle cx="1458.6" cy="618.3" r="14"/><circle cx="1588.4" cy="655.5" r="13"/><circle cx="1287.6" cy="683.7" r="10"/><circle cx="1471.7" cy="710.9" r="10"/><circle cx="1201.1" cy="759.1" r="14"/><circle cx="1360" cy="759.1" r="13"/></g>
+<g class="f-denim-100"><circle cx="1322.8" cy="303.4" r="12"/><circle cx="1374.1" cy="329.6" r="12"/><circle cx="1559.2" cy="344.7" r="14"/><circle cx="1276.5" cy="391.9" r="9"/><circle cx="1398.2" cy="409.1" r="9"/><circle cx="1444.5" cy="409.1" r="9"/><circle cx="1106.5" cy="447.3" r="12"/><circle cx="1219.2" cy="424.1" r="9"/><circle cx="1408.3" cy="445.3" r="9"/><circle cx="1169.9" cy="461.4" r="14"/><circle cx="1311.7" cy="483.5" r="26"/><circle cx="1093.4" cy="514.7" r="12"/><circle cx="1309.7" cy="547.9" r="11"/><circle cx="1258.4" cy="617.3" r="12"/><circle cx="1354" cy="587.1" r="12"/><circle cx="1411.3" cy="622.3" r="11"/><circle cx="1538.1" cy="601.2" r="14"/><circle cx="1156.8" cy="658.5" r="14"/><circle cx="1377.1" cy="665.6" r="9"/><circle cx="1423.4" cy="665.6" r="9"/><circle cx="1198" cy="680.7" r="10"/><circle cx="1388.2" cy="703.8" r="9"/><circle cx="1511.9" cy="734" r="9"/><circle cx="1574.3" cy="714.9" r="11"/><circle cx="1290.6" cy="741" r="26"/><circle cx="1418.4" cy="761.2" r="15"/><circle cx="1340.9" cy="809.4" r="12"/></g>
+<g class="f-slate-500"><circle cx="1533" cy="477.5" r="10"/><circle cx="1595.4" cy="459.4" r="12"/><circle cx="1633.6" cy="466.4" r="13"/><circle cx="1501.9" cy="511.7" r="18"/><circle cx="1565.2" cy="500.6" r="10"/><circle cx="1607.5" cy="513.7" r="12"/><circle cx="1450.6" cy="547.9" r="15"/><circle cx="1549.1" cy="547.9" r="15"/><circle cx="1637.7" cy="542.9" r="9"/></g>
+<g style="fill:none; stroke:var(--white); stroke-width:3;"><line x1="1358" y1="568" x2="1870" y2="568"/><polyline points="1358,568 1757,278.1 1757,232"/></g>
+</svg>
+<div class="pin stack" style="left:112px; top:112px; width:848px; gap:48px;">
+  <div class="eyebrow-rule"><span></span><p class="eyebrow">[EYEBROW]</p></div>
+  <h2 class="text-7xl-bold">[The statement the share proves, in four lines at most]</h2>
+</div>
+<div class="pin" style="left:112px; top:908px; width:328px; height:1px; background:var(--slate-500);"></div>
+<img class="logo pin" style="left:112px; top:940px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<p class="pin text-xl" style="left:938px; top:100px; color:var(--slate-300);">[Label]</p>
+<p class="pin text-xl" style="left:855px; top:884px; color:var(--slate-300);">[Label]</p>
+<p class="pin text-xl" style="left:1720px; top:948px; color:var(--slate-300);">[Label]</p>
+<p class="pin big" style="left:1564px; top:64px; font-size:120px;">00%</p>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>A ratio of people (content-pictogram-dark.png)</figcaption><div class="frame">
+<section class="slide dark">
+<div class="pin stack" style="left:112px; top:112px; width:663px; gap:48px;">
+  <p class="eyebrow">[EYEBROW]</p>
+  <h2 class="text-7xl-bold">[The point, in two lines]</h2>
+</div>
+<div class="pin row" style="left:112px; top:732px; gap:120px;">
+  <div class="stack" style="width:292px; gap:16px;"><p class="big" style="font-size:120px;">00.0k</p><p class="text-2xl" style="width:247px; color:var(--slate-300);">[What the figure counts, in two lines]</p></div>
+  <div class="stack" style="width:341px; gap:16px;"><p class="big" style="font-size:120px;">000.0</p><p class="text-2xl" style="width:232px; color:var(--slate-300);">[What the figure counts, in two lines]</p></div>
+</div>
+<p class="pin text-2xl" style="left:1002px; top:300px;">[Label]</p>
+<div class="pin" style="left:1002px; top:347px; width:386px; height:3px; background:var(--pomegranate);"></div>
+<svg class="pin" style="left:1002px; top:460px; width:774px; height:535px;" viewBox="0 0 774 535" aria-hidden="true">
+<!-- Pictogram / Person: 30 × 67, 13 a row 62 px apart, rows 117 px apart; a person split in two shows a fraction -->
+<g transform="translate(0 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(62 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(124 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(186 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(248 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(310 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(372 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(434 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(496 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(558 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(620 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(682 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(744 0)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(0 117)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(62 117)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(124 117)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(186 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(248 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(310 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(372 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(434 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(496 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(558 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(620 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(682 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(744 117)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(0 234)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(62 234)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(124 234)"><g class="f-white"><path d="M15 0a6 6 0 0 0 0 12zM15 16H6a3 3 0 0 0-3 3v18a2 2 0 0 0 4 0V22h1v43a3 3 0 0 0 6 0V40h1z"/></g><g class="f-slate-500"><path d="M15 0a6 6 0 0 1 0 12zM15 16h9a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-1z"/></g></g>
+<g transform="translate(186 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(248 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(310 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(372 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(434 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(496 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(558 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(620 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(682 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(744 234)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(0 351)" class="f-white"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(62 351)"><g class="f-white"><path d="M15 0a6 6 0 0 0 0 12zM15 16H6a3 3 0 0 0-3 3v18a2 2 0 0 0 4 0V22h1v43a3 3 0 0 0 6 0V40h1z"/></g><g class="f-slate-500"><path d="M15 0a6 6 0 0 1 0 12zM15 16h9a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-1z"/></g></g>
+<g transform="translate(124 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(186 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(248 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(310 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(372 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(434 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(496 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(558 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(620 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(682 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(744 351)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(0 468)" class="f-pomegranate"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(62 468)"><g class="f-pomegranate"><path d="M15 0a6 6 0 0 0 0 12zM15 16H6a3 3 0 0 0-3 3v18a2 2 0 0 0 4 0V22h1v43a3 3 0 0 0 6 0V40h1z"/></g><g class="f-slate-500"><path d="M15 0a6 6 0 0 1 0 12zM15 16h9a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-1z"/></g></g>
+<g transform="translate(124 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(186 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(248 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(310 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(372 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(434 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(496 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(558 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(620 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(682 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+<g transform="translate(744 468)" class="f-slate-500"><circle cx="15" cy="6" r="6"/><path d="M6 16h18a3 3 0 0 1 3 3v18a2 2 0 0 1-4 0V22h-1v43a3 3 0 0 1-6 0V40h-2v25a3 3 0 0 1-6 0V22H7v15a2 2 0 0 1-4 0V19a3 3 0 0 1 3-3z"/></g>
+</svg>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>Growth over time (content-line-chart.png)</figcaption><div class="frame">
+<section class="slide dark">
+<svg class="chart" viewBox="0 0 1920 1080" aria-hidden="true">
+<defs><linearGradient id="spectrum-line" x1="0" y1="0" x2="1" y2="0"><stop offset="3%" style="stop-color:var(--cerulean);"/><stop offset="26%" style="stop-color:var(--denim);"/><stop offset="67%" style="stop-color:var(--amethyst);"/><stop offset="100%" style="stop-color:var(--pomegranate);"/></linearGradient></defs>
+<line x1="0" y1="935" x2="1920" y2="935" style="stroke:var(--slate-500); stroke-width:1;"/>
+<g style="stroke:var(--slate-400); stroke-width:1;"><line x1="214" y1="930" x2="214" y2="940"/><line x1="702" y1="930" x2="702" y2="940"/><line x1="946" y1="930" x2="946" y2="940"/><line x1="1191" y1="930" x2="1191" y2="940"/><line x1="1435" y1="930" x2="1435" y2="940"/><line x1="1679" y1="930" x2="1679" y2="940"/></g>
+<circle cx="458" cy="935" r="86" style="fill:var(--white); fill-opacity:.06;"/>
+<circle cx="458" cy="935" r="102" style="fill:none; stroke:var(--slate-600); stroke-width:1; stroke-dasharray:4 4;"/>
+<path transform="translate(1224 253)" d="M 0 341 C 78.3 325.2 150.3 307.7 226 267 C 301.7 226.3 375.7 141.5 454 97 C 532.3 52.5 655.7 16.2 696 0" style="fill:none; stroke:var(--cerulean); stroke-opacity:.11; stroke-width:20; stroke-linecap:round;"/>
+<path transform="translate(458 253)" d="M 0 682 C 37.7 646 139 519.3 226 466 C 313 412.7 432 382.8 522 362 C 612 341.2 687.7 356.8 766 341 C 844.3 325.2 916.3 307.7 992 267 C 1067.7 226.3 1141.7 141.5 1220 97 C 1298.3 52.5 1421.7 16.2 1462 0" style="fill:none; stroke:url(#spectrum-line); stroke-width:5; stroke-linecap:round;"/>
+<g style="fill:var(--denim-300); stroke:var(--white); stroke-width:3;"><circle cx="684" cy="719" r="10.5"/><circle cx="1224" cy="594" r="10.5"/><circle cx="1678" cy="350" r="10.5"/></g>
+<circle cx="458" cy="935" r="17" style="fill:var(--denim); stroke:var(--white); stroke-width:4;"/>
+<g style="stroke:var(--white); stroke-width:2;"><line x1="458" y1="862" x2="458" y2="908"/><line x1="1678" y1="262" x2="1678" y2="330"/></g>
+</svg>
+<p class="pin text-xs-medium" style="left:109px; top:955px; color:var(--slate-600);">[0000]</p>
+<p class="pin text-xs-medium" style="left:191px; top:955px; color:var(--slate-400);">[MONTH]</p>
+<p class="pin text-xs-medium" style="left:661px; top:955px; color:var(--slate-400);">[MONTH]</p>
+<p class="pin text-xs-medium" style="left:1148px; top:955px; color:var(--slate-400);">[MONTH]</p>
+<p class="pin text-xs-medium" style="left:1632px; top:955px; color:var(--slate-400);">[MONTH]</p>
+<p class="pin text-xs-medium" style="left:1773px; top:955px; color:var(--slate-600);">[0000]</p>
+<p class="pin text-3xl-bold" style="left:388px; top:810px; width:140px; text-align:center;">00%</p>
+<p class="pin big" style="left:1522px; top:94px; font-size:120px;">000%</p>
+<div class="pin row" style="left:1387px; top:812px; gap:16px; color:var(--cerulean-300);"><span class="icon-slot" style="width:32px; height:32px;"></span><p class="text-xl" style="width:228px;">[Source of the figures]</p></div>
+<div class="pin stack" style="left:112px; top:112px; width:880px; gap:48px;">
+  <div class="eyebrow-rule"><span></span><p class="eyebrow">[EYEBROW]</p></div>
+  <h2 class="text-7xl-bold">[What the growth means, in five lines at most]</h2>
+  <div class="row" style="gap:24px; align-items:center;"><div class="round" style="width:60px; height:60px; background:var(--slate-50); color:var(--slate-950); display:flex; align-items:center; justify-content:center;"><span class="icon-slot" style="width:28px; height:28px;"></span></div><p class="text-2xl-medium">[Name Surname]</p></div>
+</div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>A plan over time (content-roadmap.png): gradient-neutral-dark-1</figcaption><div class="frame">
+<section class="slide dark" style="background:linear-gradient(180deg, #444C56 0%, #111B28 100%);">
+<svg class="chart" viewBox="0 0 1920 1080" aria-hidden="true">
+<g style="stroke:var(--slate-700); stroke-width:2; stroke-dasharray:6 8;"><line x1="113" y1="520" x2="113" y2="980"/><line x1="537" y1="520" x2="537" y2="980"/><line x1="961" y1="520" x2="961" y2="980"/><line x1="1385" y1="520" x2="1385" y2="980"/><line x1="1807" y1="520" x2="1807" y2="980"/></g>
+</svg>
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<div class="pin stack" style="left:112px; top:208px; width:1200px; gap:24px;">
+  <div class="eyebrow-rule"><span></span><p class="eyebrow">[EYEBROW]</p></div>
+  <div class="stack" style="gap:16px;"><h2 class="text-6xl-bold">[Roadmap title in one line]</h2><p class="text-xl" style="width:900px; color:var(--slate-300);">[One sentence on what the plan delivers and by when.]</p></div>
+</div>
+<p class="pin text-lg-medium" style="left:136px; top:520px; color:var(--gray-50);">[Period 1]</p>
+<p class="pin text-lg-medium" style="left:560px; top:520px; color:var(--gray-50);">[Period 2]</p>
+<p class="pin text-lg-medium" style="left:984px; top:520px; color:var(--gray-50);">[Period 3]</p>
+<p class="pin text-lg-medium" style="left:1408px; top:520px; color:var(--gray-50);">[Period 4]</p>
+<div class="pin row text-lg-medium" style="left:136px; top:592px; width:560px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(135deg, #CAE5FF 3.5%, #69B9FF 99.5%); color:var(--gray-900);">[Workstream]</div>
+<div class="pin row text-lg-medium" style="left:412px; top:668px; width:640px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(135deg, #E7AEFF 50%, #F7E6FF 99.5%); color:var(--gray-900);">[Workstream]</div>
+<div class="pin row text-lg-medium" style="left:812px; top:744px; width:560px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(135deg, #FFF4F2 0.5%, #FFA699 99.5%); color:var(--gray-900);">[Workstream]</div>
+<div class="pin row text-lg-medium" style="left:1112px; top:820px; width:672px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(45deg, #F2F7FF 1%, #A9C8FF 97.8%); color:var(--gray-900);">[Workstream]</div>
+<div class="pin row text-lg-medium" style="left:1408px; top:896px; width:376px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:var(--cerulean); color:var(--white);">[Workstream]</div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>Points and how options compare (content-list-radar.png): amethyst-950</figcaption><div class="frame">
+<section class="slide dark" style="background:var(--amethyst-950);">
+<svg class="chart" viewBox="0 0 1920 1080" aria-hidden="true">
+<g style="fill:none; stroke:var(--white); stroke-width:1.4;"><polygon points="1380,426 1457,470 1457,558 1380,602 1303,558 1303,470"/><polygon points="1380,337 1533,426 1533,602 1380,691 1227,602 1227,426"/><polygon points="1380,248 1610,381 1610,647 1380,780 1150,647 1150,381"/><polygon points="1380,160 1687,337 1687,691 1380,868 1073,691 1073,337"/><line x1="1380" y1="514" x2="1380" y2="160"/><line x1="1380" y1="514" x2="1687" y2="337"/><line x1="1380" y1="514" x2="1687" y2="691"/><line x1="1380" y1="514" x2="1380" y2="868"/><line x1="1380" y1="514" x2="1073" y2="691"/><line x1="1380" y1="514" x2="1073" y2="337"/></g>
+<polygon points="1380,213 1595,390 1656,673 1380,726 1150,647 1181,399" style="fill:var(--cerulean); fill-opacity:.25; stroke:var(--cerulean); stroke-width:1.4; stroke-linejoin:round;"/>
+<polygon points="1380,302 1641,364 1549,611 1380,797 1165,638 1227,426" style="fill:var(--pomegranate); fill-opacity:.25; stroke:var(--pomegranate); stroke-width:1.4; stroke-linejoin:round;"/>
+</svg>
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<div class="pin stack" style="left:112px; top:208px; width:780px; gap:48px;">
+  <div class="stack" style="gap:24px;">
+    <div class="eyebrow-rule"><span></span><p class="eyebrow">[EYEBROW]</p></div>
+    <h2 class="text-6xl-bold">[Title goes here,]<br><span style="color:var(--amethyst-500);">[key phrase]</span></h2>
+    <p class="text-xl" style="width:700px; color:var(--slate-300);">[One or two sentences that introduce the points and the chart.]</p>
+  </div>
+  <div class="list" style="gap:16px;"><p class="li" style="color:var(--white);"><span class="li-dot" style="background:var(--amethyst-400);"></span>[Point one, in one line]</p><p class="li" style="color:var(--white);"><span class="li-dot" style="background:var(--amethyst-400);"></span>[Point two, in one line]</p><p class="li" style="color:var(--white);"><span class="li-dot" style="background:var(--amethyst-400);"></span>[Point three, in one line]</p><p class="li" style="color:var(--white);"><span class="li-dot" style="background:var(--amethyst-400);"></span>[Point four, in one line]</p></div>
+</div>
+<p class="pin text-xl" style="left:1320px; top:90px; width:120px; text-align:center; color:var(--gray-50);">[Axis]</p>
+<p class="pin text-xl" style="left:1676px; top:295px; width:120px; text-align:center; color:var(--gray-50);">[Axis]</p>
+<p class="pin text-xl" style="left:1676px; top:706px; width:120px; text-align:center; color:var(--gray-50);">[Axis]</p>
+<p class="pin text-xl" style="left:1320px; top:911px; width:120px; text-align:center; color:var(--gray-50);">[Axis]</p>
+<p class="pin text-xl" style="left:964px; top:706px; width:120px; text-align:center; color:var(--gray-50);">[Axis]</p>
+<p class="pin text-xl" style="left:964px; top:295px; width:120px; text-align:center; color:var(--gray-50);">[Axis]</p>
+<div class="pin legend" style="left:1252px; top:1004px; gap:40px;"><span class="legend-item" style="color:var(--slate-300);"><span class="swatch" style="background:var(--cerulean);"></span>[Series A]</span><span class="legend-item" style="color:var(--slate-300);"><span class="swatch" style="background:var(--pomegranate);"></span>[Series B]</span></div>
+</section>
+</div></figure>
+
+</div>
+<script>
+  // Preview only: scale each 1920 × 1080 slide to its tile.
+  const fit = () => document.querySelectorAll('.frame').forEach(f => { f.firstElementChild.style.transform = `scale(${f.clientWidth / 1920})`; });
+  new ResizeObserver(fit).observe(document.body); fit();
+</script>
+</body>
+</html>

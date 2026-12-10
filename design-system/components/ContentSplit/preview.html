@@ -1,0 +1,186 @@
+<!-- @dsCard group="Slides" height=1260 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archie Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+<style>
+  html, body { margin:0; }
+  body { background:var(--background-muted); font-family:Geist, sans-serif; color:var(--foreground); padding:var(--space-4); box-sizing:border-box; }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-4); }
+  .tile { margin:0; }
+  .tile figcaption { font-size:13px; line-height:20px; color:var(--foreground-muted); margin-bottom:var(--space-1); }
+  .frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:var(--radius-2); box-shadow:var(--shadow-xs); }
+  .frame > section { position:absolute; left:0; top:0; transform-origin:0 0; }
+  /* ---- Slide CSS: copy from here into the deck's CSS ---- */
+/* {{include:content-parts.css}} */
+  /* ContentSplit: a dark panel, full height, beside a white side */
+  .badge { width:80px; height:80px; border-radius:50%; background:var(--denim-100); display:flex; align-items:center; justify-content:center; color:var(--foreground); }
+  .num-dot { width:40px; height:40px; border-radius:50%; background:var(--foreground); color:var(--white); display:flex; align-items:center; justify-content:center; margin-top:9px; flex:none; }
+  .venn-label { position:absolute; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; }
+  /* ---- end of slide CSS ---- */
+</style>
+</head>
+<body>
+<div class="grid">
+
+<figure class="tile"><figcaption>One figure and the reasons behind it (content-stat-reasons.png): panel denim-950, 1135 px</figcaption><div class="frame">
+<section class="slide">
+<div class="panel" style="left:0; width:1135px; background:var(--denim-950);"></div>
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<h2 class="pin text-7xl-bold" style="left:112px; top:196px; width:713px; color:var(--white);">[The problem, in three lines at most]</h2>
+<p class="pin big" style="left:112px; top:534px; font-size:260px; color:var(--cerulean);">00%</p>
+<p class="pin text-4xl-medium" style="left:258px; top:888px; width:465px; color:var(--slate-300);">[What the figure measures, in two lines]</p>
+<div class="pin stack" style="left:1245px; top:134px; width:563px; gap:72px;">
+  <div class="stack" style="gap:24px;"><div class="badge"><span class="icon-slot"></span></div><div class="stack" style="gap:16px;"><h3 class="text-4xl-semibold">[Reason one]</h3><p class="text-xl" style="color:var(--slate-500);">[One line on it]</p></div></div>
+  <div class="stack" style="gap:24px;"><div class="badge"><span class="icon-slot"></span></div><div class="stack" style="gap:16px;"><h3 class="text-4xl-semibold">[Reason two]</h3><p class="text-xl" style="color:var(--slate-500);">[One or two lines on it, as long as the column allows]</p></div></div>
+  <div class="stack" style="gap:24px;"><div class="badge"><span class="icon-slot"></span></div><div class="stack" style="gap:16px;"><h3 class="text-4xl-semibold">[Reason three]</h3><p class="text-xl" style="color:var(--slate-500);">[One or two lines on it, as long as the column allows]</p></div></div>
+</div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>Two figures and one that answers them (content-stat-pair.png): panel denim-950, 1087 px; denim-100 beside it</figcaption><div class="frame">
+<section class="slide">
+<div class="panel" style="left:0; width:1087px; background:var(--denim-950);"></div>
+<div class="panel" style="left:1087px; width:833px; background:var(--denim-100);"></div>
+<div class="pin stack" style="left:112px; top:112px; width:863px; gap:48px;">
+  <p class="eyebrow" style="color:var(--white);">[EYEBROW]</p>
+  <h2 class="text-7xl-bold" style="color:var(--white);">[The point, in two lines at most]</h2>
+</div>
+<div class="pin" style="left:112px; top:484px; width:46px; height:471px; background:var(--white); opacity:.2;"></div>
+<div class="pin" style="left:112px; top:591px; width:46px; height:364px; background:var(--cerulean);"></div>
+<p class="pin big" style="left:230px; top:425px; font-size:200px; color:var(--white);">00%</p>
+<p class="pin text-4xl-medium" style="left:230px; top:658px; width:745px; color:var(--white);">[What the first figure measures]</p>
+<div class="pin" style="left:230px; top:762px; width:745px; height:1px; background:var(--white); opacity:.3;"></div>
+<p class="pin big" style="left:230px; top:802px; font-size:80px; color:var(--white);">0.0 : 0</p>
+<p class="pin text-4xl-medium" style="left:230px; top:915px; width:745px; color:var(--white);">[What the second figure measures]</p>
+<p class="pin big" style="left:1183px; top:587px; font-size:260px; color:var(--denim);">00%</p>
+<p class="pin text-4xl-medium" style="left:1183px; top:904px; width:482px;">[What the answer measures, in two lines]</p>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>Two figures compared as bars (content-bar-comparison.png): panel gray-900, 806 px; has the footer</figcaption><div class="frame">
+<section class="slide">
+<div class="panel" style="left:0; width:806px; background:var(--gray-900);"></div>
+<div class="pin stack" style="left:80px; top:96px; width:646px; gap:48px; color:var(--white);">
+  <span class="icon-slot" style="width:96px; height:96px;"></span>
+  <h2 class="text-7xl-bold">[The question, in three lines at most]</h2>
+  <p class="text-4xl">[A line that frames it]</p>
+</div>
+<h3 class="pin text-5xl-bold" style="left:918px; top:88px; width:890px;">[Title of the comparison]</h3>
+<div class="pin" style="left:918px; top:216px; width:413px; height:500px; background:var(--gray-100);"></div>
+<div class="pin" style="left:918px; top:493px; width:413px; height:223px; background:var(--denim);"></div>
+<div class="pin stack" style="left:918px; top:740px; width:413px; gap:16px;"><p class="text-7xl-semibold">00%</p><div class="stack" style="gap:8px;"><p class="text-3xl-bold">[Label]</p><p class="text-2xl">[Two to four lines on what this bar measures and why it matters]</p></div></div>
+<div class="pin" style="left:1395px; top:216px; width:413px; height:500px; background:var(--gray-100);"></div>
+<div class="pin" style="left:1395px; top:642px; width:413px; height:74px; background:var(--cerulean);"></div>
+<div class="pin stack" style="left:1395px; top:740px; width:413px; gap:16px;"><p class="text-7xl-semibold">00%</p><div class="stack" style="gap:8px;"><p class="text-3xl-bold">[Label]</p><p class="text-2xl">[Two to four lines on what this bar measures and why it matters]</p></div></div>
+<div class="footer"><img class="footer-logo" src="{{blob:Logos/archielabs-logo-gradient-black.png}}" data-asset="assets/Logos/archielabs-logo-gradient-black.png" alt="Archie Labs"><div class="footer-meta"><span class="footer-section">[Section name]</span><span class="footer-rule"></span><span class="footer-page">00</span></div></div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>One statement and the four reasons around it (content-statement-venn.png): panel denim-950, 970 px</figcaption><div class="frame">
+<section class="slide">
+<div class="panel" style="left:0; width:970px; background:var(--denim-950);"></div>
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<h2 class="pin text-7xl-bold" style="left:112px; top:204px; width:770px; color:var(--cerulean);">[The statement, in four lines at most]</h2>
+<div class="pin" style="left:112px; top:798px; width:4px; height:170px; background:linear-gradient(180deg, #CD0004 0%, #9200BA 49%, #1866F7 96.9%);"></div>
+<p class="pin text-4xl-medium" style="left:156px; top:843px; width:374px; color:var(--white);">[A note that backs it, in two lines]</p>
+<div class="pin round" style="left:1233px; top:118px; width:424px; height:424px; background:var(--denim-200); opacity:.5;"></div>
+<div class="pin round" style="left:1023px; top:328px; width:424px; height:424px; background:var(--denim-200); opacity:.5;"></div>
+<div class="pin round" style="left:1443px; top:328px; width:424px; height:424px; background:var(--denim-200); opacity:.5;"></div>
+<div class="pin round" style="left:1233px; top:538px; width:424px; height:424px; background:var(--denim-200); opacity:.5;"></div>
+<div class="pin round" style="left:1289px; top:384px; width:312px; height:312px; background:var(--denim-950);"></div>
+<div class="venn-label" style="left:1318px; top:204px; width:255px;"><span class="icon-slot"></span><p class="text-3xl-semibold">[Reason one]</p></div>
+<div class="venn-label" style="left:1080px; top:456px; width:170px;"><span class="icon-slot"></span><p class="text-3xl-semibold">[Reason two]</p></div>
+<div class="venn-label" style="left:1633px; top:456px; width:186px;"><span class="icon-slot"></span><p class="text-3xl-semibold">[Reason three]</p></div>
+<div class="venn-label" style="left:1345px; top:737px; width:200px;"><span class="icon-slot"></span><p class="text-3xl-semibold">[Reason four]</p></div>
+<div class="venn-label" style="left:1334px; top:486px; width:223px; gap:8px; color:var(--white);"><span class="icon-slot" style="width:28px; height:28px;"></span><p class="text-3xl-semibold">[Center]</p><p class="text-xl" style="color:var(--slate-300);">[a short note]</p></div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>Questions or topics for the audience (content-numbered-list-panel.png): panel gradient-deep-denim, 960 px</figcaption><div class="frame">
+<section class="slide">
+<div class="panel" style="left:0; width:960px; background:linear-gradient(45deg, #1866F7 1%, #0742AC 97.8%);"></div>
+<div class="pin stack" style="left:128px; top:422px; width:704px; gap:48px; align-items:center; text-align:center; color:var(--white);">
+  <p class="eyebrow">[EYEBROW]</p>
+  <h2 class="text-7xl-bold">[The ask, in two lines at most]</h2>
+</div>
+<div class="pin stack" style="left:1072px; top:152px; width:672px; gap:56px;">
+  <div class="row" style="gap:24px;"><span class="num-dot eyebrow">1</span><div class="stack" style="gap:16px;"><h3 class="text-5xl-bold">[Topic]</h3><p class="text-4xl-medium">[The question, in two lines at most]</p></div></div>
+  <div class="row" style="gap:24px;"><span class="num-dot eyebrow">2</span><div class="stack" style="gap:16px;"><h3 class="text-5xl-bold">[Topic]</h3><p class="text-4xl-medium">[The question, in two lines at most]</p></div></div>
+  <div class="row" style="gap:24px;"><span class="num-dot eyebrow">3</span><div class="stack" style="gap:16px;"><h3 class="text-5xl-bold">[Topic]</h3><p class="text-4xl-medium">[The question, in two lines at most]</p></div></div>
+  <div class="row" style="gap:24px;"><span class="num-dot eyebrow">4</span><div class="stack" style="gap:16px;"><h3 class="text-5xl-bold">[Topic]</h3><p class="text-4xl-medium">[The question, in two lines at most]</p></div></div>
+</div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>The same, as numbered questions (content-questions-panel.png): panel amethyst-950, 970 px</figcaption><div class="frame">
+<section class="slide">
+<div class="panel" style="left:0; width:970px; background:var(--amethyst-950);"></div>
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<div class="pin stack" style="left:112px; top:228px; width:660px; gap:48px; color:var(--white);">
+  <p class="eyebrow">[EYEBROW]</p>
+  <h2 class="text-7xl-bold">[The ask, with a key phrase <span style="color:var(--amethyst-500);">in amethyst-500</span>]</h2>
+</div>
+<p class="pin text-xs" style="left:112px; top:952px; color:var(--slate-400);">© 2026 Archie Labs · Proprietary and confidential</p>
+<div class="pin stack" style="left:1082px; top:236px; width:726px; gap:40px;">
+  <div class="row" style="gap:24px;"><p class="text-6xl-bold" style="width:88px; flex:none; color:var(--amethyst-500);">01</p><p class="text-4xl-medium">[The question, in two lines at most]</p></div>
+  <div style="height:1px; background:var(--gray-200);"></div>
+  <div class="row" style="gap:24px;"><p class="text-6xl-bold" style="width:88px; flex:none; color:var(--amethyst-500);">02</p><p class="text-4xl-medium">[The question, in two lines at most]</p></div>
+  <div style="height:1px; background:var(--gray-200);"></div>
+  <div class="row" style="gap:24px;"><p class="text-6xl-bold" style="width:88px; flex:none; color:var(--amethyst-500);">03</p><p class="text-4xl-medium">[The question, in two lines at most]</p></div>
+  <div style="height:1px; background:var(--gray-200);"></div>
+  <div class="row" style="gap:24px;"><p class="text-6xl-bold" style="width:88px; flex:none; color:var(--amethyst-500);">04</p><p class="text-4xl-medium">[The question, in two lines at most]</p></div>
+</div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>A leader's profile (content-leader.png): white, with a gray-900 side panel, 744 px, on the right</figcaption><div class="frame">
+<section class="slide">
+<div class="pin stack" style="left:92px; top:80px; width:938px; gap:32px;">
+  <p class="eyebrow grad-text">[EYEBROW]</p>
+  <h2 class="text-7xl-bold">[What the leader brings, in four lines at most]</h2>
+</div>
+<div class="pin" style="left:566px; top:512px; width:1px; height:492px; background:var(--neutral-muted);"></div>
+<div class="pin" style="left:82px; top:758px; width:948px; height:1px; background:var(--neutral-muted);"></div>
+<div class="pin stack" style="left:125px; top:544px; width:313px; gap:18px;"><p class="text-7xl-bold" style="color:var(--denim);">[00]</p><p class="text-3xl">[What the figure counts]</p></div>
+<div class="pin stack" style="left:630px; top:544px; width:313px; gap:18px;"><p class="text-7xl-bold" style="color:var(--denim);">[00]</p><p class="text-3xl">[What the figure counts]</p></div>
+<div class="pin stack" style="left:125px; top:794px; width:313px; gap:18px;"><p class="text-7xl-bold" style="color:var(--denim);">[00]</p><p class="text-3xl">[What the figure counts]</p></div>
+<div class="pin stack" style="left:630px; top:794px; width:313px; gap:18px;"><p class="text-7xl-bold" style="color:var(--denim);">[00]</p><p class="text-3xl">[What the figure counts]</p></div>
+<div class="panel" style="left:1176px; width:744px; background:var(--gray-900);"></div>
+<div class="pin round" style="left:1264px; top:96px; width:200px; height:200px; background:var(--gray-700); color:var(--foreground-subtle); display:flex; align-items:center; justify-content:center;"><p class="text-xl">[Photo]</p></div>
+<img class="logo pin" style="left:1496px; top:112px;" src="{{blob:Logos/archielabs-logo-gradient-red.png}}" data-asset="assets/Logos/archielabs-logo-gradient-red.png" alt="Archie Labs">
+<div class="pin stack" style="left:1496px; top:180px; width:295px; gap:8px;"><p class="text-3xl-bold" style="color:var(--white);">[Name]</p><p class="text-xl-medium" style="color:var(--foreground-subtle);">[Role]</p></div>
+<div class="pin stack" style="left:1264px; top:368px; width:568px; gap:40px; color:var(--on-foreground);">
+  <div style="height:1px; background:var(--neutral-prominent);"></div>
+  <div class="stack" style="gap:4px; padding-right:48px;"><p class="text-2xl-semibold">[ROLE]<br><span class="text-2xl-medium" style="color:var(--foreground-subtle);">[Years]</span></p><p class="text-xl">[One or two lines on this step]</p></div>
+  <div style="height:1px; background:var(--neutral-prominent);"></div>
+  <div class="stack" style="gap:4px; padding-right:48px;"><p class="text-2xl-semibold">[ROLE]<br><span class="text-2xl-medium" style="color:var(--foreground-subtle);">[Years]</span></p><p class="text-xl">[One to four lines on this step]</p></div>
+  <div style="height:1px; background:var(--neutral-prominent);"></div>
+  <div class="stack" style="gap:4px; padding-right:48px;"><p class="text-2xl-semibold">[ROLE]<br><span class="text-2xl-medium" style="color:var(--foreground-subtle);">[Years]</span></p><p class="text-xl">[One or two lines on this step]</p></div>
+</div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>A product or project and its screen (content-title-screenshot.png): gradient-neutral-dark-top-bottom panel, 1000 px, on the right</figcaption><div class="frame">
+<section class="slide">
+<div class="panel" style="left:920px; width:1000px; background:linear-gradient(180deg, #111B28 0%, #232C38 68.8%, #2E3742 83.2%, #363E4A 91.8%, #444C56 100%);"></div>
+<div class="pin" style="left:1040px; top:200px; width:1040px; height:680px; box-sizing:border-box; padding:14px; border-radius:28px; background:var(--denim-950); box-shadow:var(--shadow-2xl);"><div style="width:100%; height:100%; border-radius:16px; background:var(--gray-100); display:flex; align-items:center; justify-content:center;"><p class="text-xl" style="color:var(--slate-500);">[Product screenshot]</p></div></div>
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-gradient-black.png}}" data-asset="assets/Logos/archielabs-logo-gradient-black.png" alt="Archie Labs">
+<div class="pin stack" style="left:112px; top:406px; width:680px; gap:24px;">
+  <p class="eyebrow grad-text">[EYEBROW]</p>
+  <div class="stack" style="gap:24px;"><h2 class="text-7xl-bold">[Product or project name]</h2><p class="text-2xl" style="width:620px; color:var(--foreground-muted);">[One or two sentences on what it is and who it's for.]</p></div>
+</div>
+<p class="pin text-sm" style="left:112px; top:948px; color:var(--slate-400);">[Confidentiality notice]</p>
+</section>
+</div></figure>
+
+</div>
+<script>
+  // Preview only: scale each 1920 × 1080 slide to its tile.
+  const fit = () => document.querySelectorAll('.frame').forEach(f => { f.firstElementChild.style.transform = `scale(${f.clientWidth / 1920})`; });
+  new ResizeObserver(fit).observe(document.body); fit();
+</script>
+</body>
+</html>

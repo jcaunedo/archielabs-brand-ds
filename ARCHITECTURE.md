@@ -37,6 +37,7 @@ archielabs-brand-ds/
 │   ├── slide-parts/         Pieces Claude Slides can't draw: the outlined divider numbers (SVG)
 │   └── slide-references/    Images of the designed covers, dividers and content slides (PNG)
 ├── design-system/       The design system's own files: components, asset group READMEs, the asset index (assets.json)
+│   └── partials/            CSS shared by several component previews, written into each at build
 ├── guidelines/          planned: written rules that need judgment
 │   ├── visual-identity.md, composition.md, imagery.md
 │   ├── data-visualization.md, accessibility.md

@@ -772,6 +772,22 @@
           "sha256": "9002f181eb3411caeed095cf36be21f1a01ca4b1fa352fc936f46f3bbf401598"
         },
         {
+          "name": "content-five-workstreams.png",
+          "source": "assets/slide-references/content-five-workstreams.png",
+          "type": "image/png",
+          "blob": "7dce7f2e67e1c0f8d600a0f5fba55eaf",
+          "size": 59481,
+          "sha256": "324705ac97f595624013aea0128979cf4c28dcd99b530fdf472cab23bb77686b"
+        },
+        {
+          "name": "content-figures-columns-headed.png",
+          "source": "assets/slide-references/content-figures-columns-headed.png",
+          "type": "image/png",
+          "blob": "74b75315c6acb6dd587e57d5b788f448",
+          "size": 82844,
+          "sha256": "d804003e65040490b890ce6dd8297a8daffab3e7658068f9bd8b17300d9861eb"
+        },
+        {
           "name": "content-four-questions.png",
           "source": "assets/slide-references/content-four-questions.png",
           "type": "image/png",
@@ -847,9 +863,9 @@
           "name": "content-four-columns-cards.png",
           "source": "assets/slide-references/content-four-columns-cards.png",
           "type": "image/png",
-          "blob": "5f634e5602418d55191b0cbdb90b56b6",
-          "size": 103215,
-          "sha256": "074d8b494e2e30f32971ba4d96be788afcfa3fa3478310d417f44232667b03ef"
+          "blob": "8808a8fd9f53ac52ae334447100f9dfb",
+          "size": 101305,
+          "sha256": "0fe7e87e0411c10891f2e8016ce8d7287c266ed731f7d7e159fb611ab0f5a6b7"
         },
         {
           "name": "content-comparison-table.png",

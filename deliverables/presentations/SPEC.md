@@ -2,8 +2,8 @@
 Created: Dec 10, 2026
 Created by: Julio Caunedo
 Last updated: Dec 12, 2026
-Latest update: slides 34 (a comparison table with two takeaways) and 35 (before and after, two screens and three points) joined the set, and a rule for tables: every value is in `foreground`, never `foreground-muted` or `foreground-subtle`; only column headings can be muted ("Tables"), which slide 23's key facts now follow. Why: values in a lighter gray read as disabled, not as data.
-Recent updates: Earlier on Dec 12, list bullets in a Claude Slides deck became their own block, a painted `<div>` beside the text, since Slides drops a painted `<span>`; slide 33's cards moved inside the margins in `cerulean-100`; Style A dividers got a darker background; and the eyebrow rule on slides 5 and 19 became 4 px in the spectrum gradient. Before that, "Changing a slide's design on request" was added, and slides 31 to 33 joined the set.
+Latest update: slide 37 (key figures, then areas under dark headings, slide 32's second version) joined the set and the "Key figures" order, right after 32; slide 33's cards have `radius-8` (32 px) corners, no longer 56 px.
+Recent updates: Earlier on Dec 12, slide 36 (five workstreams) joined the set; slides 34 and 35 joined the "another version" lists; and one logo a slide became a rule: a slide with the footer has no corner logo ("Footer"). Before that, slides 34 (a comparison table) and 35 (before and after) joined the set, and table values became always `foreground` ("Tables"), slide 23's key facts included. Earlier still, list bullets in a Claude Slides deck became their own block, and slides 31 to 33 joined the set.
 Scope: the format rules for Archie Labs presentations, made as Claude Slides decks styled by the Archie Labs Design System: slide size, margins and grid, type hierarchy, the footer, backgrounds, the logo, images, charts, tables and diagrams, and the slide patterns.
 Purpose: give people and the create-presentation skill one place for each presentation rule, written in token names, so every deck applies it the same way.
 -->
@@ -51,6 +51,10 @@ In Figma, the section name and the page number are the component's text properti
 ⚠️ **Assumption:** the page number has two digits, with a leading zero (`01`, `02`… `10`), read from the component's placeholder, `00`. To confirm.
 
 ✅ **Resolved:** the cover, the section dividers and the Thank you slide have no footer. Content slides have it on light slides with a chart or cards ("Content slides: the reference set").
+
+**One logo a slide:** a slide with the footer has no other logo. The footer's logo is its only one: never the corner logo too, top left or anywhere else. The corner logo is for content slides without the footer.
+
+✅ **Resolved:** the logo is never repeated on a slide. A deck built with the system put the corner logo above the title and the footer below it on the same slide, which read as the logo twice.
 
 ⚠️ **Gap:** the footer is designed for light backgrounds only (a dark logo, a light gray divider). A dark slide has no footer variant yet.
 
@@ -234,17 +238,25 @@ Thirty-three designed content slides that show how the brand's colors, type and 
 32. `content-figures-columns.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=184-1634)): key figures, then the areas behind them. A layout any deck can use. On white, the eyebrow and a one-line title (`text-7xl-bold`) from 104 px down; from 278 px, four figures in 380 px columns 48 px apart, each a 48 px icon in `denim` and, 32 px below, the figure (Geist 650, 80 px on a 64 px line, letter spacing −1 px) and its caption (`text-3xl-bold`), 8 px apart, both in `denim`; from 528 px, three `gray-100` cards 24 px apart, as tall as the tallest, with `radius-6` (24 px) corners and 32 px padding (40 px at the bottom): the area's name (`text-4xl-bold`, `gray-900`), centered, and, 32 px below, three bullets (the [list](#lists) at `text-2xl`, its dot 15 px down, in `foreground-strong`). The source sits at 916 px (`text-base`, `foreground-muted`). Has the footer.
 
    ⚠️ In Figma, the captions are #1866F7 unbound, the value of `denim`, which the design system uses; the icons are Lucide's `earth`, `square-user-round`, `book-open-text` and `circle-dollar-sign`, which the design system leaves as icon slots until the brand's icons are exported. The cards' 24 px corners are a raw value, the value of `radius-6`. To do: bind the captions to `denim` and the corners to `radius-6` in Figma.
-33. `content-four-columns-cards.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=186-2406)): four points that build to one, as cards. Slide 11's content and type in four cards with 56 px corners, from 339 px down, inside the 112 px margins and 24 px apart (406 × 629 px), below a title at 192 px, with 40 px padding (88 px at the bottom): three in `cerulean-100` with `foreground` text, the third, with the figure, in `pomegranate` with `white` text, its line in `text-3xl-medium`. Each card's number, or its label and 128 px figure, sits at the top, its title (`text-4xl-semibold`) and line (`text-xl`), 32 px apart, from 351 px down in the card.
+33. `content-four-columns-cards.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=186-2406)): four points that build to one, as cards. Slide 11's content and type in four cards with `radius-8` (32 px) corners, from 339 px down, inside the 112 px margins and 24 px apart (406 × 629 px), below a title at 192 px, with 40 px padding (88 px at the bottom): three in `cerulean-100` with `foreground` text, the third, with the figure, in `pomegranate` with `white` text, its line in `text-3xl-medium`. Each card's number, or its label and 128 px figure, sits at the top, its title (`text-4xl-semibold`) and line (`text-xl`), 32 px apart, from 351 px down in the card.
 
-   ⚠️ In Figma, the cards' 56 px corners are a raw value: the radius tokens stop at `radius-8` (32 px) and `radius-full`. To define: a radius token for 56 px, or the cards on an existing one.
+   ✅ **Resolved:** the cards' corners are 32 px, `radius-8`, no longer 56 px, which no radius token had.
+
+   ⚠️ In Figma, the 32 px corners are a raw value, the value of `radius-8`. To do: bind them.
 34. `content-comparison-table.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=208-1719)): options compared, and what it means. On white, the eyebrow and a one-line title (`text-7xl-bold`) from 96 px down, 24 px apart; from 296 px, a table 1696 px wide: a heading row on `gray-50`, the headings in `text-2xl` at weight 550 in `foreground-muted`, the recommended option's heading in the eyebrow's gradient; then four rows split by 1 px `gray-200` lines, each cell 20 px above and below and 24 px to the right, `text-2xl` in `foreground` (the [Tables](#content-slides-the-reference-set) rule), the criterion and the recommended option's value at weight 550, the rest at 350. The first column is 436 px wide with 16 px on its left, the other three 420 px. From 736 px, two takeaways side by side, 32 px apart, each 172 px tall with 32 / 40 px padding and 16 px corners: on `denim-700`, a small eyebrow in `denim-100` and the point in white `text-3xl-bold`; on `gray-700`, a small eyebrow and an example in white `text-3xl`. Has the footer.
 
    ⚠️ In Figma, the first column's 16 px left padding and the takeaways' 16 px corners are raw values (those of `space-4` and `radius-4`), and the recommended heading's gradient is painted, not the `gradient-spectrum-to-right` style. To do: bind them in Figma.
 35. `content-two-screenshots.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=209-1768)): before and after, in two screens and three points. On white, the corner logo at 112, 88 px, and, from 163 px down, the eyebrow and a one-line title, 12 px apart; from 325 px, two screens side by side in `gray-100` frames, the first 708 × 460 px and the second 872 × 459 px, a 111 px right arrow in `foreground` (Lucide's `arrow-right`, the `icon-arrow-right-foreground.svg` slide part) between them; under each, from 797 px, a caption centered in `text-xl`, `gray`, that starts with a bold word ("Before.", "After."). From 894 px, three numbered points 64 px apart, starting at 174 px: a 52 px wide `pomegranate` pill, fully rounded, with the number in white `text-3xl-semibold`, then, 16 px on, the point (`text-2xl-bold`) over one sentence (`text-2xl`, `foreground-prominent`), 8 px apart. No footer.
 
    ⚠️ In Figma, the two frames don't share one treatment: their borders (11.3 and 10.5 px), corners (21.4 and 21.1 px) and inner padding (10 px on the first, none on the second) are raw values, and the arrow's fill is a raw color. To define: one frame for screens on light slides, on the spacing and radius tokens.
+36. `content-five-workstreams.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=186-2742)): five workstreams or offerings, each with an icon, a name and a line. Slide 24's composition for five items, with a name and a line in place of a question. On white, a one-line title (`text-7xl-bold`) centered, from 96 px down, with no eyebrow; five columns 544 px wide, three from 241 px down (at 96, 688 and 1280 px) and two from 641 px (at 392 and 984 px), each centered: a 176 px `denim-50` circle holding a 70 px icon slot, then, 32 px below, the name (`text-3xl-bold`) over one or two lines (`text-xl`, `foreground`), 16 px apart, both centered in 406 px. Has the footer.
 
-ℹ️ Slides 17 to 25 were designed from outside references, redrawn in the brand's colors, type and components; their source's brands, text and images aren't kept. Slides 26 to 30 were designed in the brand's direction with no outside reference; slides 31 and 32 were adjusted in Figma from slides of the first deck built with the system, their words and figures replaced by placeholders; slide 33 is slide 11 redrawn as cards; slides 34 and 35 were adjusted in Figma from slides of a client deck, their words and screens replaced by placeholders. A quote on a slide is only one its author approved for use, word for word. In Figma, their charts and icons are the `Chart / Bar`, `Chart / Legend item`, `Roadmap / Bar`, `Icon slot`, `Arrow / Down`, `Tag` and `Service card` components, and the table and points are the `Comparison / Header`, `Comparison / Row`, `Takeaway block` and `Point / Title and text` components, beside `List item` on the Content page.
+   ⚠️ In Figma, the circles' corners are a raw 732.6 px, not `radius-full`, and the icon slot is the `Icon slot` component scaled to 70.4 px (its 1.1 px dashed stroke and 8.8 px corners scaled with it). Two of the lines were set 478 and 492 px wide for longer text; the placeholders use 406 px. To do: bind the circles to `radius-full`, and settle the icon size with the brand's icons.
+37. `content-figures-columns-headed.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=186-2865)): key figures, then the areas behind them, each under a heading: slide 32's second version. On white, the eyebrow and a one-line title from 104 px down, 16 px apart; from 294 px, four figures in 380 px columns 48 px apart, each a 72 px icon in `denim` and, 32 px below, the figure and its caption as on slide 32; from 592 px, three columns 24 px apart with `radius-6` (24 px) corners, each a heading strip in `foreground` (16 / 32 px padding, the area's name in white `text-4xl-bold`, centered) over a `gray-100` body (32 px padding) with three bullets (the [list](#lists) at `text-2xl`, its dot 15 px down, in `foreground-strong`, 8 px apart). The source sits at 916 px (`text-base`, `foreground-muted`). Has the footer.
+
+   ⚠️ In Figma, the heading strips' fill is #222A34 unbound, the value of `foreground`; the corners are raw 24 px, on the top of the strip and the bottom of the body; the captions are #1866F7 unbound, as on slide 32; and the icons are Lucide's, left as icon slots in the design system. Claude Slides drops a radius set on some corners only, so the design system rounds one box around each column and clips it. To do: bind the fills and corners in Figma.
+
+ℹ️ Slides 17 to 25 were designed from outside references, redrawn in the brand's colors, type and components; their source's brands, text and images aren't kept. Slides 26 to 30 were designed in the brand's direction with no outside reference; slides 31 and 32 were adjusted in Figma from slides of the first deck built with the system, their words and figures replaced by placeholders; slide 33 is slide 11 redrawn as cards; slides 34 to 36 were adjusted in Figma from slides of a client deck, their words and screens replaced by placeholders; 36 is slide 24's composition for five items, and 37 is slide 32's second version. A quote on a slide is only one its author approved for use, word for word. In Figma, their charts and icons are the `Chart / Bar`, `Chart / Legend item`, `Roadmap / Bar`, `Icon slot`, `Arrow / Down`, `Tag` and `Service card` components, and the table and points are the `Comparison / Header`, `Comparison / Row`, `Takeaway block` and `Point / Title and text` components, beside `List item` on the Content page.
 
 ✅ **Resolved:** the timeline or roadmap pattern has its reference, slide 19.
 
@@ -264,7 +276,7 @@ The reference set comes in three layouts. Each one is a design system component 
 
 1. **ContentSplit:** a panel, full height, beside a white side; dark except on the leader's profile, whose panel is `gray-50`. Slides 1, 2, 9, 13, 14, 15, 16 and 20 of the set (the leader's profile and the product screen put their panel on the right).
 2. **ContentDark:** a dark or colored background from edge to edge (`denim-950` or its gradient to `denim-900`, or `amethyst-950`, `gray-800`, `gradient-neutral-dark-1` and `gradient-spectrum-to-bottom-right`), the words on the left or above, the art on the right or below. Slides 4, 5, 6 (dark), 7 (both), 19, 21 and 27 to 29.
-3. **ContentLight:** white, or `gray-200`, with color blocks, columns and cards, most of them running to the slide's edges. Slides 3, 6 (light), 8, 10, 11, 12, 17, 18, 22 to 26 and 30 to 35.
+3. **ContentLight:** white, or `gray-200`, with color blocks, columns and cards, most of them running to the slide's edges. Slides 3, 6 (light), 8, 10, 11, 12, 17, 18, 22 to 26 and 30 to 37.
 
 **Shared parts,** one CSS for the three layouts:
 
@@ -314,19 +326,20 @@ In a deck, someone on a slide can ask for a new design for it without saying whi
 
 **Another version** ("another version", "refresh", "swap design", "try another layout"): the next design with the slide's purpose, in the order listed below, starting after its current one and going back to the start after the last. Asking again moves on to the next. A slide that fits several purposes takes the one its content shows most.
 
-- **Key figures:** 1, 2, 3, 10, 18, 32.
+- **Key figures:** 1, 2, 3, 10, 18, 32, 37.
 - **Sizes, shares and ratios:** 3, 4, 5, 6 (dark, light), 9.
 - **Change over time and charts:** 7 (both), 8, 17, 18, 21.
-- **Points, reasons or principles:** 11, 33, 12, 13, 17, 25, 26.
+- **Points, reasons or principles:** 11, 33, 12, 13, 17, 25, 26, 36.
 - **Questions or topics for the audience:** 14, 15, 24.
 - **Plans, phases and history:** 8, 19, 31.
 - **Who we are and people:** 16, 23, 31, 32.
-- **A product or project:** 20.
+- **A product or project:** 20, 35.
+- **Options compared:** 34.
 - **Agenda:** 22.
 - **Quote:** 27, 28, 29, 30.
 - **Cover:** the five styles, Light, Dark, Spectrum 1, 2 and 3. **Section divider:** styles A to D, keeping the section's accent. **Thank you:** Light, Dark and Spectrum 1.
 
-A purpose with one design (a product, the agenda) has no other version: Claude says so and offers a dark or light one.
+A purpose with one design (the agenda, options compared) has no other version: Claude says so and offers a dark or light one.
 
 **Dark** ("convert to dark", "dark version", "make it dark"):
 

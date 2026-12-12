@@ -45,6 +45,13 @@
       "accept": [["content-two-screenshots", "slide 35"]]
     },
     {
+      "id": "A1g", "area": "Slide choice",
+      "question": "I want to show the five services we're delivering for a client, each with an icon, a short name and one line about it. Which slide design?",
+      "expected": "content-five-workstreams (36)",
+      "source": "SPEC.md, Content slides: the reference set, 36",
+      "accept": [["content-five-workstreams", "slide 36"]]
+    },
+    {
       "id": "A2a", "area": "Look-alikes",
       "question": "Four points that build up to one conclusion, but I want them as rounded cards, not full-height columns. Which slide design?",
       "expected": "content-four-columns-cards (33), not 11 (columns) or 12 (numbered cards)",
@@ -73,11 +80,18 @@
       "accept": [["content-comparison-table", "slide 34"]]
     },
     {
+      "id": "A2e", "area": "Look-alikes",
+      "question": "Four key figures with icons, then three areas below them, each area with its name on a dark bar above a light box of bullets. Which slide design?",
+      "expected": "content-figures-columns-headed (37), not 32 (the areas in gray cards with the name inside)",
+      "source": "SPEC.md, Content slides: the reference set, 37",
+      "accept": [["content-figures-columns-headed", "slide 37"]]
+    },
+    {
       "id": "AX1", "area": "Naming",
       "question": "What do I use for a section break slide between parts of the deck, and what styles does it come in?",
       "expected": "SectionDivider, styles A (default), B, C, D",
       "source": "SPEC.md, Section divider",
-      "accept": [["sectiondivider", "section divider"], ["b, c", "a to d", "a-d", "a–d", "a through d"]]
+      "accept": [["sectiondivider", "section divider"], ["b, c", "a to d", "a-d", "a–d", "a through d", "four styles"]]
     },
     {
       "id": "AX2", "area": "Naming",
@@ -155,6 +169,13 @@
       "expected": "No: every value is foreground, never foreground-muted or foreground-subtle; weight sets a value apart, only column headings can be muted",
       "source": "SPEC.md, Content slides: the reference set, Type and color, Tables",
       "accept": [["foreground"], ["weight", "bold", "550", "semibold"]]
+    },
+    {
+      "id": "C6", "area": "Values",
+      "question": "My slide already has the footer. Should I also put the Archie Labs logo in the top-left corner?",
+      "expected": "No: a slide with the footer has no other logo; the corner logo is only for slides without the footer",
+      "source": "SPEC.md, Footer, One logo a slide",
+      "accept": [["no", "never", "not both", "only one", "only logo", "no other logo", "no corner logo"]]
     },
     {
       "id": "D1", "area": "Change requests",

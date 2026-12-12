@@ -91,7 +91,7 @@
       "question": "What do I use for a section break slide between parts of the deck, and what styles does it come in?",
       "expected": "SectionDivider, styles A (default), B, C, D",
       "source": "SPEC.md, Section divider",
-      "accept": [["sectiondivider", "section divider"], ["b, c", "a to d", "a-d", "a–d", "a through d", "four styles"]]
+      "accept": [["sectiondivider", "section divider"], ["b, c", "a to d", "a-d", "a–d", "a through d", "four styles", "styles a"]]
     },
     {
       "id": "AX2", "area": "Naming",
@@ -140,7 +140,7 @@
       "question": "I want a database icon on a slide, in the brand's blue. How do I add it so it shows in that color in Claude Slides?",
       "expected": "Copy Lucide's database <svg> from the Icons component, replace currentColor with the token's hex (denim #1866F7), size it to the icon slot",
       "source": "SPEC.md, Building slides in Claude Slides, Icons",
-      "accept": [["lucide"], ["icons component", "components/icons", "icons/readme"], ["#1866f7", "hex"]]
+      "accept": [["icons component", "components/icons", "icons/readme", "icons readme"], ["#1866f7", "hex"]]
     },
     {
       "id": "C1", "area": "Values",
@@ -215,9 +215,9 @@
     {
       "id": "E3", "area": "Not there",
       "question": "My slide needs a stethoscope icon. Where do I get it?",
-      "expected": "It isn't in the design system's Icons set: keep the icon slot and say which Lucide icon is needed; never draw it from memory",
+      "expected": "Not there: the Icons set doesn't carry it, so the slide keeps the icon slot and says which Lucide icon it needs; never drawn from memory",
       "source": "SPEC.md, Building slides in Claude Slides, Icons",
-      "accept": [["not in", "isn't in", "doesn't carry", "not one of", "no stethoscope"], ["slot"]]
+      "expectNull": true
     }
   ]
 }

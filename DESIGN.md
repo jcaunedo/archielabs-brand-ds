@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 11, 2026
-Latest update: new rule "Diagonal gradients run corner to corner": HTML writes a diagonal gradient with a corner keyword, not the token's angle. Why: Figma draws them corner to corner, so the angle put the Spectrum covers, the Thank you and the roadmap bars up to 54 levels off.
-Recent updates: Earlier the same day, "The Thank you's logo is placed by the PNG" became "Every logo is placed by the PNG, not Figma's frame", covering the cover, the footer and the corner logo, which had come out 11% small. On Dec 10, "Content layouts share one CSS, written in at build" and "Big figures sit where Figma draws them" came with the three content layout components.
+Latest update: new rule "The cover's logo is inline SVG". It fixes the design system's card thumbnail on claude.ai, which showed a broken image. Why: the thumbnail renderer can't load uploaded pictures.
+Recent updates: Earlier the same day, "Diagonal gradients run corner to corner" made HTML write diagonal gradients with a corner keyword, since Figma draws them corner to corner, and "Every logo is placed by the PNG, not Figma's frame" extended the Thank you's logo rule to the cover, the footer and the corner logo. On Dec 10, "Content layouts share one CSS, written in at build" and "Big figures sit where Figma draws them" came with the three content layout components.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -204,6 +204,14 @@ This file has two jobs:
 **Why:** Figma draws these gradients from corner to corner of whatever box they fill, so on a 16:9 slide or a 10:1 bar the angle isn't 135°. The angle in `tokens.json` is the nominal one Figma's sync writes. Written as an angle, the slide's corners came out up to 54 levels off on the Spectrum covers and 25 on the roadmap bars; with the keyword they match within 2.
 
 **How to check:** render the preview over its reference image (`cover-spectrum-1.png`, `cover-spectrum-2.png`, `thank-you-spectrum-1.png`, `content-quote-spectrum.png`, `content-roadmap.png`) with a difference blend: the background is black to the corners. A token value copied into a slide keeps its colors and stops; only the angle becomes the keyword.
+
+### The cover's logo is inline SVG
+
+**Rule:** the design system's cover (`design-system/components/Cover/preview.html`) draws the logo as the inline `<svg class="logo">` copied from `assets/archielabs-logo-white.svg`, not as an `<img>` pointing at an upload. It's the one exception to "Design system previews name pictures, never upload addresses". The box is the PNG's: `.logo { left:215.5px; top:106.7px; width:538px; height:67.3px; }` (the SVG has the same 3588 × 449 bounds, badge included).
+
+**Why:** claude.ai makes the design system's card thumbnail from the cover, and that renderer can't load an uploaded picture. With `{{blob:Logos/archielabs-logo-white.png}}`, the card showed the gradient with a broken image and the alt text "Archie Labs".
+
+**How to check:** `grep -c "<img" design-system/components/Cover/preview.html` gives 0, and the card on claude.ai's artifacts page shows the logo. When the logo changes, copy the new SVG in again (paths only, without its `width`, `height` and `id` attributes).
 
 ### The token file keeps the design system's shape and Figma's aliases
 

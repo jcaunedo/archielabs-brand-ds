@@ -37,12 +37,13 @@ Meaningful changes to the Archie Labs Brand & Communications System: brand stand
 
 ### Fixed
 
+- The design system's card thumbnail on claude.ai showed a broken image in place of the logo: the thumbnail can't load an uploaded picture. The cover now draws the logo as inline SVG, from `assets/archielabs-logo-white.svg`. Rule in [DESIGN.md](DESIGN.md), "The cover's logo is inline SVG".
 - Diagonal gradients in the design system's HTML run corner to corner, as Figma draws them (`to bottom right`, `to bottom left`, `to top right` in place of 135, 225 and 45 degrees): the Spectrum 1 and 2 covers, the Spectrum 1 Thank you, the footer's section name, the deep denim panel and the roadmap bars. Their corners were up to 54 levels off. Rule in [DESIGN.md](DESIGN.md), "Diagonal gradients run corner to corner".
 - The logo on the cover, in the footer and in the corner of content slides came out 11% small and low: the PNG holds the "Labs" badge above Figma's logo frame, and it was sized to the frame. It is now 1.121 × the frame's height and lifted by the overhang, like the Thank you's, in [design-system/partials/content-parts.css](design-system/partials/content-parts.css) and `SlideCover`. [DESIGN.md](DESIGN.md): "Every logo is placed by the PNG, not Figma's frame".
 
 ### Changed
 
-- The design system is named "Archie Labs Design System" (no longer "(test)"), and its cover shows the gradient logo beside a `gradient-spectrum-to-bottom-right` field with a white dot grid, in place of the brand name in type and four colored slabs.
+- The design system is named "Archie Labs Design System" (no longer "(test)"), and its cover is Figma's "gradient/spectrum/to-bottom-right" frame (node 76:76): the white logo, with its drop shadow, centered on `gradient-spectrum-to-bottom-right`, in place of the brand name in type and four colored slabs.
 - Slide 7 (line chart) follows Figma: a `denim-950` to `denim-900` gradient, an eyebrow with no rule, hollow points, a `cerulean` start point and a new axis (bold months in `gray-200`, centered on their ticks). `content-line-chart.png` re-exported.
 - Reference slide 16, `content-leader.png`, follows Figma: the leader's side panel is light, `gray-50` instead of `gray-900`, with the photo on white, the name in `foreground`, the role in `foreground-muted`, the career in `foreground` and `gray-300` lines between its steps; its image and its HTML in `ContentSplit` are updated.
 - Reference slide 9, `content-bar-comparison.png`, follows Figma: its panel is `denim-950` instead of `gray-900`; its image and its HTML in `ContentSplit` are updated.

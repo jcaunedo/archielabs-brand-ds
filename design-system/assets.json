@@ -145,6 +145,173 @@
       ]
     },
     {
+      "name": "LogoCovers",
+      "tile": "m",
+      "readme": "design-system/assets/LogoCovers/README.md",
+      "files": [
+        {
+          "name": "logo-cover-neutral-light.png",
+          "source": "assets/logo-covers/logo-cover-neutral-light.png",
+          "type": "image/png",
+          "blob": "870321fc3b1a99956983bf404931d177",
+          "size": 344055,
+          "sha256": "629e3648963ec61d205971f29ed24a6f236bca71b197153220804d2d3aa75793"
+        },
+        {
+          "name": "logo-cover-neutral-dark.png",
+          "source": "assets/logo-covers/logo-cover-neutral-dark.png",
+          "type": "image/png",
+          "blob": "35e5373525d0de48e3bf6363d3d6fb7e",
+          "size": 338428,
+          "sha256": "b0691972cf661660a12e108a79dbf7e242e7e0abb7a3df1762f86720fa5f1595"
+        },
+        {
+          "name": "logo-cover-spectrum-to-bottom-right.png",
+          "source": "assets/logo-covers/logo-cover-spectrum-to-bottom-right.png",
+          "type": "image/png",
+          "blob": "61eda85762fa38d1c687fc4f42cad9db",
+          "size": 1735804,
+          "sha256": "0900044b0a2884c200586d4d82f700d8bda2ab6d50d69c0987a885ce973ba78b"
+        },
+        {
+          "name": "logo-cover-spectrum-to-right.png",
+          "source": "assets/logo-covers/logo-cover-spectrum-to-right.png",
+          "type": "image/png",
+          "blob": "ae8f00fc35bbf4b38e3c7b90f4c7159b",
+          "size": 1683601,
+          "sha256": "2d21c8dbd8baa8d57500ca8ac5acbc54a58bfdbe3f64d1c00039f591c0d8e04a"
+        },
+        {
+          "name": "logo-cover-mesh-1.png",
+          "source": "assets/logo-covers/logo-cover-mesh-1.png",
+          "type": "image/png",
+          "blob": "10b4fe0137c10ebbedab3d4085ce2ee8",
+          "size": 1183667,
+          "sha256": "63f6ce12e0a1367a5a0c3ea63d857cd453702eb99dc5d6d9f9fe889386636c1a"
+        },
+        {
+          "name": "logo-cover-mesh-2.png",
+          "source": "assets/logo-covers/logo-cover-mesh-2.png",
+          "type": "image/png",
+          "blob": "ea6fb2a0dc0ce39ff7f5cb94f3405e4b",
+          "size": 1178980,
+          "sha256": "43131760f66651196d0fd52c55e7ca71c759742fecc781795a6e06b2128dd17a"
+        },
+        {
+          "name": "logo-cover-mesh-3.png",
+          "source": "assets/logo-covers/logo-cover-mesh-3.png",
+          "type": "image/png",
+          "blob": "d9467ed5116a15eeac6777ea9936629e",
+          "size": 1178381,
+          "sha256": "98b87e28eedb89745db049f12c074755afa2bd3a166cf4c3c5fa85197271e51e"
+        },
+        {
+          "name": "logo-cover-cerulean-amethyst-to-bottom-right.png",
+          "source": "assets/logo-covers/logo-cover-cerulean-amethyst-to-bottom-right.png",
+          "type": "image/png",
+          "blob": "3ea7c238ee0223703e8b13783cac0c82",
+          "size": 1554109,
+          "sha256": "6d81224db837a96b030cf539dd284f312555ddc857a3ba95c2aff0721ad92f8f"
+        },
+        {
+          "name": "logo-cover-denim-amethyst-pomegranate-to-bottom-right.png",
+          "source": "assets/logo-covers/logo-cover-denim-amethyst-pomegranate-to-bottom-right.png",
+          "type": "image/png",
+          "blob": "7ec19773f5fba258d1bdeecbd447fe44",
+          "size": 1743078,
+          "sha256": "9a2bc16aaef91c43023422f5437bf7138330f3dc254469b46904e2f6fd14822a"
+        },
+        {
+          "name": "logo-cover-denim-amethyst-pomegranate-to-bottom-left.png",
+          "source": "assets/logo-covers/logo-cover-denim-amethyst-pomegranate-to-bottom-left.png",
+          "type": "image/png",
+          "blob": "ba951bb8d262217542cf25a97f763f65",
+          "size": 1722068,
+          "sha256": "8281f58aa13a24d13b7ee4eb46fb8e867d08e6f856d4b817de37a929207addcf"
+        },
+        {
+          "name": "logo-cover-denim-amethyst-pomegranate-to-bottom.png",
+          "source": "assets/logo-covers/logo-cover-denim-amethyst-pomegranate-to-bottom.png",
+          "type": "image/png",
+          "blob": "6036c97d41a8093bfc4a783acca1ba55",
+          "size": 970690,
+          "sha256": "93db5b75e486715faa59a468fd05d08b45655e1a6294b580bafe9a7d9b503abd"
+        },
+        {
+          "name": "logo-cover-denim-amethyst-pomegranate-to-top.png",
+          "source": "assets/logo-covers/logo-cover-denim-amethyst-pomegranate-to-top.png",
+          "type": "image/png",
+          "blob": "20efe578f595ada6899f88d329b0dba7",
+          "size": 983189,
+          "sha256": "64503a878f9c4b49da9b298f1fa17142b5527b955993dd992eb10cf758c67866"
+        },
+        {
+          "name": "logo-cover-deep-cerulean.png",
+          "source": "assets/logo-covers/logo-cover-deep-cerulean.png",
+          "type": "image/png",
+          "blob": "286606560b495c903e03ea4a0fbb503b",
+          "size": 976089,
+          "sha256": "489e5650e7fa7e462561dab85afea9d29f0edea18892ecb13596a3168fa74809"
+        },
+        {
+          "name": "logo-cover-deep-amethyst.png",
+          "source": "assets/logo-covers/logo-cover-deep-amethyst.png",
+          "type": "image/png",
+          "blob": "236062efe1be1b70129c9910905ae29a",
+          "size": 985808,
+          "sha256": "3aa6ef1fc9c6ac073745b3825bfb68ab58b787083ea5ec670c258afdf2de8fa3"
+        },
+        {
+          "name": "logo-cover-deep-pomegranate.png",
+          "source": "assets/logo-covers/logo-cover-deep-pomegranate.png",
+          "type": "image/png",
+          "blob": "1a030617bd960a668198c25a6f7be9d6",
+          "size": 723235,
+          "sha256": "8477d1c30e07ef0fb3d8fe77d30bd9f0b4ee3b15a3a91bfa538a4e8b73ebcd84"
+        },
+        {
+          "name": "logo-cover-deep-denim.png",
+          "source": "assets/logo-covers/logo-cover-deep-denim.png",
+          "type": "image/png",
+          "blob": "eaf99771364a922b40d2ab60105020cd",
+          "size": 937684,
+          "sha256": "c6630e92b178a0a67092b9d8a735bf488b9cb06d7a5fc6acd5bccf08293d79cf"
+        },
+        {
+          "name": "logo-cover-soft-cerulean.png",
+          "source": "assets/logo-covers/logo-cover-soft-cerulean.png",
+          "type": "image/png",
+          "blob": "9cd67d2913f6c7d80893a2a92a057f91",
+          "size": 960642,
+          "sha256": "645ba38af345de3121723eb08e174274ce0185776d63a7bf573ddd5f93802bd2"
+        },
+        {
+          "name": "logo-cover-soft-amethyst.png",
+          "source": "assets/logo-covers/logo-cover-soft-amethyst.png",
+          "type": "image/png",
+          "blob": "b4732da9ecfffb08f6796f9d4f9b45ac",
+          "size": 661392,
+          "sha256": "c36cfdc51ce4c7e3b25f0585ad39e82f39f8584948f53b3bc58a85ec822881bc"
+        },
+        {
+          "name": "logo-cover-soft-pomegranate.png",
+          "source": "assets/logo-covers/logo-cover-soft-pomegranate.png",
+          "type": "image/png",
+          "blob": "a4380639402e1d730fcdeeae193fa860",
+          "size": 845730,
+          "sha256": "83ccbccff91af4e743baaac54413e494fb455ba1f36ab41c1c20370a0ce4e30a"
+        },
+        {
+          "name": "logo-cover-soft-denim.png",
+          "source": "assets/logo-covers/logo-cover-soft-denim.png",
+          "type": "image/png",
+          "blob": "304119840f9d114fcfe748115eba27eb",
+          "size": 820704,
+          "sha256": "bdec2dc4ffe9e3c63224777a4f16687ad6971c1476be1f294b13fe2ade11ce9b"
+        }
+      ]
+    },
+    {
       "name": "SlideParts",
       "tile": "s",
       "readme": "design-system/assets/SlideParts/README.md",
@@ -312,33 +479,33 @@
           "name": "cover-dark.png",
           "source": "assets/slide-references/cover-dark.png",
           "type": "image/png",
-          "blob": "b398e191596e7457d5ec33710c24b61a",
-          "size": 401063,
-          "sha256": "2e6f1823353da3ebedc46601d252f4a181ad2ee644f3c6c243d563fa0da7c74d"
+          "blob": "56fc47b0c8c6671579ca10efec309a3b",
+          "size": 401335,
+          "sha256": "53dd0d72f5c30190e1f948a00627fcbad5454dc4a4903867b98b6b7afb171bbd"
         },
         {
           "name": "cover-spectrum-1.png",
           "source": "assets/slide-references/cover-spectrum-1.png",
           "type": "image/png",
-          "blob": "22ede4cbbd24a22c606565006fb91a73",
-          "size": 1554289,
-          "sha256": "a2a9a4d11f3e564093e06f182181b36fd4c5308fae8996e58878064af4e7b656"
+          "blob": "92638cd9513873a568d45c43b64b1a29",
+          "size": 1554312,
+          "sha256": "f79c59cb1960d72f1e66656500325e8827fd3c07cd4f2f5a4be771fe9fae4dec"
         },
         {
           "name": "cover-spectrum-2.png",
           "source": "assets/slide-references/cover-spectrum-2.png",
           "type": "image/png",
-          "blob": "a819f623afcbb800d2fa368250963bd6",
-          "size": 1560059,
-          "sha256": "b25a4be62d928f717a636494697ba118785143203d603aba4afa771b79897998"
+          "blob": "4a7cbb20e790e40d548008ca5d7030f4",
+          "size": 1560546,
+          "sha256": "52219031abcbfa24f3f44e90449f2651654b3e4a2b74d26b63930b777b11b536"
         },
         {
           "name": "cover-spectrum-3.png",
           "source": "assets/slide-references/cover-spectrum-3.png",
           "type": "image/png",
-          "blob": "addb114bb0c3613823bcffc97fa3813f",
-          "size": 549697,
-          "sha256": "45d6d8aa938ec69b2382364f3205d2ee273847cbbfabb710186b6dc4c981a59b"
+          "blob": "d5db3689ec5f4f38beb4a4ab2b59856a",
+          "size": 549713,
+          "sha256": "89fd3679f123b70076036a4fefb79ca0a7fd1a45bb6c94fc9047edca80aff614"
         },
         {
           "name": "divider-a.png",

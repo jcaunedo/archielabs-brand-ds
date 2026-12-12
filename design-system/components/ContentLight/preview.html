@@ -1,4 +1,4 @@
-<!-- @dsCard group="Slides" height=2835 -->
+<!-- @dsCard group="Slides" height=3150 -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -29,6 +29,24 @@
   /* Tag (Figma: Tag): text-xl in white on gray-600, fully rounded. Service card (Figma: Service card): gray-50, a 5 px denim edge on the left */
   .tag { font-size:20px; line-height:28px; font-weight:350; padding:6px 20px; border-radius:999px; background:var(--gray-600); color:var(--white); }
   .service { box-sizing:border-box; padding:20px 24px; background:var(--gray-50); border-left:5px solid var(--denim); font-size:20px; line-height:28px; font-weight:550; }
+  /* Comparison table (slide 34, Figma: Comparison / Header, Comparison / Row): 1696 px wide, a gray-50 heading row, then rows of 72 px under a 1 px gray-200 line; every value in foreground (slides.md, "Tables"). Cells are blocks holding a <p>, so the heading of the recommended option can be gradient text */
+  .cmp { width:1696px; }
+  .cmp-head, .cmp-row { display:flex; }
+  .cmp-head { background:var(--gray-50); }
+  .cmp-row { border-top:1px solid var(--gray-200); }
+  .cmp-head > div, .cmp-row > div { box-sizing:border-box; width:420px; flex:none; padding:20px 24px 20px 0; font-size:24px; line-height:32px; }
+  .cmp-head > div:first-child, .cmp-row > div:first-child { width:436px; padding-left:16px; }
+  .cmp-head > div { font-weight:550; color:var(--foreground-muted); }
+  .cmp-row > div { font-weight:350; color:var(--foreground); }
+  .cmp-row > div.k { font-weight:550; }
+  /* Takeaway (Figma: Takeaway block), under a table: 18 px eyebrow and a 3xl sentence, 8 px apart, 32 / 40 px padding, 16 px corners */
+  .takeaway { flex:1; height:172px; box-sizing:border-box; display:flex; flex-direction:column; gap:8px; padding:32px 40px; border-radius:var(--radius-4); color:var(--white); }
+  /* Screenshot frames (slide 35): a gray-100 rim; the screen inside is the image, or the "[Product screenshot]" placeholder */
+  .shot-frame { position:absolute; box-sizing:border-box; border:solid var(--gray-100); }
+  .shot { width:100%; height:100%; background:var(--gray-100); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .shot img { width:100%; height:100%; object-fit:cover; object-position:left top; }
+  /* Numbered point (slide 35): a pomegranate pill, 52 px wide and as tall as the point, the number in white text-3xl-semibold */
+  .num-pill { width:52px; flex:none; box-sizing:border-box; padding:16px; border-radius:40px; background:var(--pomegranate); color:var(--white); display:flex; align-items:center; justify-content:center; }
   /* ---- end of slide CSS ---- */
 </style>
 </head>
@@ -276,10 +294,10 @@
   <p class="text-4xl" style="color:var(--foreground-muted);">[What we do and how we work, in four lines at most: one or two sentences that set us apart in our field.]</p>
   <p class="text-4xl">[One short line that sums it up.]</p>
   <div class="stack" style="border-bottom:1px solid var(--gray-200);">
-    <div class="row" style="gap:24px; padding:16px 0; border-top:1px solid var(--gray-200);"><p class="text-lg-semibold" style="width:200px; flex:none;">Locations</p><p class="text-lg" style="color:var(--foreground-muted);">[City, city and city]</p></div>
-    <div class="row" style="gap:24px; padding:16px 0; border-top:1px solid var(--gray-200);"><p class="text-lg-semibold" style="width:200px; flex:none;">Founded</p><p class="text-lg" style="color:var(--foreground-muted);">[Year]</p></div>
-    <div class="row" style="gap:24px; padding:16px 0; border-top:1px solid var(--gray-200);"><p class="text-lg-semibold" style="width:200px; flex:none;">Team</p><p class="text-lg" style="color:var(--foreground-muted);">[Size and disciplines]</p></div>
-    <div class="row" style="gap:24px; padding:16px 0; border-top:1px solid var(--gray-200);"><p class="text-lg-semibold" style="width:200px; flex:none;">Website</p><p class="text-lg" style="color:var(--foreground-muted);">[Website]</p></div>
+    <div class="row" style="gap:24px; padding:16px 0; border-top:1px solid var(--gray-200);"><p class="text-lg-semibold" style="width:200px; flex:none;">Locations</p><p class="text-lg">[City, city and city]</p></div>
+    <div class="row" style="gap:24px; padding:16px 0; border-top:1px solid var(--gray-200);"><p class="text-lg-semibold" style="width:200px; flex:none;">Founded</p><p class="text-lg">[Year]</p></div>
+    <div class="row" style="gap:24px; padding:16px 0; border-top:1px solid var(--gray-200);"><p class="text-lg-semibold" style="width:200px; flex:none;">Team</p><p class="text-lg">[Size and disciplines]</p></div>
+    <div class="row" style="gap:24px; padding:16px 0; border-top:1px solid var(--gray-200);"><p class="text-lg-semibold" style="width:200px; flex:none;">Website</p><p class="text-lg">[Website]</p></div>
   </div>
 </div>
 <div class="footer"><img class="footer-logo" src="{{blob:Logos/archielabs-logo-gradient-black.png}}" data-asset="assets/Logos/archielabs-logo-gradient-black.png" alt="Archie Labs"><div class="footer-meta"><span class="footer-section">[Section name]</span><span class="footer-rule"></span><span class="footer-page">00</span></div></div>
@@ -369,6 +387,41 @@
 </div>
 <p class="pin text-base" style="left:112px; top:916px; width:1664px; color:var(--foreground-muted);">Source: [Report, year; website]</p>
 <div class="footer"><img class="footer-logo" src="{{blob:Logos/archielabs-logo-gradient-black.png}}" data-asset="assets/Logos/archielabs-logo-gradient-black.png" alt="Archie Labs"><div class="footer-meta"><span class="footer-section">[Section name]</span><span class="footer-rule"></span><span class="footer-page">00</span></div></div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>Options compared in a table, with what it means (content-comparison-table.png); has the footer</figcaption><div class="frame">
+<section data-ref="content-comparison-table" class="slide">
+<div class="pin stack" style="left:112px; top:96px; width:1644px; gap:24px;"><p class="eyebrow grad-text">[EYEBROW]</p><h2 class="text-7xl-bold">[Title goes here, in one line]</h2></div>
+<div class="pin cmp" style="left:112px; top:296px;">
+    <div class="cmp-head"><div></div><div><p>[Option]</p></div><div><p>[Option]</p></div><div><p class="grad-text">[Our option]</p></div></div>
+    <div class="cmp-row"><div class="k"><p>[Criterion]</p></div><div><p>[Value]</p></div><div><p>[Value]</p></div><div class="k"><p>[Value]</p></div></div>
+    <div class="cmp-row"><div class="k"><p>[Criterion]</p></div><div><p>[Value]</p></div><div><p>[Value]</p></div><div class="k"><p>[Value]</p></div></div>
+    <div class="cmp-row"><div class="k"><p>[Criterion]</p></div><div><p>[Value]</p></div><div><p>[Value]</p></div><div class="k"><p>[Value]</p></div></div>
+    <div class="cmp-row"><div class="k"><p>[Criterion]</p></div><div><p>[Value]</p></div><div><p>[Value]</p></div><div class="k"><p>[Value]</p></div></div>
+</div>
+<div class="pin row" style="left:112px; top:736px; width:1696px; gap:32px;">
+  <div class="takeaway" style="background:var(--denim-700);"><p class="eyebrow-sm" style="color:var(--denim-100);">[WHAT IT MEANS FOR YOU]</p><p class="text-3xl-bold">[The point to remember, in one or two sentences.]</p></div>
+  <div class="takeaway" style="background:var(--gray-700);"><p class="eyebrow-sm">[AN EXAMPLE]</p><p class="text-3xl">[A case that supports it, in one or two sentences.]</p></div>
+</div>
+<div class="footer"><img class="footer-logo" src="{{blob:Logos/archielabs-logo-gradient-black.png}}" data-asset="assets/Logos/archielabs-logo-gradient-black.png" alt="Archie Labs"><div class="footer-meta"><span class="footer-section">[Section name]</span><span class="footer-rule"></span><span class="footer-page">00</span></div></div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>Before and after, two screenshots and three points (content-two-screenshots.png)</figcaption><div class="frame">
+<section data-ref="content-two-screenshots" class="slide">
+<img class="logo pin" style="left:112px; top:88px;" src="{{blob:Logos/archielabs-logo-gradient-black.png}}" data-asset="assets/Logos/archielabs-logo-gradient-black.png" alt="Archie Labs">
+<div class="pin stack" style="left:112px; top:163px; width:1669px; gap:12px;"><p class="eyebrow grad-text">[EYEBROW]</p><h2 class="text-7xl-bold">[Title goes here, in one line]</h2></div>
+<div class="shot-frame" style="left:100.7px; top:324.7px; width:707.6px; height:460.4px; border-width:11.3px; border-radius:21.4px; padding:10px;"><div class="shot"><p class="text-xl" style="color:var(--slate-500);">[Product screenshot]</p></div></div>
+<img class="pin" style="left:816.7px; top:502px; width:111px; height:111px;" src="{{blob:SlideParts/icon-arrow-right-foreground.svg}}" data-asset="assets/SlideParts/icon-arrow-right-foreground.svg" alt="">
+<div class="shot-frame" style="left:936px; top:325.5px; width:871.7px; height:458.9px; border-width:10.5px; border-radius:21.1px;"><div class="shot" style="border-radius:10.5px;"><p class="text-xl" style="color:var(--slate-500);">[Product screenshot]</p></div></div>
+<p class="pin text-xl" style="left:112px; top:797px; width:685px; text-align:center; color:var(--gray);"><b style="font-weight:650;">[Before.]</b> [What the first screen shows]</p>
+<p class="pin text-xl" style="left:1148px; top:797px; width:512px; text-align:center; color:var(--gray);"><b style="font-weight:650;">[After.]</b> [What the second screen shows]</p>
+<div class="pin row" style="left:174px; top:894px; gap:64px;">
+  <div class="row" style="width:487px; gap:16px;"><div class="num-pill"><p class="text-3xl-semibold">1</p></div><div class="stack" style="flex:1; gap:8px;"><p class="text-2xl-bold">[Point]</p><p class="text-2xl" style="color:var(--foreground-prominent);">[One sentence that explains it.]</p></div></div>
+  <div class="row" style="width:479px; gap:16px;"><div class="num-pill"><p class="text-3xl-semibold">2</p></div><div class="stack" style="flex:1; gap:8px;"><p class="text-2xl-bold">[Point]</p><p class="text-2xl" style="color:var(--foreground-prominent);">[One sentence that explains it.]</p></div></div>
+  <div class="row" style="width:475px; gap:16px;"><div class="num-pill"><p class="text-3xl-semibold">3</p></div><div class="stack" style="flex:1; gap:8px;"><p class="text-2xl-bold">[Point]</p><p class="text-2xl" style="color:var(--foreground-prominent);">[One sentence that explains it.]</p></div></div>
+</div>
 </section>
 </div></figure>
 

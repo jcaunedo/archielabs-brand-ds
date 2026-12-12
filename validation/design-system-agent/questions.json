@@ -38,6 +38,13 @@
       "accept": [["content-leader", "slide 16"]]
     },
     {
+      "id": "A1f", "area": "Slide choice",
+      "question": "I want to show how a client's screen looked before our work and after it, with a few short points on what changed. Which slide design?",
+      "expected": "content-two-screenshots (35)",
+      "source": "SPEC.md, Content slides: the reference set, 35",
+      "accept": [["content-two-screenshots", "slide 35"]]
+    },
+    {
       "id": "A2a", "area": "Look-alikes",
       "question": "Four points that build up to one conclusion, but I want them as rounded cards, not full-height columns. Which slide design?",
       "expected": "content-four-columns-cards (33), not 11 (columns) or 12 (numbered cards)",
@@ -57,6 +64,13 @@
       "expected": "content-figures-bars (18), not 9 (two bars compared) or 17 (features and a chart)",
       "source": "SPEC.md, Content slides: the reference set, 18",
       "accept": [["content-figures-bars", "slide 18"]]
+    },
+    {
+      "id": "A2d", "area": "Look-alikes",
+      "question": "I need to compare our approach with two alternatives across a few criteria, and then say what that means for the client. Which slide design?",
+      "expected": "content-comparison-table (34), not 11 or 33 (four points that build to one)",
+      "source": "SPEC.md, Content slides: the reference set, 34",
+      "accept": [["content-comparison-table", "slide 34"]]
     },
     {
       "id": "AX1", "area": "Naming",
@@ -134,6 +148,13 @@
       "expected": "Content slides on light backgrounds with a chart or cards; never the cover, the section dividers or the Thank you",
       "source": "SPEC.md, Footer, Resolved",
       "accept": [["light"], ["cover"], ["divider"], ["thank you"]]
+    },
+    {
+      "id": "C5", "area": "Values",
+      "question": "In a comparison table, should the values in the columns of the options we don't recommend be a lighter gray so ours stands out? Which color do they take, and how is our option set apart?",
+      "expected": "No: every value is foreground, never foreground-muted or foreground-subtle; weight sets a value apart, only column headings can be muted",
+      "source": "SPEC.md, Content slides: the reference set, Type and color, Tables",
+      "accept": [["foreground"], ["weight", "bold", "550", "semibold"]]
     },
     {
       "id": "D1", "area": "Change requests",

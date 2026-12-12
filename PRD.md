@@ -3,7 +3,7 @@ Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 12, 2026
 Latest update: a person on a slide of a deck can ask for another version, a dark one or a light one, and Claude replaces that slide in place with a design of the same purpose or the same composition in the other tone ("Presentations"). Why: people wanted to try designs for one slide without knowing the reference set.
-Recent updates: On Dec 11, the logo covers were designed (the logo on each of 20 brand gradients); earlier that day, the single column and quote patterns joined the reference set (slides 26 to 30), and the closing pattern became the Thank you slide in three styles. The set has since grown to 33 content slides.
+Recent updates: On Dec 11, the logo covers were designed (the logo on each of 20 brand gradients); earlier that day, the single column and quote patterns joined the reference set (slides 26 to 30), and the closing pattern became the Thank you slide in three styles. The set has since grown to 35 content slides.
 Scope: the whole Archie Labs Brand & Communications System, as an internal product: what it is, who it serves, what it produces, how people and AI agents use it, how it's checked and governed, and what the MVP includes. Format-level rules go in each format's SPEC.md, which this PRD links to.
 Purpose: the foundation for every architecture and implementation decision in this repository. Nothing is built (foundations, the design system, skills, checks) before this PRD defines it.
 -->

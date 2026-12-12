@@ -1,0 +1,101 @@
+{
+  "source": "Lucide (lucide.dev/icons), from the lucide-static package, version 1.91.0",
+  "files": "assets/icons/lucide/",
+  "groups": [
+    {
+      "name": "People and organizations",
+      "icons": [
+        "users",
+        "user",
+        "square-user-round",
+        "handshake",
+        "building-2",
+        "landmark",
+        "briefcase",
+        "graduation-cap",
+        "earth"
+      ]
+    },
+    {
+      "name": "Data, technology and AI",
+      "icons": [
+        "database",
+        "server",
+        "cloud",
+        "cpu",
+        "code",
+        "bot",
+        "brain",
+        "sparkles",
+        "layers",
+        "workflow",
+        "network",
+        "app-window",
+        "layout-dashboard",
+        "smartphone"
+      ]
+    },
+    {
+      "name": "Security and trust",
+      "icons": [
+        "shield-check",
+        "lock",
+        "key-round",
+        "scale",
+        "badge-check",
+        "file-check",
+        "clipboard-check"
+      ]
+    },
+    {
+      "name": "Documents and knowledge",
+      "icons": [
+        "file-text",
+        "book-open-text",
+        "lightbulb",
+        "search",
+        "presentation",
+        "message-square",
+        "mail"
+      ]
+    },
+    {
+      "name": "Money and results",
+      "icons": [
+        "chart-line",
+        "chart-column",
+        "chart-pie",
+        "trending-up",
+        "circle-dollar-sign",
+        "wallet",
+        "target",
+        "heart-pulse"
+      ]
+    },
+    {
+      "name": "Time and process",
+      "icons": [
+        "calendar",
+        "clock",
+        "rocket",
+        "flag",
+        "route",
+        "refresh-cw",
+        "list-checks",
+        "settings",
+        "wrench",
+        "puzzle",
+        "zap"
+      ]
+    },
+    {
+      "name": "Arrows and marks",
+      "icons": [
+        "arrow-right",
+        "arrow-up-right",
+        "check",
+        "circle-check"
+      ]
+    }
+  ]
+}

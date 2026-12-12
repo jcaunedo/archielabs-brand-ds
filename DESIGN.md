@@ -148,6 +148,14 @@ This file has two jobs:
 
 **Check:** `grep -rn '<span class="li-dot"' design-system` finds nothing. In `partials/content-parts.css`, `.li` is `display:flex` with `gap:12px`, and `.li-dot` is `flex:none` with a `margin-top`, not `position:absolute`. A rendered preview shows the dot's center 15.7 px below the top of a 28 px line, as in Figma's `List item`.
 
+### Slide icons carry their color as a hex stroke
+
+**Rule:** an icon on a slide is Lucide's `<svg>` from the design system's `Icons` component, copied as it is, with `currentColor` replaced by the color token's hex value (`stroke="#1866F7"` for `denim`). Its `stroke-width` stays 2. Never `currentColor`, `var(--…)` or a CSS `color` on the icon, and never Slides' own `<x-icon>`.
+
+**Why:** Claude Slides draws an inline `<svg>` as an image, so CSS doesn't reach inside it: an icon left with `currentColor` or a `var()` renders black. Swapping the hex back to a token "to keep one source" brings that back. The stroke width is Lucide's, on its 24 px grid, and scales with the icon as Figma draws it.
+
+**Check:** `scripts/design_system.py build` writes each icon from `assets/icons/lucide/` into `components/Icons/README.md` with `stroke="currentColor"`; that's the copy source, and only the component's preview lets `currentColor` take the CSS color. In a deck's slides, `grep -n 'currentColor\|<x-icon' project/slides/*.html` finds nothing.
+
 ### The roadmap's period lines are separate elements
 
 **Rule:** on slide 19 (`content-roadmap`), each dashed period line is its own element: in the design system's preview a 1 px wide `.pin` box with `border-left:1px dashed rgba(255,255,255,.3)` (the last one 2 px), and in a deck a box like it or an `x-connector`. Never one `<svg class="chart">` drawing all five lines over the whole slide.

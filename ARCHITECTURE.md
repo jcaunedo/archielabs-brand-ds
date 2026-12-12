@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 12, 2026
-Latest update: `validation/design-system-agent/` and `scripts/agent_check.py` add the design system agent check: a fresh agent that reads only the published design system answers a deck author's questions, graded against SPEC.md. It shows what claude.ai's Slides agent can find before a deck is built. Why: a deck's agent said a slide the design system had didn't exist; the check makes what an agent finds testable after each publish.
-Recent updates: On Dec 11, `assets/logo-covers/` came to hold the 20 logo covers from Figma's Logo Covers page, published as the design system's LogoCovers group. On Dec 10, `documents/` and `explorations/` became local only (ignored by Git), and "The design system is built from the repository" described `design-system/` and how the build assembles the design system.
+Latest update: `assets/icons/lucide/` holds the 60 Lucide icons the design system carries, listed in `design-system/icons.json`; the build writes them into the `Icons` component. `deliverables/presentations/recipes/` exists, with the pitch deck's recipe as a draft outline.
+Recent updates: Earlier on Dec 12, `validation/design-system-agent/` and `scripts/agent_check.py` added the design system agent check: a fresh agent that reads only the published design system answers a deck author's questions, graded against SPEC.md. On Dec 11, `assets/logo-covers/` came to hold the 20 logo covers from Figma's Logo Covers page, published as the design system's LogoCovers group.
 Scope: how this repository is organized and how its parts (foundations, guidelines, deliverable modules, the design system, skills, validation, distribution) work together.
 Purpose: let anyone, person or agent, find where a thing lives and what it depends on, and add a format or content type without restructuring the repository.
 -->
@@ -33,11 +33,12 @@ archielabs-brand-ds/
 ├── foundations/         Brand values, machine-readable, from Figma
 │   ├── README.md            The brand book the design system opens with
 │   └── tokens.json          Colors, type, spacing, radius, shadows, gradients (format: PRD.md, "Design requirements")
-├── assets/              Logo and image files, from Figma. Planned: icons, fonts
+├── assets/              Logo and image files, from Figma, and the icons. Planned: fonts
+│   ├── icons/lucide/        The 60 Lucide icons the design system carries, Lucide's own SVG files unchanged, with its license
 │   ├── logo-covers/         The logo centered on each brand gradient, one image per gradient (PNG)
 │   ├── slide-parts/         Pieces Claude Slides can't draw: the outlined divider numbers (SVG)
 │   └── slide-references/    Images of the designed covers, dividers and content slides (PNG)
-├── design-system/       The design system's own files: components, asset group READMEs, the asset index (assets.json)
+├── design-system/       The design system's own files: components, asset group READMEs, the asset index (assets.json), the icon list (icons.json)
 │   └── partials/            CSS shared by several component previews, written into each at build
 ├── guidelines/          planned: written rules that need judgment
 │   ├── visual-identity.md, composition.md, imagery.md
@@ -46,7 +47,7 @@ archielabs-brand-ds/
 ├── deliverables/        One module per format
 │   ├── presentations/
 │   │   ├── SPEC.md          Format rules and slide patterns, for Claude Slides (footer, lists, cover, divider, reference set)
-│   │   ├── recipes/         planned: one per content type: pitch deck, capabilities deck…
+│   │   ├── recipes/         One per content type: pitch-deck.md (draft); capabilities deck… planned
 │   │   └── examples/        planned: reference decks: link and PDF export
 │   ├── documents/       planned: the same for Claude Docs
 │   └── pdf/
@@ -101,7 +102,7 @@ A brand change follows the same path: the token changes in `foundations/`, the d
 
 **From Figma.** The maintainer designs the brand in Figma ([CLAUDE.md](CLAUDE.md), "Project"). Its variables and assets are read with the Figma tools and written into `foundations/` and `assets/`. Slide frames in Figma are 1920 × 1080, Claude Slides' own canvas, so values carry over without conversion. A fill that CSS can't express, such as the shader behind the mesh gradients, comes over as an image: a 1920 × 1080 PNG in `assets/`, named after its style (`archielabs-gradient-mesh-1.png`). It's rendered from a screenshot of a rectangle that has the style, because Figma's asset export returns a blank image for a shader fill. A logo comes over as an SVG and a PNG at its designed size, on a transparent background, named after its component ([CONVENTIONS.md](CONVENTIONS.md), "Files and folders"). The PNG is a screenshot of the component on its own. The SVG is the Figma tools' asset export, which adds the page's background as a rectangle; that rectangle is removed. A logo filled with an angular gradient, like the two gradient logos and the mark, is PNG only: SVG has no angular gradient, and the export writes it as a CSS fill that only browsers draw.
 
-**The design system is built from the repository.** Everything the Archie Labs Design System holds has its source here, so it can be rebuilt with no access to Figma. `scripts/design_system.py build` assembles the artifact's `project/` folder in `output/design-system/`: its `README.md` from `foundations/README.md`; `tokens.json` from `foundations/tokens.json`; `slides.md` from the presentation SPEC.md (with the intro in `design-system/slides-intro.md`, links to repository files made plain text, links to Figma kept); and the components and asset group READMEs from `design-system/`. The pictures are `assets/` (logos and mesh images), `assets/slide-parts/` (the outlined divider numbers, SVG, which Claude Slides can't draw as text) and `assets/slide-references/` (1920 × 1080 PNGs of the designed covers, dividers and content slides, with generic text in place of any client's). `design-system/assets.json` lists each picture's group, order, source and upload; a picture whose file changed since its upload is listed to upload again. Component previews name pictures as `{{blob:<Group>/<file>}}`, which the build replaces with the upload's address. Claude Code then publishes the folder with the claude.ai artifact tools ("Distribution").
+**The design system is built from the repository.** Everything the Archie Labs Design System holds has its source here, so it can be rebuilt with no access to Figma. `scripts/design_system.py build` assembles the artifact's `project/` folder in `output/design-system/`: its `README.md` from `foundations/README.md`; `tokens.json` from `foundations/tokens.json`; `slides.md` from the presentation SPEC.md (with the intro in `design-system/slides-intro.md`, links to repository files made plain text, links to Figma kept); and the components and asset group READMEs from `design-system/`, with the `Icons` component's list and preview written in from `design-system/icons.json` and the SVG files in `assets/icons/lucide/` (each icon's markup on one line, without Lucide's license comment and class). The pictures are `assets/` (logos and mesh images), `assets/slide-parts/` (the outlined divider numbers, SVG, which Claude Slides can't draw as text) and `assets/slide-references/` (1920 × 1080 PNGs of the designed covers, dividers and content slides, with generic text in place of any client's). `design-system/assets.json` lists each picture's group, order, source and upload; a picture whose file changed since its upload is listed to upload again. Component previews name pictures as `{{blob:<Group>/<file>}}`, which the build replaces with the upload's address. Claude Code then publishes the folder with the claude.ai artifact tools ("Distribution").
 
 What's in Figma is approved by default ([PRD.md](PRD.md), "Governance and ownership"), so a sync brings it over as it is: `foundations/tokens.json` from the variables and styles, checked against them, and the files in `assets/` from the components and styles.
 

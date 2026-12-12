@@ -31,7 +31,8 @@ Read these before working on the area they cover. Each one has one job; don't du
 - **[CHANGELOG.md](CHANGELOG.md):** what changed in each version.
 - **[foundations/](foundations/):** the brand values: `tokens.json`, in the shape the Design System reads, and the README the design system opens with. Synced from Figma ([DESIGN.md](DESIGN.md), "The token file keeps the design system's shape and Figma's aliases").
 - **`guidelines/`, `deliverables/<format>/SPEC.md`:** the rules that need judgment, and each format's rules. Only [deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md) exists so far, with the slide footer.
-- **[assets/](assets/):** the logo and image files, exported from Figma, with the logo covers (`logo-covers/`), the divider numbers (`slide-parts/`) and images of the designed slides (`slide-references/`).
+- **`deliverables/<format>/recipes/`:** one recipe per content type: its purpose, inputs, sections in order and the slides each uses. Only the pitch deck's exists, as a draft ([deliverables/presentations/recipes/pitch-deck.md](deliverables/presentations/recipes/pitch-deck.md)).
+- **[assets/](assets/):** the logo and image files, exported from Figma, the Lucide icons the design system carries (`icons/lucide/`, listed in `design-system/icons.json`), with the logo covers (`logo-covers/`), the divider numbers (`slide-parts/`) and images of the designed slides (`slide-references/`).
 - **[design-system/](design-system/):** the design system's own files (components, the CSS several previews share in `partials/`, asset group READMEs, `assets.json`, the asset index). With `foundations/`, `assets/` and SPEC.md, the design system's whole source ([ARCHITECTURE.md](ARCHITECTURE.md), "The design system is built from the repository").
 - **`documents/`:** project documents for people (the project brief), local only (ignored by Git). **`explorations/index.md`:** the index of explorations, local only (ignored by Git).
 

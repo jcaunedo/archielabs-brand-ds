@@ -11,7 +11,9 @@ Usage:
   python3 scripts/design_system.py build
       Writes output/design-system/project/ (README, tokens, slides.md,
       components, with the shared CSS of design-system/partials/ put in
-      place of each /* {{include:<file>}} */, asset group READMEs),
+      place of each /* {{include:<file>}} */ and the Lucide icons of
+      design-system/icons.json in place of <!-- {{icons:markup|grid}} -->,
+      asset group READMEs),
       files.json (what to publish) and
       to-upload.json (pictures that are new or changed since their upload).
   python3 scripts/design_system.py record GROUP/NAME BLOB_ID
@@ -75,6 +77,36 @@ def find_file(data, key):
     sys.exit(f"Not in design-system/assets.json: {key}")
 
 
+ICONS_JSON = SRC / "icons.json"
+ICONS_RE = re.compile(r"<!-- \{\{icons:(markup|grid)\}\} -->")
+
+
+def icon_svg(name):
+    """A Lucide icon's markup on one line: Lucide's own file, without its license comment and class."""
+    text = (ROOT / "assets" / "icons" / "lucide" / f"{name}.svg").read_text()
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = re.sub(r'\s*class="[^"]*"', "", text)
+    text = re.sub(r">\s+<", "><", re.sub(r"\s+", " ", text)).strip()
+    return re.sub(r"\s+(/?>)", r"\1", text)
+
+
+def icons(kind):
+    """The Icons component's list (markup by name, for its README) or grid (its preview), from icons.json."""
+    data = json.loads(ICONS_JSON.read_text())
+    out = []
+    for g in data["groups"]:
+        if kind == "markup":
+            out.append(f"### {g['name']}\n")
+            out += [f"- `{n}`: `{icon_svg(n)}`" for n in g["icons"]]
+            out.append("")
+        else:
+            figs = "".join(f"<figure>{icon_svg(n)}<figcaption>{n}</figcaption></figure>" for n in g["icons"])
+            out.append(f"<section>\n<h3>{g['name']}</h3>\n<div class=\"grid\">{figs}</div>\n</section>")
+    if kind == "markup":
+        out.append(f"Source: {data['source']}. ISC License, Copyright (c) Lucide Icons and Contributors.")
+    return "\n".join(out).rstrip("\n")
+
+
 def slides_md():
     """The slide rules: the intro, the spec's list of Figma pages, then the spec's body.
 
@@ -111,7 +143,7 @@ def build(_args):
     for path in sorted((SRC / "components").rglob("*")):
         if not path.is_file():
             continue
-        text = path.read_text()
+        text = ICONS_RE.sub(lambda m: icons(m.group(1)), path.read_text())
         if path.suffix == ".html":
             text = INCLUDE_RE.sub(lambda m: include(m.group(1), path), text)
             def resolve(m):

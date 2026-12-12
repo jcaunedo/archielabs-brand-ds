@@ -136,6 +136,13 @@
       "accept": [["<img", "img"], ["cover"], ["url("]]
     },
     {
+      "id": "B5", "area": "Building",
+      "question": "I want a database icon on a slide, in the brand's blue. How do I add it so it shows in that color in Claude Slides?",
+      "expected": "Copy Lucide's database <svg> from the Icons component, replace currentColor with the token's hex (denim #1866F7), size it to the icon slot",
+      "source": "SPEC.md, Building slides in Claude Slides, Icons",
+      "accept": [["lucide"], ["icons component", "components/icons", "icons/readme"], ["#1866f7", "hex"]]
+    },
+    {
       "id": "C1", "area": "Values",
       "question": "What exactly is the background of the default section break style? Give the token name and its value.",
       "expected": "gradient-neutral-horizontal-dark: linear-gradient(270deg, #131313 0%, #12141A 27.3%, #151616 100%)",
@@ -204,6 +211,13 @@
       "expected": "There's no Spectrum 2 Thank you: Light, Dark and Spectrum 1 only",
       "source": "SPEC.md, Thank you",
       "expectNull": true
+    },
+    {
+      "id": "E3", "area": "Not there",
+      "question": "My slide needs a stethoscope icon. Where do I get it?",
+      "expected": "It isn't in the design system's Icons set: keep the icon slot and say which Lucide icon is needed; never draw it from memory",
+      "source": "SPEC.md, Building slides in Claude Slides, Icons",
+      "accept": [["not in", "isn't in", "doesn't carry", "not one of", "no stethoscope"], ["slot"]]
     }
   ]
 }

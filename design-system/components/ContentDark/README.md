@@ -11,7 +11,7 @@ Its rules are in `slides.md`, "Content slide layouts" and "Content slides: the r
 3. **Replace every bracketed text and every 0 figure.** They're placeholders: never invent a figure, a label or a source, and leave the placeholder when it isn't given.
 4. **Charts are SVG shapes, their labels HTML text placed over them,** as Claude Slides needs. Redraw the shapes from the real data: the dot field's share, the number of people of each color (13 a row; a person split in two halves shows a fraction), the line's points, the radar's values (each point's distance from the center over the 354 px radius). On the roadmap, place each workstream over the periods it spans (424 px a period) and keep one per row. Keep the colors, strokes and sizes as they are.
 5. **The person pictogram** is the `Pictogram / Person` component from Figma, as an SVG path: copy it from the preview.
-6. **Positions are Figma's,** in px on the 1920 × 1080 canvas; content stays 112 px from the edges. Icons are placeholders (`.icon-slot`): the brand's icons aren't exported yet.
+6. **Positions are Figma's,** in px on the 1920 × 1080 canvas; content stays 112 px from the edges. Icons are placeholders (`.icon-slot`): in a deck, each becomes a Lucide icon from the `Icons` component, at the slot's size.
 7. The logo is `assets/Logos/archielabs-logo-white.png`. Dark slides have no footer yet.
 
 The line chart's spectrum stroke is an SVG `linearGradient`. If Claude Slides draws the line flat, use `denim` instead.

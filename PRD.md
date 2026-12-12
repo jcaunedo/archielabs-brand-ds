@@ -2,8 +2,8 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 12, 2026
-Latest update: a person on a slide of a deck can ask for another version, a dark one or a light one, and Claude replaces that slide in place with a design of the same purpose or the same composition in the other tone ("Presentations"). Why: people wanted to try designs for one slide without knowing the reference set.
-Recent updates: On Dec 11, the logo covers were designed (the logo on each of 20 brand gradients); earlier that day, the single column and quote patterns joined the reference set (slides 26 to 30), and the closing pattern became the Thank you slide in three styles. The set has since grown to 37 content slides.
+Latest update: the icon set is Lucide, and the design system carries 60 of its icons ("Brand inputs needed"); the pitch deck's recipe is drafted as an outline, to be approved ("Content types"). Why: icons were the most visible gap in generated decks, and without a recipe Claude invents a deck's structure each time.
+Recent updates: Earlier on Dec 12, a person on a slide of a deck came to be able to ask for another version, a dark one or a light one, and Claude replaces that slide in place ("Presentations"). On Dec 11, the logo covers were designed, and the single column, quote and closing patterns joined the reference set. The set has since grown to 37 content slides.
 Scope: the whole Archie Labs Brand & Communications System, as an internal product: what it is, who it serves, what it produces, how people and AI agents use it, how it's checked and governed, and what the MVP includes. Format-level rules go in each format's SPEC.md, which this PRD links to.
 Purpose: the foundation for every architecture and implementation decision in this repository. Nothing is built (foundations, the design system, skills, checks) before this PRD defines it.
 -->
@@ -119,6 +119,8 @@ What a deliverable is about. Each gets a recipe: its purpose, audience, required
 ⚠️ **Assumption:** a pitch deck is made for one client opportunity, and a capabilities deck is general, for any audience. That's what tells the two apart. Also in Open questions.
 
 The MVP's examples are a pitch deck and a client proposal ("MVP scope"). Recipes for all five follow right after the MVP, starting with those two.
+
+⚠️ **Pending:** the pitch deck's recipe is drafted as an outline, its sections and slides proposed, to be approved: [deliverables/presentations/recipes/pitch-deck.md](deliverables/presentations/recipes/pitch-deck.md). It lists the slides it needs that the reference set doesn't have yet (process, case study, next steps, executive summary, team).
 
 Later candidates, each added when the need shows: statements of work, discovery and findings reports, status reports, workshop decks, case studies, executive summaries, one-pagers, investor presentations, white papers, business reports, internal communications, marketing collateral, business stationery, branded spreadsheets.
 
@@ -308,6 +310,8 @@ Below, what's marked ✅ is designed. Anything else, and what a ⚠️ names, is
   ✅ **Resolved:** the typeface is Geist. In Figma, the 60 text styles (12 sizes, each in 5 weights) take their font, weight, size, line height and paragraph gap from the type variables, and the Typography page shows each one with its specs. ⚠️ Still to confirm: Geist's license for each use, and the closest font Claude Docs offers. The weights between the standard ones (350, 450, 550, 650) need Geist loaded as a variable font. ⚠️ `paragraph-gap/5xl` is 24 px, between 36 (`4xl`) and 64 (`6xl`): to confirm.
 - **Imagery and illustration:** style, sources and licensing.
 - **Icons and graphic elements:** the icon set and any brand shapes or patterns.
+
+  ✅ **Resolved:** the icon set is Lucide ([lucide.dev/icons](https://lucide.dev/icons/)), as the Figma references already use; how a slide writes one is in [deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Building slides in Claude Slides". ✅ **Resolved:** the design system carries 60 of them, as its `Icons` component; the list is `design-system/icons.json`.
 
   ✅ **Resolved:** three mesh gradient images, `archielabs-gradient-mesh-1.png` to `-3.png` in `assets/`, each 1920 × 1080. The other 23 gradients are tokens, from Figma's paint styles. ⚠️ The six `gradient/neutral/*` styles use colors outside the palette (#E2E2E2, #111B28, #131313 and others), not linked to the color variables as the other gradients are. ⚠️ Still to define: the icon set, and any other shapes or patterns.
 - **Voice and tone:** how Archie Labs sounds, by audience.

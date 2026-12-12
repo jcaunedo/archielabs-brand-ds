@@ -7,20 +7,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
 <style>
   html, body { margin:0; height:100%; }
-  body { background:var(--background); color:var(--foreground); font-family:var(--font-headline); overflow:hidden; }
+  body { background:var(--background); color:var(--foreground); font-family:Geist, sans-serif; overflow:hidden; }
   .cover { position:relative; height:288px; overflow:hidden; }
-  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
-  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  /* the composition: the right half of the 960 layout, clear of the logo */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden;
+         background:linear-gradient(to bottom right, #0083D5 3.5%, #0742AC 30%, #9200BA 66.2%, #CD0004 99.5%); }
   .art svg { display:block; width:480px; height:288px; }
-  .cerulean { fill:var(--cerulean); }
-  .denim { fill:var(--denim); }
-  .amethyst { fill:var(--amethyst); }
-  .pomegranate { fill:var(--pomegranate); }
-  /* an 8px disc: rx = half its side = radius-1 */
-  .dot { fill:var(--denim); rx:var(--radius-1); }
+  .dot { fill:var(--white); fill-opacity:.6; }
   .words { position:absolute; left:var(--space-12); bottom:var(--space-6); max-width:440px; }
-  .name { margin:0; font-size:112px; line-height:.95; font-weight:var(--weight-bold); letter-spacing:-.03em; color:var(--foreground); }
-  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--foreground-muted); }
+  /* the logo PNG holds the whole logo, the "Labs" badge included (DESIGN.md, "Every logo is placed by the PNG") */
+  .logo { display:block; width:400px; height:50px; object-fit:contain; object-position:left center; }
+  .tag { margin:var(--space-4) 0 0 2px; font-size:14px; line-height:20px; color:var(--foreground-muted); }
 </style>
 </head>
 <body>
@@ -28,32 +25,31 @@
 <div class="art" aria-hidden="true">
 <svg viewBox="0 0 480 288" width="480" height="288">
 <!--
-  blocks      cerulean 96 wide, denim 192 (the brand: the largest), amethyst 96, pomegranate 48, each rising from the bottom edge; about 30% of 960×288
-  arrangement four slabs side by side in the mark's gradient order (cerulean, denim, amethyst, pomegranate), tops at 96, 0, 96 and 192
-  pattern     each slab's top corner is a quarter circle as wide as the slab (radius-full), from the mark's angular sweep; a 4×3 dot grid in denim on the ground above cerulean, the grid builds are drawn on
-  scales      widths and tops in space-12 (48px) multiples; dot pitch space-8 (32px); dots 8px with rx radius-1 (4px)
+  blocks      one 480 x 288 field in gradient-spectrum-to-bottom-right (cerulean, denim, amethyst, pomegranate), the Spectrum 1 cover's ground, run corner to corner as Figma draws it
+  arrangement the field fills the right half and bleeds off the top, right and bottom edges; the logo sits on the white ground on the left
+  pattern     a 5 x 3 grid of white dots at 60%, the dot motif of the reference slides (dot circle, line chart halo), top right of the field
+  scales      dot pitch space-8 (32px), inset space-8; dots 8px, rx radius-1 (4px)
 -->
-<rect class="dot" x="12" y="12" width="8" height="8" rx="4"/>
-<rect class="dot" x="44" y="12" width="8" height="8" rx="4"/>
-<rect class="dot" x="76" y="12" width="8" height="8" rx="4"/>
-<rect class="dot" x="108" y="12" width="8" height="8" rx="4"/>
-<rect class="dot" x="12" y="44" width="8" height="8" rx="4"/>
-<rect class="dot" x="44" y="44" width="8" height="8" rx="4"/>
-<rect class="dot" x="76" y="44" width="8" height="8" rx="4"/>
-<rect class="dot" x="108" y="44" width="8" height="8" rx="4"/>
-<rect class="dot" x="12" y="76" width="8" height="8" rx="4"/>
-<rect class="dot" x="44" y="76" width="8" height="8" rx="4"/>
-<rect class="dot" x="76" y="76" width="8" height="8" rx="4"/>
-<rect class="dot" x="108" y="76" width="8" height="8" rx="4"/>
-<path class="cerulean" d="M48 288V96A96 96 0 0 1 144 192V288Z"/>
-<path class="denim" d="M144 288V0A192 192 0 0 1 336 192V288Z"/>
-<path class="amethyst" d="M336 288V96A96 96 0 0 1 432 192V288Z"/>
-<path class="pomegranate" d="M432 288V192A48 48 0 0 1 480 240V288Z"/>
+<rect class="dot" x="312" y="32" width="8" height="8" rx="4"/>
+<rect class="dot" x="344" y="32" width="8" height="8" rx="4"/>
+<rect class="dot" x="376" y="32" width="8" height="8" rx="4"/>
+<rect class="dot" x="408" y="32" width="8" height="8" rx="4"/>
+<rect class="dot" x="440" y="32" width="8" height="8" rx="4"/>
+<rect class="dot" x="312" y="64" width="8" height="8" rx="4"/>
+<rect class="dot" x="344" y="64" width="8" height="8" rx="4"/>
+<rect class="dot" x="376" y="64" width="8" height="8" rx="4"/>
+<rect class="dot" x="408" y="64" width="8" height="8" rx="4"/>
+<rect class="dot" x="440" y="64" width="8" height="8" rx="4"/>
+<rect class="dot" x="312" y="96" width="8" height="8" rx="4"/>
+<rect class="dot" x="344" y="96" width="8" height="8" rx="4"/>
+<rect class="dot" x="376" y="96" width="8" height="8" rx="4"/>
+<rect class="dot" x="408" y="96" width="8" height="8" rx="4"/>
+<rect class="dot" x="440" y="96" width="8" height="8" rx="4"/>
 </svg>
 </div>
 <div class="words">
-<h1 class="name">Archie<br>Labs</h1>
-<p class="tag">Brand foundations, synced from Figma</p>
+<img class="logo" src="{{blob:Logos/archielabs-logo-gradient-black.png}}" data-asset="assets/Logos/archielabs-logo-gradient-black.png" alt="Archie Labs">
+<p class="tag">Brand foundations and slides, synced from Figma</p>
 </div>
 </div>
 </body>

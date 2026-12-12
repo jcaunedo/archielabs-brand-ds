@@ -42,6 +42,7 @@ Meaningful changes to the Archie Labs Brand & Communications System: brand stand
 
 ### Changed
 
+- The design system is named "Archie Labs Design System" (no longer "(test)"), and its cover shows the gradient logo beside a `gradient-spectrum-to-bottom-right` field with a white dot grid, in place of the brand name in type and four colored slabs.
 - Slide 7 (line chart) follows Figma: a `denim-950` to `denim-900` gradient, an eyebrow with no rule, hollow points, a `cerulean` start point and a new axis (bold months in `gray-200`, centered on their ticks). `content-line-chart.png` re-exported.
 - Reference slide 16, `content-leader.png`, follows Figma: the leader's side panel is light, `gray-50` instead of `gray-900`, with the photo on white, the name in `foreground`, the role in `foreground-muted`, the career in `foreground` and `gray-300` lines between its steps; its image and its HTML in `ContentSplit` are updated.
 - Reference slide 9, `content-bar-comparison.png`, follows Figma: its panel is `denim-950` instead of `gray-900`; its image and its HTML in `ContentSplit` are updated.

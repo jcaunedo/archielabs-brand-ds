@@ -1,9 +1,9 @@
 <!--
 Created: Nov 09, 2026
 Created by: Julio Caunedo
-Last updated: Dec 10, 2026
-Latest update: "Files and folders" names the slide parts and references without the `archielabs-` prefix. "Figma sources" is added: a rule designed in Figma links to its page and node. Earlier the same day, "Token names" came to turn spaces into `-` as well as `/`, for Figma names like `gradient/neutral/dark top-bottom`.
-Recent updates: Dec 02: no approval step, so brand standards change without approval and "approved examples" are now examples. Earlier that day, "Token names" came to say how a Figma name becomes a token name, and "Units" and "Formats" came to follow the Archie Labs Design System: lengths in pixels, tokens as `{name, value, usage}` entries.
+Last updated: Dec 12, 2026
+Latest update: "Maintenance" adds a step: after a publish that adds or changes a slide, a SPEC.md rule or a token, run the design system agent check, and update its questions when the change touches what they cover.
+Recent updates: On Dec 10, "Files and folders" came to name the slide parts and references without the `archielabs-` prefix, and "Figma sources" was added: a rule designed in Figma links to its page and node. On Dec 02, with no approval step, brand standards came to change without approval.
 Scope: how this repository's work is named, organized, measured, branched, committed, versioned and traced, and how its specs are written.
 Purpose: keep the team's workflow and writing rules in the repository, so they're the same for every person, machine and AI agent.
 -->
@@ -90,6 +90,7 @@ Below 1.0.0, any change may still break. 1.0.0 is the first release with the fou
 
 - **Brand standards change in Figma** and are synced here, recorded in [CHANGELOG.md](CHANGELOG.md). They need no approval ([PRD.md](PRD.md), "Governance and ownership").
 - **After a foundations change,** republish the Archie Labs Design System, run the checks on the examples, and rebuild the packages.
+- **After a publish that adds or changes a slide, a SPEC.md rule or a token,** run the design system agent check ([validation/design-system-agent/README.md](validation/design-system-agent/README.md)), and update its questions when the change touches what they cover.
 - **A decision someone might reopen** gets an entry in [DECISIONS.md](DECISIONS.md).
 
 ## Spec writing

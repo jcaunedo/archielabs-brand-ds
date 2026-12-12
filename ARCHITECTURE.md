@@ -1,9 +1,9 @@
 <!--
 Created: Dec 02, 2026
 Created by: Julio Caunedo
-Last updated: Dec 11, 2026
-Latest update: `assets/logo-covers/` holds the 20 logo covers from Figma's Logo Covers page, published as the design system's LogoCovers group.
-Recent updates: On Dec 10, `documents/` and `explorations/` became local only (ignored by Git), and "The design system is built from the repository" described `design-system/`, `assets/slide-parts/`, `assets/slide-references/` and `scripts/design_system.py`, so the design system can be rebuilt with no connection to Figma. Earlier that day, the divider numbers and slide images went from Figma straight to the design system, and `deliverables/presentations/SPEC.md` was created.
+Last updated: Dec 12, 2026
+Latest update: `validation/design-system-agent/` and `scripts/agent_check.py` add the design system agent check: a fresh agent that reads only the published design system answers a deck author's questions, graded against SPEC.md. It shows what claude.ai's Slides agent can find before a deck is built. Why: a deck's agent said a slide the design system had didn't exist; the check makes what an agent finds testable after each publish.
+Recent updates: On Dec 11, `assets/logo-covers/` came to hold the 20 logo covers from Figma's Logo Covers page, published as the design system's LogoCovers group. On Dec 10, `documents/` and `explorations/` became local only (ignored by Git), and "The design system is built from the repository" described `design-system/` and how the build assembles the design system.
 Scope: how this repository is organized and how its parts (foundations, guidelines, deliverable modules, the design system, skills, validation, distribution) work together.
 Purpose: let anyone, person or agent, find where a thing lives and what it depends on, and add a format or content type without restructuring the repository.
 -->
@@ -52,8 +52,9 @@ archielabs-brand-ds/
 │   └── pdf/
 │       └── SPEC.md          planned: export rules
 ├── skills/              planned: create-presentation, create-document, brand-review
-├── validation/          planned: automated checks
-├── scripts/             design_system.py builds the design system. Planned: packaging skills
+├── validation/          Automated checks. Planned: checks on decks and docs
+│   └── design-system-agent/ Questions a deck author asks, to test what an agent finds in the published design system
+├── scripts/             design_system.py builds the design system; agent_check.py runs the agent check. Planned: packaging skills
 └── output/              Exports made while maintaining the system. Ignored by Git
 ```
 
@@ -105,6 +106,8 @@ A brand change follows the same path: the token changes in `foundations/`, the d
 What's in Figma is approved by default ([PRD.md](PRD.md), "Governance and ownership"), so a sync brings it over as it is: `foundations/tokens.json` from the variables and styles, checked against them, and the files in `assets/` from the components and styles.
 
 **Validation.** Automated checks read what a deck or doc is made of: a slide's colors, fonts and sizes against the tokens, slide size, required sections from the recipe, text below the size floor, the brand's name. AI review covers what code can't judge, from the rendered slides or pages.
+
+**The design system agent check.** Before a deck exists, a second check tests the design system itself: a fresh agent that reads only the files the design system publishes answers about 20 questions a deck author asks (which slide, how to build it in Claude Slides, which token, what "another version" does, what isn't designed), and `scripts/agent_check.py` grades the answers against SPEC.md. Its questions are committed in `validation/design-system-agent/`, with the README that says how to run and keep them; its working files stay outside the repository, and its reports are private. It tests what an agent can find, not how a deck renders.
 
 **Environment.** Scripts in Python 3, standard library only, so they run with no install. No web application, database, API or server.
 

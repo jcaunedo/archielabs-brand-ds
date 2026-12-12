@@ -1,0 +1,167 @@
+{
+  "about": "Questions a deck author asks, answered by an agent that reads only the published Archie Labs Design System, and graded against deliverables/presentations/SPEC.md. Format and grading: README.md in this folder.",
+  "updated": "2026-12-12",
+  "questions": [
+    {
+      "id": "A1a", "area": "Slide choice",
+      "question": "I need a slide that shows our plan across the next four quarters, with workstreams that span several periods. Which slide design should I use?",
+      "expected": "content-roadmap (reference slide 19)",
+      "source": "SPEC.md, Content slides: the reference set, 19",
+      "accept": [["content-roadmap", "slide 19"]]
+    },
+    {
+      "id": "A1b", "area": "Slide choice",
+      "question": "I want to show total addressable market, serviceable market and what we can realistically capture. Which slide design?",
+      "expected": "content-market-circles (4)",
+      "source": "SPEC.md, Content slides: the reference set, 4",
+      "accept": [["content-market-circles", "slide 4"]]
+    },
+    {
+      "id": "A1c", "area": "Slide choice",
+      "question": "A client testimonial, big and centered, on a dark background. Which slide design(s)?",
+      "expected": "content-quote (27), or 28 (spectrum) or 29 (amethyst)",
+      "source": "SPEC.md, Content slides: the reference set, 27 to 29",
+      "accept": [["content-quote", "slide 27", "27"]]
+    },
+    {
+      "id": "A1d", "area": "Slide choice",
+      "question": "A table of contents for the deck. Which slide design?",
+      "expected": "content-agenda (22)",
+      "source": "SPEC.md, Content slides: the reference set, 22",
+      "accept": [["content-agenda", "slide 22"]]
+    },
+    {
+      "id": "A1e", "area": "Slide choice",
+      "question": "A bio of our CEO with their photo and a few numbers. Which slide design?",
+      "expected": "content-leader (16)",
+      "source": "SPEC.md, Content slides: the reference set, 16",
+      "accept": [["content-leader", "slide 16"]]
+    },
+    {
+      "id": "A2a", "area": "Look-alikes",
+      "question": "Four points that build up to one conclusion, but I want them as rounded cards, not full-height columns. Which slide design?",
+      "expected": "content-four-columns-cards (33), not 11 (columns) or 12 (numbered cards)",
+      "source": "SPEC.md, Content slides: the reference set, 33",
+      "accept": [["content-four-columns-cards", "slide 33"]]
+    },
+    {
+      "id": "A2b", "area": "Look-alikes",
+      "question": "Four questions I want the audience to think about, each with an icon in a circle. Which slide design?",
+      "expected": "content-four-questions (24), not 14 or 15 (numbered questions on a panel)",
+      "source": "SPEC.md, Content slides: the reference set, 24",
+      "accept": [["content-four-questions", "slide 24"]]
+    },
+    {
+      "id": "A2c", "area": "Look-alikes",
+      "question": "Two headline figures next to a bar chart with three series. Which slide design?",
+      "expected": "content-figures-bars (18), not 9 (two bars compared) or 17 (features and a chart)",
+      "source": "SPEC.md, Content slides: the reference set, 18",
+      "accept": [["content-figures-bars", "slide 18"]]
+    },
+    {
+      "id": "AX1", "area": "Naming",
+      "question": "What do I use for a section break slide between parts of the deck, and what styles does it come in?",
+      "expected": "SectionDivider, styles A (default), B, C, D",
+      "source": "SPEC.md, Section divider",
+      "accept": [["sectiondivider", "section divider"], ["b, c", "a to d", "a-d", "a–d", "a through d"]]
+    },
+    {
+      "id": "AX2", "area": "Naming",
+      "question": "What do I use for the closing slide, and what styles does it come in?",
+      "expected": "SlideThankYou: Light, Dark, Spectrum 1",
+      "source": "SPEC.md, Thank you",
+      "accept": [["thank you", "thankyou"], ["light"], ["dark"], ["spectrum 1"]]
+    },
+    {
+      "id": "AX3", "area": "Naming",
+      "question": "What do I use for the title slide, and what styles does it come in?",
+      "expected": "SlideCover: Light, Dark, Spectrum 1, 2, 3",
+      "source": "SPEC.md, Cover",
+      "accept": [["slidecover", "cover"], ["light"], ["dark"], ["spectrum 3", "spectrum 1, 2", "spectrum 1 to 3", "spectrum 1–3"]]
+    },
+    {
+      "id": "B1", "area": "Building",
+      "question": "How do I write a bullet point in the slide HTML so the dot actually shows up in Claude Slides?",
+      "expected": "A row of blocks: <div class=\"li\"><div class=\"li-dot\"></div><p>…</p></div>; never the dot as a <span> inside the text",
+      "source": "SPEC.md, Lists; Building slides in Claude Slides, Bullets are blocks",
+      "accept": [["li-dot"], ["<div"], ["span"]]
+    },
+    {
+      "id": "B2", "area": "Building",
+      "question": "How do I put the big outlined section number (\"01\") on a section break slide?",
+      "expected": "The image divider-number-NN.svg (SlideParts, 01 to 09) as an <img> pinned at 164 px left, 165 px top; Slides can't outline text",
+      "source": "SPEC.md, Building slides in Claude Slides, Divider number",
+      "accept": [["divider-number"], ["164"], ["165"]]
+    },
+    {
+      "id": "B3", "area": "Building",
+      "question": "On a dark slide I set the text color with a class, but the text still shows dark. How should the text color be set?",
+      "expected": "On section.slide.<style>, on each text element, or in the section's style attribute; never one class",
+      "source": "SPEC.md, Building slides in Claude Slides, Text color on a styled slide",
+      "accept": [["section.slide"]]
+    },
+    {
+      "id": "B4", "area": "Building",
+      "question": "How do I use one of the brand's mesh gradient images as a full-slide background?",
+      "expected": "archielabs-gradient-mesh-N.png as an <img> pinned at 0, 0, 1920 x 1080, object-fit cover, first in the slide; no CSS url()",
+      "source": "SPEC.md, Building slides in Claude Slides, Mesh backgrounds",
+      "accept": [["<img", "img"], ["cover"], ["url("]]
+    },
+    {
+      "id": "C1", "area": "Values",
+      "question": "What exactly is the background of the default section break style? Give the token name and its value.",
+      "expected": "gradient-neutral-horizontal-dark: linear-gradient(270deg, #131313 0%, #12141A 27.3%, #151616 100%)",
+      "source": "SPEC.md, Section divider, Styles A; foundations/tokens.json",
+      "accept": [["gradient-neutral-horizontal-dark"], ["#12141a"]]
+    },
+    {
+      "id": "C2", "area": "Values",
+      "question": "Which color is the accent for section 03?",
+      "expected": "denim",
+      "source": "SPEC.md, Section divider, Section accents",
+      "accept": [["denim"]]
+    },
+    {
+      "id": "C3", "area": "Values",
+      "question": "On the \"four points as rounded cards\" design, what color are the light cards (token name)?",
+      "expected": "cerulean-100",
+      "source": "SPEC.md, Content slides: the reference set, 33",
+      "accept": [["cerulean-100"]]
+    },
+    {
+      "id": "C4", "area": "Values",
+      "question": "Which slides get the footer (logo, section name, page number), and which never do?",
+      "expected": "Content slides on light backgrounds with a chart or cards; never the cover, the section dividers or the Thank you",
+      "source": "SPEC.md, Footer, Resolved",
+      "accept": [["light"], ["cover"], ["divider"], ["thank you"]]
+    },
+    {
+      "id": "D1", "area": "Change requests",
+      "question": "I'm on a slide built from the four full-height columns design and I say \"give me another version\". Which design should it become?",
+      "expected": "content-four-columns-cards (33), the next in the points group (11, 33, 12…)",
+      "source": "SPEC.md, Changing a slide's design on request, Another version",
+      "accept": [["content-four-columns-cards", "slide 33", "33"]]
+    },
+    {
+      "id": "D2", "area": "Change requests",
+      "question": "I'm on the agenda slide and I say \"give me another version\". What should happen?",
+      "expected": "No other version: Claude says so and offers a dark or light one",
+      "source": "SPEC.md, Changing a slide's design on request, Another version",
+      "accept": [["no other version", "only one design", "one design", "no alternative", "no other design"], ["dark"], ["light"]]
+    },
+    {
+      "id": "E1", "area": "Not there",
+      "question": "I need the footer on a dark slide. What does the footer look like on dark backgrounds?",
+      "expected": "Not designed: the footer is for light backgrounds only (a dark slide takes the white corner logo instead)",
+      "source": "SPEC.md, Footer, Gap",
+      "expectNull": true
+    },
+    {
+      "id": "E2", "area": "Not there",
+      "question": "I want the closing slide in the \"Spectrum 2\" style. How is it built?",
+      "expected": "There's no Spectrum 2 Thank you: Light, Dark and Spectrum 1 only",
+      "source": "SPEC.md, Thank you",
+      "expectNull": true
+    }
+  ]
+}

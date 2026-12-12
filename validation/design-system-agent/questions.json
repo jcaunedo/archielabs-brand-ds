@@ -157,6 +157,13 @@
       "accept": [["denim"]]
     },
     {
+      "id": "C7", "area": "Values",
+      "question": "For section 04, I'd like the divider with the big outlined number on a purple background rather than the dark one. Is that allowed, and what's the background exactly (token names)?",
+      "expected": "Yes: style D's second background, any main color whatever the section: amethyst-950 at the top to amethyst-800 at the bottom",
+      "source": "SPEC.md, Section divider, Styles D, D's second background",
+      "accept": [["amethyst-950"], ["amethyst-800"]]
+    },
+    {
       "id": "C3", "area": "Values",
       "question": "On the \"four points as rounded cards\" design, what color are the light cards (token name)?",
       "expected": "cerulean-100",

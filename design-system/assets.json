@@ -548,6 +548,38 @@
           "sha256": "a2ed605019853be2859416566928399d33972d9d6a39624cb8998c2420030ec1"
         },
         {
+          "name": "divider-d-cerulean.png",
+          "source": "assets/slide-references/divider-d-cerulean.png",
+          "type": "image/png",
+          "blob": "00b6ee5f3fccb2c53b9727cb29f8b85a",
+          "size": 383433,
+          "sha256": "57b2702feb1a9e37a1e074f1f618fa4ed4ea2e68ba3fc722bcfb856bc077d3de"
+        },
+        {
+          "name": "divider-d-amethyst.png",
+          "source": "assets/slide-references/divider-d-amethyst.png",
+          "type": "image/png",
+          "blob": "69e8faedec830e9448e905e0540f29d6",
+          "size": 362207,
+          "sha256": "89ac0e122ad83835cccc3c4d14ce3cb3648aaac5791aedb40befaa598e2d2c5a"
+        },
+        {
+          "name": "divider-d-denim.png",
+          "source": "assets/slide-references/divider-d-denim.png",
+          "type": "image/png",
+          "blob": "6ec9d6c37b2b5e50df2c49980d4dbd41",
+          "size": 357677,
+          "sha256": "e5a3194607e1cbd3b08601b4ecd5442397f1a284155659c27833918daff3ef48"
+        },
+        {
+          "name": "divider-d-pomegranate.png",
+          "source": "assets/slide-references/divider-d-pomegranate.png",
+          "type": "image/png",
+          "blob": "c02b262476dd5b4dd4369f00af0c289e",
+          "size": 360636,
+          "sha256": "ee7177716f4aa4cbb3cb7014ce4ea4ba6039b3eca23466b5f4abbdf70f20f2a3"
+        },
+        {
           "name": "thank-you-light.png",
           "source": "assets/slide-references/thank-you-light.png",
           "type": "image/png",

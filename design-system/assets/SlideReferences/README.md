@@ -1,6 +1,6 @@
 # SlideReferences
 
-Images of the designed Archie Labs slides, 1920 × 1080, from Figma's `archielabs-brand.ds`: the five cover styles, the four section divider styles, the three Thank you styles, and the 37 content slides of the Content page (39 images: slides 6 and 7 have two versions).
+Images of the designed Archie Labs slides, 1920 × 1080, from Figma's `archielabs-brand.ds`: the five cover styles, the four section divider styles and style D's second background in its four colors, the three Thank you styles, and the 37 content slides of the Content page (39 images: slides 6 and 7 have two versions).
 
 They're references, not templates and not pictures to place on a slide. A new slide takes the composition that fits what it has to say and builds it with the tokens, Geist and the logo files. The words and figures in them are placeholders, generic text and samples: never reuse them as facts. `slides.md`, "Content slides: the reference set", says what each content slide communicates and which tokens it uses. The components ContentSplit, ContentDark and ContentLight rebuild each content slide as HTML to start from.
 
@@ -15,6 +15,10 @@ They're references, not templates and not pictures to place on a slide. A new sl
 - `divider-b.png`: Style B, section 01.
 - `divider-c.png`: Style C, section 01.
 - `divider-d.png`: Style D, section 01.
+- `divider-d-cerulean.png`: Style D, section 01, with its second background in `cerulean` (950 to 800).
+- `divider-d-amethyst.png`: Style D, section 01, with its second background in `amethyst` (950 to 800).
+- `divider-d-denim.png`: Style D, section 01, with its second background in `denim` (950 to 800).
+- `divider-d-pomegranate.png`: Style D, section 01, with its second background in `pomegranate` (950 to 800).
 - `thank-you-light.png`: The Thank you, style Light (the default).
 - `thank-you-dark.png`: The Thank you, style Dark.
 - `thank-you-spectrum-1.png`: The Thank you, style Spectrum 1.

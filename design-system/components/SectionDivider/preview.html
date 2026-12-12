@@ -1,4 +1,4 @@
-<!-- @dsCard group="Slides" height=640 -->
+<!-- @dsCard group="Slides" height=1480 -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -36,6 +36,11 @@
   .div-vline { position:absolute; left:1748px; top:0; width:4px; height:1080px; background:var(--cerulean); }
   /* D: #111B28 to the accent's 950 step, and the large number image */
   .div-d { background:linear-gradient(180deg, #111B28 0%, var(--cerulean-950) 100%); }
+  /* D's other background: one main color, its 950 step at the top to its 800 step at the bottom, whatever the section */
+  .div-d.bg-cerulean { background:linear-gradient(180deg, var(--cerulean-950) 0%, var(--cerulean-800) 100%); }
+  .div-d.bg-amethyst { background:linear-gradient(180deg, var(--amethyst-950) 0%, var(--amethyst-800) 100%); }
+  .div-d.bg-denim { background:linear-gradient(180deg, var(--denim-950) 0%, var(--denim-800) 100%); }
+  .div-d.bg-pomegranate { background:linear-gradient(180deg, var(--pomegranate-950) 0%, var(--pomegranate-800) 100%); }
   .div-big { position:absolute; left:472px; top:246px; height:835px; }
   /* ---- end of slide CSS ---- */
 </style>
@@ -72,6 +77,34 @@
 </div></figure>
 <figure class="tile"><figcaption>Style=D, Section=01</figcaption><div class="frame">
 <section data-ref="divider-d" class="slide div-d">
+<img class="div-big" src="{{blob:SlideParts/divider-d-number-01.svg}}" data-asset="assets/SlideParts/divider-d-number-01.svg" alt="">
+<img class="div-number" src="{{blob:SlideParts/divider-number-01.svg}}" data-asset="assets/SlideParts/divider-number-01.svg" alt="01">
+<div class="div-text"><h2 class="div-title">[Section title]</h2><p class="div-sub">[One line on what the section covers]</p></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=D, Section=01, Background=Cerulean</figcaption><div class="frame">
+<section data-ref="divider-d-cerulean" class="slide div-d bg-cerulean">
+<img class="div-big" src="{{blob:SlideParts/divider-d-number-01.svg}}" data-asset="assets/SlideParts/divider-d-number-01.svg" alt="">
+<img class="div-number" src="{{blob:SlideParts/divider-number-01.svg}}" data-asset="assets/SlideParts/divider-number-01.svg" alt="01">
+<div class="div-text"><h2 class="div-title">[Section title]</h2><p class="div-sub">[One line on what the section covers]</p></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=D, Section=01, Background=Amethyst</figcaption><div class="frame">
+<section data-ref="divider-d-amethyst" class="slide div-d bg-amethyst">
+<img class="div-big" src="{{blob:SlideParts/divider-d-number-01.svg}}" data-asset="assets/SlideParts/divider-d-number-01.svg" alt="">
+<img class="div-number" src="{{blob:SlideParts/divider-number-01.svg}}" data-asset="assets/SlideParts/divider-number-01.svg" alt="01">
+<div class="div-text"><h2 class="div-title">[Section title]</h2><p class="div-sub">[One line on what the section covers]</p></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=D, Section=01, Background=Denim</figcaption><div class="frame">
+<section data-ref="divider-d-denim" class="slide div-d bg-denim">
+<img class="div-big" src="{{blob:SlideParts/divider-d-number-01.svg}}" data-asset="assets/SlideParts/divider-d-number-01.svg" alt="">
+<img class="div-number" src="{{blob:SlideParts/divider-number-01.svg}}" data-asset="assets/SlideParts/divider-number-01.svg" alt="01">
+<div class="div-text"><h2 class="div-title">[Section title]</h2><p class="div-sub">[One line on what the section covers]</p></div>
+</section>
+</div></figure>
+<figure class="tile"><figcaption>Style=D, Section=01, Background=Pomegranate</figcaption><div class="frame">
+<section data-ref="divider-d-pomegranate" class="slide div-d bg-pomegranate">
 <img class="div-big" src="{{blob:SlideParts/divider-d-number-01.svg}}" data-asset="assets/SlideParts/divider-d-number-01.svg" alt="">
 <img class="div-number" src="{{blob:SlideParts/divider-number-01.svg}}" data-asset="assets/SlideParts/divider-number-01.svg" alt="01">
 <div class="div-text"><h2 class="div-title">[Section title]</h2><p class="div-sub">[One line on what the section covers]</p></div>

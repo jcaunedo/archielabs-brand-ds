@@ -2,8 +2,8 @@
 Created: Dec 10, 2026
 Created by: Julio Caunedo
 Last updated: Dec 12, 2026
-Latest update: the design system carries 60 of Lucide's icons, as its `Icons` component (each icon's markup by name); a slide copies one, sized to the reference's icon slot, with the token's hex as its stroke ("Building slides in Claude Slides", "Icons").
-Recent updates: Earlier on Dec 12, the brand's icons became Lucide's; slide 19's period lines became separate elements; slides 36 (five workstreams) and 37 (key figures under dark headings) joined the set and the "another version" lists, with 34 and 35; slide 33's cards took `radius-8` corners; and one logo a slide became a rule ("Footer").
+Latest update: section divider style D has a second background: any main color, from its 950 step at the top to its 800 step, whatever the section's number ("Section divider"). It gives a deck dividers in the brand's colors beside the dark ones.
+Recent updates: Earlier on Dec 12, the design system took 60 of Lucide's icons as its `Icons` component, copied into a slide with the token's hex as the stroke; the brand's icons became Lucide's; slide 19's period lines became separate elements; and slides 36 and 37 joined the set.
 Scope: the format rules for Archie Labs presentations, made as Claude Slides decks styled by the Archie Labs Design System: slide size, margins and grid, type hierarchy, the footer, backgrounds, the logo, images, charts, tables and diagrams, and the slide patterns.
 Purpose: give people and the create-presentation skill one place for each presentation rule, written in token names, so every deck applies it the same way.
 -->
@@ -113,7 +113,7 @@ The cover has no footer.
 
 The slide that opens a section of the deck: its number, title and subtitle, on a dark background.
 
-ℹ️ Its source is the [`Section divider` component set](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=122-235) on the [Section dividers](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=122-92) page of `archielabs-brand.ds`. The four styles were explored on the Dividers [A](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-919), [B](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-975), [C](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-651) and [D](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-1001) pages, which stay as they are. The `Style` variant is A, B, C or D; A is the default. The `Section` variant, 01 to 04, sets the section's accent and art; `Title` and `Subtitle` are text properties, and the number is typed over in an instance.
+ℹ️ Its source is the [`Section divider` component set](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=122-235) on the [Section dividers](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=122-92) page of `archielabs-brand.ds`. The four styles were explored on the Dividers [A](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-919), [B](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-975), [C](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-651) and [D](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-1001) pages, which stay as they are. The `Style` variant is A, B, C or D; A is the default. The `Section` variant, 01 to 04, sets the section's accent and art; the `Background` variant is `Accent` on every style, and on D can also be `Cerulean`, `Amethyst`, `Denim` or `Pomegranate` (D's second background, below); `Title` and `Subtitle` are text properties, and the number is typed over in an instance.
 
 **Section accents,** the same in every style: 01 `cerulean`, 02 `amethyst`, 03 `denim`, 04 `pomegranate`.
 
@@ -131,6 +131,9 @@ The slide that opens a section of the deck: its number, title and subtitle, on a
 - **B:** `gray-900`, the title 493 px from the top. A panel on the right, 795 px wide from 1125 px, full height: a linear gradient from the accent at the right edge to transparent on the left, at 40% opacity, with a 12 px accent edge on the right.
 - **C:** `gradient-neutral-dark-top-bottom`, the title 493 px from the top. One vertical line, 4 px wide and full height, in the accent, 1748 px from the left.
 - **D:** a linear gradient from #111B28 at the top to the accent's 950 step at the bottom (`cerulean-950`, `amethyst-950`, `denim-950`, `pomegranate-950`), the title 493 px from the top. The section number again, about 1279 px high, cropped by the slide: placed at 412 px from the left and 110 px above the top, outlined with a 1 px stroke that goes from transparent cerulean to `pomegranate`.
+  - **D's second background:** in place of the accent gradient, one main color from its 950 step at the top to its 800 step at the bottom (`cerulean-950` to `cerulean-800`, and the same for `amethyst`, `denim` and `pomegranate`). Any of the four, whatever the section's number; the numbers, the large number and the text don't change.
+
+    ✅ **Resolved:** style D has a second background, a main color's 950 to 800 steps, chosen freely, not tied to the section's accent. Tried in a deck, then added to the `Section divider` set as the `Background` variant.
 
 Section dividers have no footer.
 

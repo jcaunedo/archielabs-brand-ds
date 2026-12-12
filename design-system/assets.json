@@ -511,9 +511,9 @@
           "name": "divider-a.png",
           "source": "assets/slide-references/divider-a.png",
           "type": "image/png",
-          "blob": "cd138e3db45cd2466d4c84c201c94824",
-          "size": 881363,
-          "sha256": "78c41ce359affb035b9737b4f1608432a389da2b4c104fd4df8507fa6e5663ec"
+          "blob": "8367f570a3e4a8e5504cfb6a0d44725c",
+          "size": 398080,
+          "sha256": "4853f56e173b2752660f0ae47a8a5c22c35a10a1e3f118eb31de799cb71f99ed"
         },
         {
           "name": "divider-b.png",
@@ -599,9 +599,9 @@
           "name": "content-dot-circle.png",
           "source": "assets/slide-references/content-dot-circle.png",
           "type": "image/png",
-          "blob": "81849aeab5a46de7ca63f35dc1b618c1",
-          "size": 156442,
-          "sha256": "ae52b3b234f45bbcd247e7ce0b94286999fa59725d525d08ff3550f6d9c891da"
+          "blob": "6d45ec6d605504d760736377548767b1",
+          "size": 156914,
+          "sha256": "52b4a369c19626f86d205b6c6c945d98e91552ce884d1ccfb3e49182a6bbcd21"
         },
         {
           "name": "content-pictogram-dark.png",
@@ -727,9 +727,9 @@
           "name": "content-roadmap.png",
           "source": "assets/slide-references/content-roadmap.png",
           "type": "image/png",
-          "blob": "e0d57098ddfddcff808be608505dd993",
-          "size": 456175,
-          "sha256": "a86fb21308ca21d6635425e90d7b47b2b292e8d840bed7870fb3021341d7f327"
+          "blob": "ff9c85918aed8c5af171fc370cf63c53",
+          "size": 456826,
+          "sha256": "30ddbd87280330bdc0e342f6a8b88191764933e40dbbe8266732cab6216cb91b"
         },
         {
           "name": "content-title-screenshot.png",
@@ -839,9 +839,9 @@
           "name": "content-four-columns-cards.png",
           "source": "assets/slide-references/content-four-columns-cards.png",
           "type": "image/png",
-          "blob": "33977aa4b38cfcc61e26b63e599e3237",
-          "size": 110360,
-          "sha256": "9f34cf1b687f5f08d86bea8dd4487b89e7c721b07762c08d9c5cfb1643894727"
+          "blob": "5f634e5602418d55191b0cbdb90b56b6",
+          "size": 103215,
+          "sha256": "074d8b494e2e30f32971ba4d96be788afcfa3fa3478310d417f44232667b03ef"
         }
       ]
     }

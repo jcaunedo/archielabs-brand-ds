@@ -19,7 +19,8 @@
   section.slide.dark { background:var(--denim-950); color:var(--white); }
   .chart { position:absolute; left:0; top:0; width:1920px; height:1080px; }
   .eyebrow-rule { display:flex; align-items:center; gap:32px; }
-  .eyebrow-rule > span { width:64px; height:1px; background:var(--slate-400); flex:none; }
+  /* The rule before the eyebrow: 64 x 4 px in gradient/spectrum/to-right (Figma, slides 9 and 19), 10 px below the top of the 28 px eyebrow line, where Figma draws it (not centered); slide 21's is 2 px, 12 px down */
+  .eyebrow-rule > span { align-self:flex-start; margin-top:10px; width:64px; height:4px; background:linear-gradient(90deg, #0F9EFE 3.1%, #1866F7 26%, #9200BA 66.5%, #CD0004 100%); flex:none; }
   .center-label { position:absolute; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; }
   .f-white { fill:var(--white); } .f-slate-500 { fill:var(--slate-500); } .f-pomegranate { fill:var(--pomegranate); }
   .f-denim { fill:var(--denim); } .f-denim-100 { fill:var(--denim-100); } .f-cerulean-300 { fill:var(--cerulean-300); }
@@ -246,7 +247,7 @@
 <img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
 <div class="pin stack" style="left:112px; top:208px; width:780px; gap:48px;">
   <div class="stack" style="gap:24px;">
-    <div class="eyebrow-rule"><span style="height:2px; background:linear-gradient(90deg, #0F9EFE 3.1%, #1866F7 26%, #9200BA 66.5%, #CD0004 100%);"></span><p class="eyebrow">[EYEBROW]</p></div>
+    <div class="eyebrow-rule"><span style="height:2px; margin-top:12px;"></span><p class="eyebrow">[EYEBROW]</p></div>
     <h2 class="text-6xl-bold">[Title goes here,]<br><span style="color:var(--gray-400);">[key phrase]</span></h2>
     <p class="text-xl" style="width:700px; color:var(--slate-300);">[One or two sentences that introduce the points and the chart.]</p>
   </div>

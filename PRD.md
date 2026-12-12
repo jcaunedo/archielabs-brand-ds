@@ -1,9 +1,9 @@
 <!--
 Created: Dec 02, 2026
 Created by: Julio Caunedo
-Last updated: Dec 11, 2026
-Latest update: the single column and quote patterns are designed (slide 26, and a quote in four colorways, slides 27 to 30), with a version of the line chart on color: the reference set grows to 32 content slides. Why: decks need them most often after the cover and agenda.
-Recent updates: earlier the same day, the agenda pattern was designed with three more slides (who we are, four questions, three needs), and the closing pattern became the Thank you slide in three styles. On Dec 10 the reference set became three layout components (ContentSplit, ContentDark, ContentLight) with HTML to start a new slide from.
+Last updated: Dec 12, 2026
+Latest update: a person on a slide of a deck can ask for another version, a dark one or a light one, and Claude replaces that slide in place with a design of the same purpose or the same composition in the other tone ("Presentations"). Why: people wanted to try designs for one slide without knowing the reference set.
+Recent updates: On Dec 11, the logo covers were designed (the logo on each of 20 brand gradients); earlier that day, the single column and quote patterns joined the reference set (slides 26 to 30), and the closing pattern became the Thank you slide in three styles. The set has since grown to 33 content slides.
 Scope: the whole Archie Labs Brand & Communications System, as an internal product: what it is, who it serves, what it produces, how people and AI agents use it, how it's checked and governed, and what the MVP includes. Format-level rules go in each format's SPEC.md, which this PRD links to.
 Purpose: the foundation for every architecture and implementation decision in this repository. Nothing is built (foundations, the design system, skills, checks) before this PRD defines it.
 -->
@@ -156,7 +156,7 @@ It supports these layout patterns: cover, agenda, executive summary, section div
 
 ✅ **Resolved:** the footer and page numbers are designed: the logo on the left; the section name, a divider and the page number on the right ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Footer"). The rest of the list above is still to define there.
 
-✅ **Resolved:** the cover and the section divider are designed: five cover styles (Light the default) and four divider styles (A the default), each in four section accents, as Figma components and as the design system's `SlideCover` and `SectionDivider` components. Twenty-six designed content slides are the reference set new slides take their composition from, as images in the design system and as HTML in three layout components, `ContentSplit`, `ContentDark` and `ContentLight` ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Cover", "Section divider", "Content slides: the reference set" and "Content slide layouts"). The timeline or roadmap pattern is one of them (slide 19); agenda, executive summary, quote and the other patterns above have no design yet.
+✅ **Resolved:** the cover and the section divider are designed: five cover styles (Light the default) and four divider styles (A the default), each in four section accents, as Figma components and as the design system's `SlideCover` and `SectionDivider` components. Thirty-three designed content slides are the reference set new slides take their composition from, as images in the design system and as HTML in three layout components, `ContentSplit`, `ContentDark` and `ContentLight` ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Cover", "Section divider", "Content slides: the reference set" and "Content slide layouts"). The timeline or roadmap pattern is one of them (slide 19); agenda, executive summary, quote and the other patterns above have no design yet.
 
 ✅ **Resolved:** the single column and quote patterns have their references: slide 26 of the set, and slides 27 to 30, a quote on `denim-950`, the spectrum, `amethyst-950` and white ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Content slides: the reference set").
 
@@ -165,6 +165,8 @@ It supports these layout patterns: cover, agenda, executive summary, section div
 ✅ **Resolved:** the closing pattern is the Thank you slide: the logo, "Thank you", the presenter's name and contact, and the website, in the cover's Light, Dark and Spectrum 1 backgrounds, as the design system's `SlideThankYou` component ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Thank you"). The presenter's details are asked for, never guessed.
 
 ✅ **Resolved:** the design system tells claude.ai how to build each pattern so Claude Slides draws it: gradient text, the divider numbers as images, mesh backgrounds as images ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Building slides in Claude Slides").
+
+✅ **Resolved:** in a deck on claude.ai, a person on a slide can ask for a new design without naming one: "another version", "refresh", "swap design", "convert to dark", "make it light". Claude replaces that slide in place and keeps its content. Another version is the next reference with the same purpose, in turn; dark and light keep the composition on a background picked at random from the brand's dark or light set. Each slide names its reference in a `data-ref` attribute so Claude can tell which design it has ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Changing a slide's design on request").
 
 A deck uses the design system's colors, fonts and assets, never values of its own, so a brand change in the design system reaches every new deck. It stays editable on claude.ai, and in PowerPoint or Google Slides after an export.
 
@@ -293,6 +295,9 @@ Below, what's marked ✅ is designed. Anything else, and what a ⚠️ names, is
 - **Logo:** files for every variant (full, mark, light and dark backgrounds), clear space and minimum size, and misuse examples.
 
   ✅ **Resolved:** the seven variants of the full logo and the mark are in `assets/`. The full logo: the default (dark gray wordmark, red badge), white with a red badge, all white, all red, all black, and two with a gradient wordmark (red badge, dark badge). The mark: the "A" on its own, in an angular gradient of the four main colors, with the same stops as the `gradient/spectrum/logo` style (`archielabs-mark.png`). The files are SVG and PNG; the two gradient logos and the mark are PNG only, because SVG has no angular gradient. Their source is `archielabs-brand.ds`, Logos page, one component each. ⚠️ Some of the logo's colors aren't in the palettes being designed: its red, #D8402F (pomegranate's main color is #CD0004), and three colors of the gradient wordmark (#7932E5, #E60034, #EE4F4A), whose gradient isn't the one the mark uses. ⚠️ Still to define: when each variant is used, clear space, minimum size and misuse examples.
+
+  ✅ **Resolved:** the logo covers are designed: the full logo centered on each of 20 brand gradients, 1920 × 1080, in `assets/logo-covers/` (Figma's Logo Covers page). The logo's color follows the background: the gradient logo on the neutral gradients, black on the soft ones, white on the rest. ⚠️ Which deliverables use them, and how, is still to be defined.
+
 - **Color:** the palette with exact values, the combinations to use, and a chart palette.
 
   ~~✅ **Resolved:** the four main colors are designed in Figma: #0F9EFE, #1866F7, #AD16DB and #EE221B, each with a 50–950 scale (`archielabs-brand.ds`, Color page and `primitives`).~~ ✅ **Resolved:** the four main colors are #0F9EFE (cerulean 500), #1866F7 (denim 600), #9200BA (amethyst 700) and #CD0004 (pomegranate 600), each in a 50–950 scale (`archielabs-brand.ds`, Color page and `primitives`). Amethyst and pomegranate moved to darker steps of the scales they had; #AD16DB and #EE221B stay in them, at 600 and 500. Their names (cerulean, denim, amethyst, pomegranate) are the nearest names from Name That Color (chir.ag), given for the first main colors. Combinations and the chart palette are still to be defined.

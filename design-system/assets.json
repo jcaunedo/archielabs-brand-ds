@@ -663,17 +663,17 @@
           "name": "content-four-columns.png",
           "source": "assets/slide-references/content-four-columns.png",
           "type": "image/png",
-          "blob": "fcf6c0b34ed29bb8e27fef967ea111d2",
-          "size": 121734,
-          "sha256": "604e5ce3828f75467693541b8cc1fb753b8bd074ffe39135ef5c7849aa28dc55"
+          "blob": "2dfd18e8ee952defec00b0d32dbbf5e2",
+          "size": 120282,
+          "sha256": "fb605ac8fa59ff7fcc19ec56d1a1d221016d21c4abb58f6edd5c1b6d9bec4fd9"
         },
         {
           "name": "content-four-cards.png",
           "source": "assets/slide-references/content-four-cards.png",
           "type": "image/png",
-          "blob": "fa3b0acde9931442f0fc1da42bd3161b",
-          "size": 133212,
-          "sha256": "5b5f542d49d5e61120910268524c67139f8c253f4e11f59a975b450e92da6457"
+          "blob": "8ba6ec439d705774a92452252977ea85",
+          "size": 133201,
+          "sha256": "3c1f88ee8f67de2ecbb896c57e8490a963f9774be90dc596255a46faccbb8018"
         },
         {
           "name": "content-statement-venn.png",
@@ -727,33 +727,33 @@
           "name": "content-roadmap.png",
           "source": "assets/slide-references/content-roadmap.png",
           "type": "image/png",
-          "blob": "10e34bb6f5e395faf4f2efed4fade6f3",
-          "size": 455411,
-          "sha256": "731a26c7d5633dc64eaae09300fddb63f2cbbc9e68e2ad50c509af6caa67f496"
+          "blob": "e0d57098ddfddcff808be608505dd993",
+          "size": 456175,
+          "sha256": "a86fb21308ca21d6635425e90d7b47b2b292e8d840bed7870fb3021341d7f327"
         },
         {
           "name": "content-title-screenshot.png",
           "source": "assets/slide-references/content-title-screenshot.png",
           "type": "image/png",
-          "blob": "839650eca2889657a4a0c1261f8897dc",
-          "size": 203506,
-          "sha256": "432e659c9f84111d4812d4004d12264004595cc2522873ac486fffafec4082b0"
+          "blob": "0e0dde33bf2e9b1fc130619d1621c436",
+          "size": 217005,
+          "sha256": "7e096ce49dcb3a210794c9d632e6431d5c83100b718a58f79267cab15349d85f"
         },
         {
           "name": "content-list-radar.png",
           "source": "assets/slide-references/content-list-radar.png",
           "type": "image/png",
-          "blob": "ae52a2426151356f1acf08ed63eb3011",
-          "size": 128909,
-          "sha256": "8b3a5c3a2c32dd0bafdd64b5a4eeddb10d86cff928a5b5d56664ab14f888cb65"
+          "blob": "d0f8f4bd76db3a4b1666a70e58327e27",
+          "size": 129025,
+          "sha256": "316f304d60c0f1b3d68ae425b3bf0326f066ba96adfdfcd3866f7471532af07a"
         },
         {
           "name": "content-agenda.png",
           "source": "assets/slide-references/content-agenda.png",
           "type": "image/png",
-          "blob": "2d502b8323c86aba24f7c88020cd4ce4",
-          "size": 74860,
-          "sha256": "d4c3ca8063f0afbbda2dd07e2721aa6e8f09ec647183cda9cf7bf36c747fc4e0"
+          "blob": "4e19ae427270f442b2a623a6ab926fb2",
+          "size": 84738,
+          "sha256": "b9a5a38b6ce9fc9ab5ca92ef0b0a811fdcd42886da158bbd6262918363785cb8"
         },
         {
           "name": "content-about.png",
@@ -818,6 +818,30 @@
           "blob": "4799f873c53bb80aa3d257ead3470be6",
           "size": 60791,
           "sha256": "a75d36045622a3eb38db9337ac3b26b89813aead85f7b1c96119f9b51f27cf90"
+        },
+        {
+          "name": "content-history.png",
+          "source": "assets/slide-references/content-history.png",
+          "type": "image/png",
+          "blob": "b2a36b90e439dcccdcf4608dac1af749",
+          "size": 105670,
+          "sha256": "29fe68ee51c1f1b09bf07273c441c7b37969fff277ef669278ba165e483409ee"
+        },
+        {
+          "name": "content-figures-columns.png",
+          "source": "assets/slide-references/content-figures-columns.png",
+          "type": "image/png",
+          "blob": "9c02d4b3e217273dec630136883649f9",
+          "size": 80547,
+          "sha256": "dc604c92fe037283cfa0e37b6c9d2c95a2fae823ee84339d88484375808719f3"
+        },
+        {
+          "name": "content-four-columns-cards.png",
+          "source": "assets/slide-references/content-four-columns-cards.png",
+          "type": "image/png",
+          "blob": "33977aa4b38cfcc61e26b63e599e3237",
+          "size": 110360,
+          "sha256": "9f34cf1b687f5f08d86bea8dd4487b89e7c721b07762c08d9c5cfb1643894727"
         }
       ]
     }

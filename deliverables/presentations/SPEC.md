@@ -1,9 +1,9 @@
 <!--
 Created: Dec 10, 2026
 Created by: Julio Caunedo
-Last updated: Dec 11, 2026
-Latest update: slide 7 follows Figma (a `denim-950` to `denim-900` gradient, cerulean start point, hollow points, a new axis) and gains a version on color; slides 26 to 30 join the set (single column, and a quote on `denim-950`, the spectrum, `amethyst-950` and white), so both patterns have references; diagonal gradients are written corner to corner. Why: every slide on Figma's Content page is now in the design system, and the angle put the Spectrum backgrounds up to 54 levels off.
-Recent updates: Earlier the same day, slides 22 to 25 (agenda, who we are, four questions, three needs) joined the set, the cover's, footer's and corner logos were sized like the Thank you's, slides 7, 8, 9, 12 and 16 followed their changes in Figma, and "Thank you" became the closing slide.
+Last updated: Dec 12, 2026
+Latest update: list bullets in a Claude Slides deck are their own block, a painted `<div>` beside the point's `<p>`, never a `<span>` inside the text ("Lists", "Building slides in Claude Slides"). It fixes decks built in claude.ai whose points showed no bullet. Why: Slides keeps only color, bold, italic and underline on a phrase inside a line, and drops the sized, painted dot.
+Recent updates: Earlier on Dec 12, a new section, "Changing a slide's design on request" (another version, dark or light, in place), and a rule on where a slide style sets its text color, after a Thank you turned Spectrum 1 kept its dark text. Slides 31, 32 and 33 joined the set, and slides 11, 12, 19, 20, 21, 22 and 32 were brought in line with Figma. On Dec 11, slides 22 to 30 joined the set and diagonal gradients came to be written corner to corner.
 Scope: the format rules for Archie Labs presentations, made as Claude Slides decks styled by the Archie Labs Design System: slide size, margins and grid, type hierarchy, the footer, backgrounds, the logo, images, charts, tables and diagrams, and the slide patterns.
 Purpose: give people and the create-presentation skill one place for each presentation rule, written in token names, so every deck applies it the same way.
 -->
@@ -67,6 +67,7 @@ A bulleted list on a slide: each point is a bullet and its text.
 - **Bullet:** a round dot, `space-1_5` (6 px) across, in the text's color. It sits on the left edge of the text block, flush with the heading above it. Its center is on the middle of the first line's lowercase letters (the x-height), not the middle of the line box: 15.7 px down the 28 px line of `text-xl`, where the line box's middle is 14.
 - **Text:** `space-3` (12 px) after the bullet. Text style `text-xl` (Geist, 20 / 28 px, weight 350) on the slides designed so far. A long point wraps under its own text, not under the bullet.
 - **Between points:** `list-gap` (8 px).
+- **In a Claude Slides deck:** each point is a row of two blocks, the dot and the text: `<div class="li"><div class="li-dot"></div><p>Point</p></div>`. The dot is never a `<span>` inside the text, because Slides keeps only color, bold, italic and underline on a phrase inside a line, so a sized, painted span is dropped and the point loses its bullet ([Building slides in Claude Slides](#building-slides-in-claude-slides)).
 
 ⚠️ **Gap:** numbered lists, nested lists, and bullets at other text sizes aren't designed yet.
 
@@ -170,20 +171,20 @@ The Thank you has no footer.
 
 ## Content slides: the reference set
 
-Twenty-two designed content slides that show how the brand's colors, type and graphics come together. They're references for new slides, not templates: a new slide takes the composition that fits its content and changes the words, numbers and art to suit.
+Thirty-three designed content slides that show how the brand's colors, type and graphics come together. They're references for new slides, not templates: a new slide takes the composition that fits its content and changes the words, numbers and art to suit.
 
 ℹ️ Their source is the [Content](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-1142) page of `archielabs-brand.ds`; each one below links to its frame. The design system holds an image of each in its `SlideReferences` asset group (`assets/SlideReferences/<name>`), named as below, with an image of each cover style, divider style and Thank you style, and rebuilds each one as HTML in its layout component ("Content slide layouts").
 
 **What they share:**
 
 - **Margins:** content starts `space-28` (112 px) from the edges. Panels and color blocks run to the slide's edges.
-- **Backgrounds:** white; `gray-50`, `gray-100` and `gray-200` for light panels; `denim-100` for a soft panel; `denim-950` as the main dark color, then `amethyst-950`, `gray-900` and `gradient-deep-denim`; `gradient-neutral-dark-1` for a whole dark slide and `gradient-neutral-dark-top-bottom` for a dark panel. A dark panel and a white one side by side, split vertically, is the most common layout.
+- **Backgrounds:** white; `gray-50`, `gray-100` and `gray-200` for light panels; `denim-100` for a soft panel; `denim-950` as the main dark color, then `amethyst-950`, `gray-900`, `gray-800` and `gradient-deep-denim`; `gradient-neutral-dark-1` for a whole dark slide and `gradient-neutral-dark-top-bottom` for a dark panel. A dark panel and a white one side by side, split vertically, is the most common layout.
 - **Logo:** on slides with no footer, top left at 112 px, a 28 px frame in Figma (the PNG 31.4 px high, 3.4 px higher): `archielabs-logo-white.png` on dark, `archielabs-logo-gradient-black.png` on light.
 - **Eyebrow:** a short uppercase label above the title. Geist 24 / 28 px, weight 450, letter spacing 20%: `gradient-spectrum-to-right` on light slides, as gradient text ([Building slides in Claude Slides](#building-slides-in-claude-slides)); white or `slate-300` on dark.
 - **Title:** `text-7xl-bold` (80 / 80 px), or `text-6xl-bold` on a dense slide. A key phrase can take `cerulean` (on dark) or `amethyst-500` (on `amethyst-950`).
 - **Big numbers:** the slide's one figure, Geist weight 650 at 120 to 260 px, in `white`, `foreground`, `denim` or `cerulean`.
 - **Body text:** `text-xl` and `text-2xl`; list and card titles `text-3xl` and `text-4xl`.
-- **Charts:** bars and lines in `denim`, `cerulean`, `amethyst` and `pomegranate`, in that order for a chart's series; bar tracks in `gray-100`; axis lines and labels in `slate-300` to `slate-600`. A chart with more than one series has a legend: a 16 px dot in the series color and its name in `text-lg`. A bar chart can sit in a card (`background-muted`, 24 px corners) with its title and legend; its bars are 64 px wide with 8 px rounded tops, 8 px apart in a group, on a `slate-300` baseline. On a dark slide, a chart's lines are `white` and its areas take the series color at 25%.
+- **Charts:** bars and lines in `denim`, `cerulean`, `amethyst` and `pomegranate`, in that order for a chart's series; bar tracks in `gray-100`; axis lines and labels in `slate-300` to `slate-600`. A chart with more than one series has a legend: a 16 px dot in the series color and its name in `text-lg`. A bar chart can sit in a card (`background-muted`, 24 px corners) with its title and legend; its bars are 64 px wide with 8 px rounded tops, 8 px apart in a group, on a `slate-300` baseline. On a dark slide, a chart's lines are `white` and its areas take the series color at 25% (20% for `amethyst-600`); a radar's rings and spokes are `gray-600` on `gray-800`.
 - **Footer:** on light slides with a chart or cards ([Footer](#footer)).
 
 **The set,** by what each slide communicates:
@@ -201,17 +202,23 @@ Twenty-two designed content slides that show how the brand's colors, type and gr
 9. `content-bar-comparison.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=86-1538)): two figures compared as bars. A `denim-950` panel with a question; on white, two bars on `gray-100` tracks, each with its figure and a short text. Has the footer.
 10. `content-big-word-bars.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=98-895)): one word, one figure and three bars. A 240 px word, a figure and a line on white; three bars in `denim-950`, `pomegranate` and `amethyst`. Has the footer.
 11. `content-four-columns.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=93-188)): four points that build to one. A title on white, then four full-height columns (`gray-300`, `gray-100`, `denim-950`, `pomegranate-600`), each a number or figure, a title and a line.
-12. `content-four-cards.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=111-1207)): four steps or principles. A header with eyebrow, title and lead, then four numbered cards, 406 × 574 px, `space-6` (24 px) apart from 364 px down: the first on `background-muted`, the others on `gray-50`, each with a 5 px `denim` top border and `space-8` (32 px) padding. In each, the number (`text-6xl-semibold`) and a small eyebrow in `denim`, a title (`text-4xl-semibold`) and bullets (the [list](#lists)). Has the footer.
+12. `content-four-cards.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=111-1207)): four steps or principles. A header with eyebrow, title and lead, then four numbered cards, 406 × 574 px, `space-6` (24 px) apart from 364 px down: the first on `background-muted`, the others on `gray-50`, each with an 8 px `denim` top border and `space-8` (32 px) padding below it. In each, the number (`text-6xl-semibold`) and a small eyebrow in `denim`, a title (`text-4xl-semibold`) and bullets (the [list](#lists)). Has the footer.
 13. `content-statement-venn.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=93-126)): one statement and the four reasons around it. A `denim-950` panel with the statement and a note; on white, four overlapping `denim-200` circles around a `denim-950` center.
 14. `content-numbered-list-panel.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=85-1290)): questions or topics for the audience. A `gradient-deep-denim` panel with an eyebrow and title; on white, four numbered points, each a title and a line.
 15. `content-questions-panel.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=101-677)): the same, on `amethyst-950`, the numbers in `amethyst-500`.
 16. `content-leader.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=86-1808)): a leader's profile. On white, the eyebrow, a statement and four figures in `denim`; a light `gray-50` side panel with the photo on white, the name in `foreground`, the role in `foreground-muted`, and the career in three steps split by `gray-300` lines (see slide 6 of the first deck built with the system).
 17. `content-features-bars.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=139-1298)): three features and the chart they explain. On white, the eyebrow, title and lead, and three features (an icon, a title and a line); a bar chart card on the right, two series. Has the footer.
 18. `content-figures-bars.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=139-1369)): two figures and the chart behind them. The same layout, with two 140 px figures in `denim` and `cerulean` and their captions instead of the features; the chart has three series. Has the footer.
-19. `content-roadmap.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=140-1316)): a plan over time. On `gradient-neutral-dark-1`, the eyebrow, title and lead; below, four periods split by dashed `slate-700` lines, and workstreams as 56 px pills placed over the periods they span: `gradient-soft-*` with `gray-900` text, or `cerulean` with white text.
-20. `content-title-screenshot.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=140-1364)): a product or project and its screen. On white, the eyebrow, a large title and a lead, and a line for the confidentiality notice; on the right, a `gradient-neutral-dark-top-bottom` panel with the screen in a `denim-950` frame (28 px corners, `shadow-2xl`) that runs off the edge.
-21. `content-list-radar.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=140-1390)): points and how two options compare. On `amethyst-950`, the title with a key phrase in `amethyst-500`, a lead and four bullets; on the right, a six-axis radar chart, `white` rings and spokes, two series in `cerulean` and `pomegranate`, with its legend.
-22. `content-agenda.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=161-1425)): what's in the deck. On white, the eyebrow and title; below, four sections in rows 1696 px wide split by `gray-200` lines (1 px, 32 px above and below the content): a 120 px wide number in `denim` (`text-6xl-bold`), then, 48 px on, the section's title (`text-4xl-semibold`) and one line on what it covers (`text-xl`, `foreground-muted`). Has the footer.
+19. `content-roadmap.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=140-1316)): a plan over time. On `gradient-neutral-dark-1`, the eyebrow, title and lead; below, four periods split by dashed lines (`white` at 30%, 1 px, 6 px dashes 8 px apart), and workstreams as 56 px pills placed over the periods they span: `gradient-soft-*` with `gray-900` text, or `cerulean` with white text.
+
+   ⚠️ In Figma, the lines' white is #FFFFFF unbound, the value of `white`, which the design system uses, and the last line, closing the fourth period, is 2 px where the others are 1. To do: bind the lines to `white` in Figma, and confirm the last line's width.
+20. `content-title-screenshot.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=140-1364)): a product or project and its screen. On white, the eyebrow, a large title and a lead, and a line for the confidentiality notice; on the right, a `gradient-neutral-dark-top-bottom` panel with the screen in a frame of `white` at 30% (28 px corners, `shadow-2xl`) that runs off the edge.
+
+   ⚠️ In Figma, the frame's white is #FFFFFF unbound, the value of `white`. To do: bind it to `white` in Figma.
+21. `content-list-radar.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=140-1390)): points and how two options compare. On `gray-800`: the white corner logo; the eyebrow in white after a 64 px rule, 2 px thick, in `gradient-spectrum-to-right`; the title in white with a key phrase in `gray-400`, a lead in `slate-300` and four bullets with white dots (the [list](#lists)). On the right, a six-axis radar chart: `gray-600` rings and spokes, two series with 3 px outlines, `cerulean` (its area at 25%) and `amethyst-500` (its area `amethyst-600` at 20%), and the axis labels in `gray-50`; below, the legend, its names in white `text-lg-semibold`.
+
+   ⚠️ In Figma, the second series' area is #AD16DB unbound: the value of `amethyst-600`, which the design system uses. To do: bind it to `amethyst-600` in Figma.
+22. `content-agenda.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=161-1425)): what's in the deck. On white, the eyebrow and title; from 288 px, four sections in rows 1696 px wide split by `gray-200` lines (1 px, 32 px above and below the content): an 88 px wide number (`text-6xl-bold`) in gradient text, `gradient-spectrum-to-right`'s colors and stops drawn over the box's first 49 px, so a number runs from `cerulean` to `pomegranate` and its second digit is `pomegranate`; then, 64 px on, the section's title (`text-4xl-semibold`) and one line on what it covers (`text-xl`, `foreground-muted`). Has the footer.
 23. `content-about.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=161-1470)): who we are. On white, the eyebrow and a title in two lines at most on the left (720 px); from 960 px, a statement in four lines at most (`text-4xl`, `foreground-muted`), one line that sums it up (`text-4xl`), and the key facts as label and value rows split by `gray-200` lines (`text-lg-semibold` labels 200 px wide, `text-lg` values in `foreground-muted`). Has the footer.
 24. `content-four-questions.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=161-1510)): four questions to consider. On white, the eyebrow and title; from 400 px down, four 406 px columns 24 px apart, each a 240 px `denim-50` circle holding a 96 px icon slot and, 40 px below, the question centered (`text-3xl-medium`, three lines at most). Has the footer.
 25. `content-three-needs.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=161-1551)): three needs and why they matter. On white, the eyebrow and title; from 360 px down, three 544 px columns 32 px apart, each a `denim` card ("To" in `denim-100`, `text-xl-medium`, then the goal in white, `text-4xl-bold`), a 40 px `foreground` circle with a white down arrow (the `Arrow / Down` component, Lucide's `arrow-down`), and a 320 px `gray-50` card with one or two sentences (`text-3xl`) whose key words are in `denim`. Has the footer.
@@ -220,8 +227,15 @@ Twenty-two designed content slides that show how the brand's colors, type and gr
 28. `content-quote-spectrum.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=169-1551)): the same on `gradient-spectrum-to-bottom-right`, the mark and the role in white.
 29. `content-quote-amethyst.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=169-1578)): the same on `amethyst-950`, the mark in `amethyst-500`.
 30. `content-quote-light.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=169-1605)): the same on white, without the corner logo: the mark in the eyebrow's gradient, the quote and name in `foreground`, the role in `foreground-muted`, the column from 324 px down. Has the footer.
+31. `content-history.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=180-1598)): our history, the industries we serve and what we do. On white, the eyebrow and a title in three lines at most on the left (720 px); below, from 452 px, three milestones split by `gray-200` lines (1 px, 32 px above and below the content): the year in `denim` (`text-2xl-bold`, 96 px wide), then, 24 px on, the milestone (`text-2xl-bold`) and one or two lines on it (`text-xl`, `foreground-defined`). From 960 px, "Industries" (`text-2xl-bold`) over a wrapping row of tags 10 px apart (the [`Tag`](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=180-1622) component: `text-xl` in white on `gray-600`, 6 / 20 px padding, fully rounded); from 440 px, "What we do" (`text-2xl-bold`) with one line under it (`text-xl`, `foreground-defined`), then the services stacked 16 px apart (the [`Service card`](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=180-1624) component: `gray-50`, a 5 px `denim` edge on the left, 20 / 24 px padding, `text-xl-semibold`). Has the footer.
+32. `content-figures-columns.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=184-1634)): key figures, then the areas behind them. A layout any deck can use. On white, the eyebrow and a one-line title (`text-7xl-bold`) from 104 px down; from 278 px, four figures in 380 px columns 48 px apart, each a 48 px icon in `denim` and, 32 px below, the figure (Geist 650, 80 px on a 64 px line, letter spacing −1 px) and its caption (`text-3xl-bold`), 8 px apart, both in `denim`; from 528 px, three `gray-100` cards 24 px apart, as tall as the tallest, with `radius-6` (24 px) corners and 32 px padding (40 px at the bottom): the area's name (`text-4xl-bold`, `gray-900`), centered, and, 32 px below, three bullets (the [list](#lists) at `text-2xl`, its dot 15 px down, in `foreground-strong`). The source sits at 916 px (`text-base`, `foreground-muted`). Has the footer.
 
-ℹ️ Slides 17 to 25 were designed from outside references, redrawn in the brand's colors, type and components; their source's brands, text and images aren't kept. Slides 26 to 30 were designed in the brand's direction with no outside reference. A quote on a slide is only one its author approved for use, word for word. In Figma, their charts and icons are the `Chart / Bar`, `Chart / Legend item`, `Roadmap / Bar`, `Icon slot` and `Arrow / Down` components, beside `List item` on the Content page.
+   ⚠️ In Figma, the captions are #1866F7 unbound, the value of `denim`, which the design system uses; the icons are Lucide's `earth`, `square-user-round`, `book-open-text` and `circle-dollar-sign`, which the design system leaves as icon slots until the brand's icons are exported. The cards' 24 px corners are a raw value, the value of `radius-6`. To do: bind the captions to `denim` and the corners to `radius-6` in Figma.
+33. `content-four-columns-cards.png` ([Figma](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=186-2406)): four points that build to one, as cards. Slide 11's content and type in four cards with 56 px corners, from 363 px down, 40 px from the slide's sides and 24 px apart (442 × 629 px), with 40 px padding (88 px at the bottom): three in `gray-50` with `foreground` text, the third, with the figure, in `pomegranate` with `white` text, its line in `text-3xl-medium`. Each card's number, or its label and 128 px figure, sits at the top, its title (`text-4xl-semibold`) and line (`text-xl`), 32 px apart, from 351 px down in the card.
+
+   ⚠️ In Figma, the cards' 56 px corners are a raw value: the radius tokens stop at `radius-8` (32 px) and `radius-full`. To define: a radius token for 56 px, or the cards on an existing one.
+
+ℹ️ Slides 17 to 25 were designed from outside references, redrawn in the brand's colors, type and components; their source's brands, text and images aren't kept. Slides 26 to 30 were designed in the brand's direction with no outside reference; slides 31 and 32 were adjusted in Figma from slides of the first deck built with the system, their words and figures replaced by placeholders; slide 33 is slide 11 redrawn as cards. A quote on a slide is only one its author approved for use, word for word. In Figma, their charts and icons are the `Chart / Bar`, `Chart / Legend item`, `Roadmap / Bar`, `Icon slot`, `Arrow / Down`, `Tag` and `Service card` components, beside `List item` on the Content page.
 
 ✅ **Resolved:** the timeline or roadmap pattern has its reference, slide 19.
 
@@ -229,7 +243,7 @@ Twenty-two designed content slides that show how the brand's colors, type and gr
 
 ✅ **Resolved:** the single column and quote patterns have their references: slide 26, and slides 27 to 30 (on `denim-950`, the spectrum, `amethyst-950` and white).
 
-⚠️ **Gap:** the big numbers (120 to 260 px), the eyebrow's 24 / 28 px and its letter spacing aren't on the type scale or in the tokens.
+⚠️ **Gap:** the big numbers (120 to 260 px, and slide 32's 80 px on a 64 px line), the eyebrow's 24 / 28 px and its letter spacing aren't on the type scale or in the tokens.
 
 ⚠️ **Gap:** the reference slides hold placeholder and generic text (lorem ipsum, "[Company]"; text from client decks was replaced) and sample figures and chart shapes. They show the composition only: a new slide never reuses their numbers or words as facts.
 
@@ -240,8 +254,8 @@ The reference set comes in three layouts. Each one is a design system component 
 ℹ️ Their source is the same [Content](https://www.figma.com/design/QPbgTQK6WYk8UcJccYuYXo/archielabs-brand.ds?node-id=84-1142) page; each preview tile names the image of the slide it rebuilds.
 
 1. **ContentSplit:** a panel, full height, beside a white side; dark except on the leader's profile, whose panel is `gray-50`. Slides 1, 2, 9, 13, 14, 15, 16 and 20 of the set (the leader's profile and the product screen put their panel on the right).
-2. **ContentDark:** a dark or colored background from edge to edge (`denim-950` or its gradient to `denim-900`, or `amethyst-950`, `gradient-neutral-dark-1` and `gradient-spectrum-to-bottom-right`), the words on the left or above, the art on the right or below. Slides 4, 5, 6 (dark), 7 (both), 19, 21 and 27 to 29.
-3. **ContentLight:** white, or `gray-200`, with color blocks, columns and cards, most of them running to the slide's edges. Slides 3, 6 (light), 8, 10, 11, 12, 17, 18, 22 to 26 and 30.
+2. **ContentDark:** a dark or colored background from edge to edge (`denim-950` or its gradient to `denim-900`, or `amethyst-950`, `gray-800`, `gradient-neutral-dark-1` and `gradient-spectrum-to-bottom-right`), the words on the left or above, the art on the right or below. Slides 4, 5, 6 (dark), 7 (both), 19, 21 and 27 to 29.
+3. **ContentLight:** white, or `gray-200`, with color blocks, columns and cards, most of them running to the slide's edges. Slides 3, 6 (light), 8, 10, 11, 12, 17, 18, 22 to 26 and 30 to 33.
 
 **Shared parts,** one CSS for the three layouts:
 
@@ -267,11 +281,77 @@ How the patterns above are written as a Claude Slides deck, so Slides draws them
 - **Gradient text** (the eyebrow, the footer's section name): `background: <the gradient>; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent`, keeping `color` as the fallback (`brand-prominent`). The text's box must be as wide as its words, `align-self: flex-start` in a flex column or `display: inline-block`: a box that fills the column spreads the gradient past the words, and they show only its first color.
 - **Divider number:** the image `divider-number-<NN>.svg` (in the design system's `SlideParts` asset group), 01 to 09, an `<img>` pinned at 164 px from the left and 165 px from the top, at the file's own size (139 px high). Style D's large number is `divider-d-number-<NN>.svg`, 01 to 04, pinned at 472 px from the left and 246 px from the top, 835 px high. Slides has no text outline, and an SVG can't hold live text.
 - **Logos:** the PNG files as `<img>`, sized by height with `object-fit: contain`. The files are 3588 × 449 px and hold the whole logo, with the "Labs" badge where it rises 12.1% of the frame's height above Figma's logo frame. So a logo is placed at its frame's top and left, 1.121 × the frame's height, and lifted by the overhang (`margin-top`, or a smaller `top`): the 60 px cover frame is 67.3 px high and 7.3 px higher, the 28 px frame 31.4 and 3.4, the footer's 24 px frame 26.9 and 2.9, the Thank you's 64 px frame 72 and 8. Sized to the frame, the logo comes out 11% small and low.
+- **Bullets are blocks:** a list's dot is a painted `<div>` beside the text's `<p>`, never a `<span>` inside it: inside a line, Slides keeps only color, bold, italic and underline, so a sized or painted span disappears ("Lists").
+- **Text color on a styled slide:** the slide CSS gives every slide `foreground` text (`section.slide { color }`). A style or background that changes it (a dark Thank you, a dark content slide) sets the color with `section.slide.<style>`, on each text element, or in the section's `style` attribute, never with one class (`.ty-dark { color }`): one class is weaker than `section.slide`, and the text stays `foreground` on the dark background.
 - **Shadows:** a CSS `filter: drop-shadow(…)` on the `<img>`, one per Figma shadow (the Thank you's white logo). Its blur is Figma's blur value.
 - **Charts and diagrams:** shapes in an `<svg>`, their labels as text placed over it; an SVG's own text doesn't load fonts.
 - **Small text:** the brand's 16 and 20 px sizes (the footer's section name, list text) are below Slides' advice of 24 px at least. They follow the brand.
 
 ⚠️ **Gap:** the reference slides' icons aren't exported, and Slides' own icon set isn't the brand's. A slide that needs one leaves the layouts' icon slot. Only the Thank you's two icons, Lucide's `mail` and `smartphone`, are exported, to `SlideParts`. The `Pictogram / Person` component is drawn as an SVG path in the layout components ("Content slide layouts").
+
+## Changing a slide's design on request
+
+In a deck, someone on a slide can ask for a new design for it without saying which: "give me another version", "refresh", "swap design", "try another layout", "convert to dark", "make it light". These are the rules for those requests. Claude Slides tells Claude which slide the person is on (its id and title); this section says what the new design is.
+
+**Finding the slide's design.** Every slide in the design system's previews carries `data-ref`, the name of its reference image without `.png` (`content-about`, `cover-dark`, `divider-b`, `thank-you-light`). A slide copied from a preview keeps it. A slide without it is matched to the reference it looks most like, from the descriptions in "Content slides: the reference set".
+
+**For every request:**
+
+- **The slide is replaced in place:** same id, same position in the deck. Asked to go back, Claude restores it as it was before the change.
+- **The content stays:** the eyebrow, title, words, figures, sources, the footer's section name and page number, and the person's own edits. Nothing is invented to fill a design, and nothing is dropped to fit one: a design that can't hold the content is skipped.
+- **Repeated parts follow the content:** a design's cards, columns, points or figures are repeated or removed to match the slide's count.
+- **The new `data-ref`** names the design used, and the reply says which one it is.
+- **Every text is checked against its background** before the change is handed over: render the slide, and read each text element's computed color. On a dark background no text may be `foreground` (#1B212D) or another dark gray; on a light one no text may be `white`. A text that fails takes the tone's color below, set as "Text color on a styled slide" says.
+
+**Another version** ("another version", "refresh", "swap design", "try another layout"): the next design with the slide's purpose, in the order listed below, starting after its current one and going back to the start after the last. Asking again moves on to the next. A slide that fits several purposes takes the one its content shows most.
+
+- **Key figures:** 1, 2, 3, 10, 18, 32.
+- **Sizes, shares and ratios:** 3, 4, 5, 6 (dark, light), 9.
+- **Change over time and charts:** 7 (both), 8, 17, 18, 21.
+- **Points, reasons or principles:** 11, 33, 12, 13, 17, 25, 26.
+- **Questions or topics for the audience:** 14, 15, 24.
+- **Plans, phases and history:** 8, 19, 31.
+- **Who we are and people:** 16, 23, 31, 32.
+- **A product or project:** 20.
+- **Agenda:** 22.
+- **Quote:** 27, 28, 29, 30.
+- **Cover:** the five styles, Light, Dark, Spectrum 1, 2 and 3. **Section divider:** styles A to D, keeping the section's accent. **Thank you:** Light, Dark and Spectrum 1.
+
+A purpose with one design (a product, the agenda) has no other version: Claude says so and offers a dark or light one.
+
+**Dark** ("convert to dark", "dark version", "make it dark"):
+
+- **Cover:** Dark, Spectrum 1, 2 or 3, picked at random. **Thank you:** Dark or Spectrum 1, at random.
+- **A content slide keeps its composition** on a dark background picked at random from the content slides' dark set, not the one it has now: `denim-950`, the `denim-950` to `denim-900` gradient (top to bottom), `amethyst-950`, `gray-800`, `gray-900`, `gradient-neutral-dark-1` and `gradient-deep-denim`.
+- **Colors on the dark background,** as the dark references draw them:
+  - The title and text take `white`, and `foreground-muted` text takes `slate-300`.
+  - The eyebrow takes `white`.
+  - A key phrase in the title takes `cerulean`: `amethyst-500` on `amethyst-950`, `gray-400` on `gray-800`.
+  - Bullet dots take `white`.
+  - A chart's lines take `white` and its areas the series color at 25% ("Charts" above).
+  - The footer gives way to the white corner logo, top left at 112 px.
+- **A split slide** (a panel beside a white side) changes its panel: a light panel takes a dark background from the set.
+
+**Light** ("convert to light", "light version", "make it light"):
+
+- **Cover:** Light. **Thank you:** Light.
+- **A content slide keeps its composition** on `white` or `gray-200`, picked at random, not the one it has now.
+- **Colors on the light background:**
+  - The title and text take `foreground`, and `slate-300` text takes `foreground-muted`.
+  - The eyebrow takes `gradient-spectrum-to-right`, as gradient text.
+  - A key phrase loses its color.
+  - Bullet dots take the text's color.
+  - A chart's lines and areas take its series colors, `denim` first ("Charts" above).
+  - The corner logo takes `archielabs-logo-gradient-black.png`; a slide with a chart or cards takes the footer instead ("Footer").
+- **A split slide's** dark panel takes `gray-50`, as on the leader's profile (16), with its text in `foreground`.
+
+A slide already in the tone asked for keeps it. Claude says so and offers another version.
+
+✅ **Resolved:** a request for a new design on the slide the person is on replaces that slide in place. "Another version" moves through the designs that share the slide's purpose. "Dark" and "light" keep the composition on a background picked at random from the brand's dark or light set.
+
+⚠️ **Gap:** only some content slides have a design in both tones (the pictogram, slide 6; the quote, 27 to 30), so dark and light versions of the others follow the color rules above, not a design. A part the rules don't cover keeps its colors: a light card, a gray line, a chart's series. Claude names those parts in its reply so the person can check them. To define in Figma: dark and light designs for the slides where the rules don't read well.
+
+⚠️ **Risk:** Claude Slides decides when to read the design system during a revision. To find these rules, a deck built with the system starts its `project/deck.css` with a comment that names the Archie Labs Design System and this section, and each slide keeps its `data-ref`. Untested: whether Claude reads them before a "dark" or "another version" request without being told to use the design system.
 
 ## Still to define
 

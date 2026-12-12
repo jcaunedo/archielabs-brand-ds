@@ -1,5 +1,6 @@
   /* Content slide parts (slides.md, "Content slide layouts"), shared by ContentSplit, ContentDark and ContentLight.
      Positions are Figma's, in px on the 1920 × 1080 canvas; colors are var(--<token>). */
+  /* The default text color. A slide style that changes it sets color on section.slide.<style> (or on each text element), never on a single class, which loses to this rule (DESIGN.md, "A slide style sets its text color where it wins") */
   section.slide { width:1920px; height:1080px; position:relative; overflow:hidden; font-family:Geist, sans-serif; color:var(--foreground); background:var(--white); }
   section.slide p, section.slide h1, section.slide h2, section.slide h3 { margin:0; }
   .pin { position:absolute; }
@@ -64,8 +65,9 @@
   .footer-page { font-size:24px; line-height:32px; font-weight:350; color:var(--slate-300); }
   /* Bulleted list (slides.md, "Lists"): a 6 px dot at the x-height of the first line, text 12 px after it, list-gap between points */
   .list { display:flex; flex-direction:column; gap:8px; }
-  .li { position:relative; padding-left:18px; font-size:20px; line-height:28px; font-weight:350; }
-  .li-dot { position:absolute; left:0; top:12.7px; width:6px; height:6px; border-radius:50%; background:currentColor; }
+  /* A point is a row: the dot is a painted <div> of its own, the text a <p>. Claude Slides drops a sized or painted <span> inside a line, so a dot inside the <p> disappears (DESIGN.md, "Slide bullets are blocks, never spans in the text") */
+  .li { display:flex; align-items:flex-start; gap:12px; font-size:20px; line-height:28px; font-weight:350; }
+  .li-dot { flex:none; width:6px; height:6px; margin-top:12.7px; border-radius:50%; background:currentColor; }
   /* Charts (Figma: Chart / Bar, Chart / Legend item): series in denim, cerulean, amethyst, then pomegranate */
   .legend { display:flex; gap:32px; }
   .legend-item { display:flex; align-items:center; gap:12px; font-size:18px; line-height:28px; font-weight:350; color:var(--foreground-muted); }

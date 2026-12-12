@@ -1,6 +1,6 @@
 # ContentDark
 
-The content slide dark from edge to edge (`denim-950` or its gradient to `denim-900`, or `gradient-neutral-dark-1`, `amethyst-950` and `gradient-spectrum-to-bottom-right`): the words on the left or above, a chart, diagram or quote on the right or below. Its preview rebuilds the ten reference slides of this kind, as HTML to start from.
+The content slide dark from edge to edge (`denim-950` or its gradient to `denim-900`, or `gradient-neutral-dark-1`, `amethyst-950`, `gray-800` and `gradient-spectrum-to-bottom-right`): the words on the left or above, a chart, diagram or quote on the right or below. Its preview rebuilds the ten reference slides of this kind, as HTML to start from.
 
 Its rules are in `slides.md`, "Content slide layouts" and "Content slides: the reference set"; its source is the Content page of Figma's `archielabs-brand.ds`. The images of the slides as designed are in `assets/SlideReferences/`, named in each tile's caption.
 

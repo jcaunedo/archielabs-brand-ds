@@ -25,13 +25,14 @@
   .ty-contact img { width:24px; height:24px; }
   .ty-site { position:absolute; left:0; top:950px; width:1920px; text-align:center; font-size:24px; line-height:32px; font-weight:350; }
   /* Light: gradient-neutral-light */
-  .ty-light { background:linear-gradient(180deg, #E2E2E2 0%, #FFFFFF 100%); color:var(--foreground); }
+  /* Each style sets its text color on section.slide.<style>: a one-class rule loses to the slide CSS's section.slide { color } (DESIGN.md) */
+  section.slide.ty-light { background:linear-gradient(180deg, #E2E2E2 0%, #FFFFFF 100%); color:var(--foreground); }
   .ty-light .ty-site { color:var(--denim); }
   /* Dark: gradient-neutral-dark-1 */
   .ty-dark { background:linear-gradient(180deg, #444C56 0%, #111B28 100%); }
   /* Spectrum 1: gradient-spectrum-to-bottom-right */
   .ty-spectrum-1 { background:linear-gradient(to bottom right, #0083D5 3.5%, #0742AC 30%, #9200BA 66.2%, #CD0004 99.5%); }
-  .ty-dark, .ty-spectrum-1 { color:var(--white); }
+  section.slide.ty-dark, section.slide.ty-spectrum-1 { color:var(--white); }
   /* The white logo's long shadow, as designed (not a token; Figma's five drop shadows) */
   .ty-dark .ty-logo, .ty-spectrum-1 .ty-logo { filter:drop-shadow(-12.8px 10.7px 36.4px rgba(0,0,0,.4)) drop-shadow(-50.9px 42.8px 66.4px rgba(0,0,0,.35)) drop-shadow(-114px 96.4px 89.9px rgba(0,0,0,.21)) drop-shadow(-202.9px 171.3px 106.5px rgba(0,0,0,.06)) drop-shadow(-317.4px 268.2px 116.2px rgba(0,0,0,.01)); }
   /* ---- end of slide CSS ---- */
@@ -40,7 +41,7 @@
 <body>
 <div class="grid">
 <figure class="tile"><figcaption>Style=Light (default)</figcaption><div class="frame">
-<section class="slide ty-light">
+<section data-ref="thank-you-light" class="slide ty-light">
 <img class="ty-logo" src="{{blob:Logos/archielabs-logo-gradient-black.png}}" data-asset="assets/Logos/archielabs-logo-gradient-black.png" alt="Archie Labs">
 <h1 class="ty-title">Thank you</h1>
 <p class="ty-name">[Presenter name]</p>
@@ -52,7 +53,7 @@
 </section>
 </div></figure>
 <figure class="tile"><figcaption>Style=Dark</figcaption><div class="frame">
-<section class="slide ty-dark">
+<section data-ref="thank-you-dark" class="slide ty-dark">
 <img class="ty-logo" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
 <h1 class="ty-title">Thank you</h1>
 <p class="ty-name">[Presenter name]</p>
@@ -64,7 +65,7 @@
 </section>
 </div></figure>
 <figure class="tile"><figcaption>Style=Spectrum 1</figcaption><div class="frame">
-<section class="slide ty-spectrum-1">
+<section data-ref="thank-you-spectrum-1" class="slide ty-spectrum-1">
 <img class="ty-logo" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
 <h1 class="ty-title">Thank you</h1>
 <p class="ty-name">[Presenter name]</p>

@@ -1,9 +1,9 @@
 <!--
 Created: Dec 02, 2026
 Created by: Julio Caunedo
-Last updated: Dec 10, 2026
-Latest update: `documents/` and `explorations/` are ignored by Git, kept locally. The repository is the design system's only source: "The design system is built from the repository" describes `design-system/`, `assets/slide-parts/`, `assets/slide-references/` and `scripts/design_system.py`, the first script, in Python. Why: the maintainer wanted the design system rebuildable from the repository with no connection to Figma; the reference slides' client-like text was replaced with generic text first.
-Recent updates: earlier the same day, the divider numbers and slide images went from Figma straight to the design system, and `deliverables/presentations/SPEC.md` was created with the slide footer and lists, and "Tokens" named the `listGap` family. Dec 02: no approval step, so `foundations/` and `assets/` are no longer drafts, and "From Figma" says a sync brings what Figma holds as it is. Earlier that day, `foundations/` was created with `tokens.json` in the exact shape the Design System reads, and "Platform check" recorded the first test publish.
+Last updated: Dec 11, 2026
+Latest update: `assets/logo-covers/` holds the 20 logo covers from Figma's Logo Covers page, published as the design system's LogoCovers group.
+Recent updates: On Dec 10, `documents/` and `explorations/` became local only (ignored by Git), and "The design system is built from the repository" described `design-system/`, `assets/slide-parts/`, `assets/slide-references/` and `scripts/design_system.py`, so the design system can be rebuilt with no connection to Figma. Earlier that day, the divider numbers and slide images went from Figma straight to the design system, and `deliverables/presentations/SPEC.md` was created.
 Scope: how this repository is organized and how its parts (foundations, guidelines, deliverable modules, the design system, skills, validation, distribution) work together.
 Purpose: let anyone, person or agent, find where a thing lives and what it depends on, and add a format or content type without restructuring the repository.
 -->
@@ -34,6 +34,7 @@ archielabs-brand-ds/
 │   ├── README.md            The brand book the design system opens with
 │   └── tokens.json          Colors, type, spacing, radius, shadows, gradients (format: PRD.md, "Design requirements")
 ├── assets/              Logo and image files, from Figma. Planned: icons, fonts
+│   ├── logo-covers/         The logo centered on each brand gradient, one image per gradient (PNG)
 │   ├── slide-parts/         Pieces Claude Slides can't draw: the outlined divider numbers (SVG)
 │   └── slide-references/    Images of the designed covers, dividers and content slides (PNG)
 ├── design-system/       The design system's own files: components, asset group READMEs, the asset index (assets.json)

@@ -1,9 +1,9 @@
 <!--
 Created: Dec 02, 2026
 Created by: Julio Caunedo
-Last updated: Dec 11, 2026
-Latest update: new rule "The cover's logo is inline SVG". It fixes the design system's card thumbnail on claude.ai, which showed a broken image. Why: the thumbnail renderer can't load uploaded pictures.
-Recent updates: Earlier the same day, "Diagonal gradients run corner to corner" made HTML write diagonal gradients with a corner keyword, since Figma draws them corner to corner, and "Every logo is placed by the PNG, not Figma's frame" extended the Thank you's logo rule to the cover, the footer and the corner logo. On Dec 10, "Content layouts share one CSS, written in at build" and "Big figures sit where Figma draws them" came with the three content layout components.
+Last updated: Dec 12, 2026
+Latest update: new rule "Slide bullets are blocks, never spans in the text". It fixes bullets missing from decks built in claude.ai. Why: Claude Slides drops a sized or painted span inside a line.
+Recent updates: Earlier on Dec 12, "A slide style sets its text color where it wins" fixed a Thank you switched to Spectrum 1 whose text stayed dark. On Dec 11, "The cover's logo is inline SVG" fixed the design system's card thumbnail, and "Diagonal gradients run corner to corner" made HTML write diagonal gradients with a corner keyword.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -140,6 +140,14 @@ This file has two jobs:
 
 **Check:** in `List item`, the Bullet frame is top-aligned with `paddingTop` 12.7, and the dot's center is 15.7 px below the top of the text. No text on a slide uses Figma's list option (`listOptions.type` is `NONE` for every segment); each list is a frame whose `itemSpacing` is bound to `list-gap`; and every text style's `listSpacing` equals `list-gap`.
 
+### Slide bullets are blocks, never spans in the text
+
+**Rule:** in the design system's slide HTML (and every deck built from it), a bulleted point is a flex row of two blocks: `<div class="li"><div class="li-dot"></div><p>Point</p></div>`. The dot is a painted `<div>` of its own (6 px, `currentColor`, `margin-top: 12.7px` for the 28 px line), the text a `<p>`.
+
+**Why:** Claude Slides keeps only color, bold, italic and underline on a phrase inside a line; a size, padding or paint needs a block of its own. The old markup put the dot as an absolute `<span class="li-dot">` inside the `<p>`, which renders in a browser but is dropped when Claude Slides builds the slide, so points in claude.ai decks showed no bullet. Moving the dot back "into the text" to save a wrapper brings the bug back.
+
+**Check:** `grep -rn '<span class="li-dot"' design-system` finds nothing. In `partials/content-parts.css`, `.li` is `display:flex` with `gap:12px`, and `.li-dot` is `flex:none` with a `margin-top`, not `position:absolute`. A rendered preview shows the dot's center 15.7 px below the top of a 28 px line, as in Figma's `List item`.
+
 ### Gradient text needs a box as wide as its words
 
 **Rule:** on a Claude Slides deck, text the design fills with a gradient (the eyebrow, `gradient-spectrum-to-right`; the footer's section name, `gradient-denim-amethyst-pomegranate-to-bottom-left`) is CSS gradient text (`background-clip: text`, `-webkit-text-fill-color: transparent`, `color` as the fallback), and its box hugs the words: `align-self: flex-start` in a flex column, or `display: inline-block`.
@@ -192,6 +200,14 @@ This file has two jobs:
 **Why:** the "Labs" badge rises above Figma's logo frame (12.1% of its height, and about 1.7% past its right edge), and the exported PNG holds the whole logo, badge included. Sizing the PNG to the frame's height, as Figma's frame values suggest, makes the logo 11% smaller than designed and puts it low.
 
 **How to check:** render a preview over its reference image (`cover-light.png`, `content-four-cards.png` for the footer, `content-growth-curve.png` for the corner logo, `thank-you-light.png`) with a difference blend: the logo's edges line up. When a slide is synced again from Figma, take the logo's frame and apply the factor, never the frame's height as is.
+
+### A slide style sets its text color where it wins
+
+**Rule:** the shared slide CSS gives every slide `foreground` text with `section.slide { color: var(--foreground) }` ([design-system/partials/content-parts.css](design-system/partials/content-parts.css)). A slide style or background that changes the text color sets it on `section.slide.<style>` (as `section.slide.dark` and `section.slide.ty-dark` do), on each text element (as the cover does: `.cover-dark .cover-title`), or in the section's `style` attribute. Never with one class: `.ty-dark { color: white }`.
+
+**Why:** `section.slide` (a tag and a class) outweighs one class, so a one-class rule loses and the text keeps `foreground` on a dark background. It happened on a deck's Thank you switched to Spectrum 1: the background and logo changed, and "Thank you", the name and the contact stayed dark. The previews alone didn't show it, because they don't set a color on `section.slide`; decks copy the shared CSS, which does.
+
+**How to check:** in the previews and in a deck's CSS, every rule that sets `color` on a slide's style class starts with `section.slide.`; `grep -n "^\s*\.ty-\(dark\|spectrum\)[^ ]*\s*[,{]" design-system/components/SlideThankYou/preview.html` finds nothing. On a dark slide, no text renders in `foreground` (#1B212D).
 
 ### Diagonal gradients run corner to corner
 

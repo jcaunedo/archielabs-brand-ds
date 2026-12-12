@@ -148,6 +148,14 @@ This file has two jobs:
 
 **Check:** `grep -rn '<span class="li-dot"' design-system` finds nothing. In `partials/content-parts.css`, `.li` is `display:flex` with `gap:12px`, and `.li-dot` is `flex:none` with a `margin-top`, not `position:absolute`. A rendered preview shows the dot's center 15.7 px below the top of a 28 px line, as in Figma's `List item`.
 
+### The roadmap's period lines are separate elements
+
+**Rule:** on slide 19 (`content-roadmap`), each dashed period line is its own element: in the design system's preview a 1 px wide `.pin` box with `border-left:1px dashed rgba(255,255,255,.3)` (the last one 2 px), and in a deck a box like it or an `x-connector`. Never one `<svg class="chart">` drawing all five lines over the whole slide.
+
+**Why:** with one drawing for all of them, a person editing a deck in Claude Slides can't select, move or delete one line on its own. The lines were one SVG until Julio changed it on claude.ai (Dec 12, 2026). Going back to one SVG "to keep the dash pattern exact" (6 px dashes 8 px apart, which a CSS dashed border only approximates) brings the problem back.
+
+**Check:** in `design-system/components/ContentDark/preview.html`, the `content-roadmap` section has no `<svg class="chart">`, and five `.pin` boxes at left 113, 537, 961, 1385 and 1807 px, top 520 px, 460 px high.
+
 ### The eyebrow's rule sits where Figma draws it, not centered
 
 **Rule:** in `ContentDark`, the rule before an eyebrow (`.eyebrow-rule > span`, 64 px in `gradient-spectrum-to-right`) is top-aligned in the 28 px eyebrow line: 4 px thick, 10 px down (slides 5 and 19); 2 px thick, 12 px down (slide 21, inline).

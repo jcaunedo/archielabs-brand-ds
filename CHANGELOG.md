@@ -58,6 +58,7 @@ Meaningful changes to the Archie Labs Brand & Communications System: brand stand
 
 ### Changed
 
+- Reference slide 10's word sits at 102, 84 px (was 112, 64), and slide 4's two outer circles moved 20 px and 12 px down and to the left (the outer one to 823, −202 px, the middle one to 914, 110 px). Moved by a person in the test deck, then made the design in Figma; in the `ContentLight` and `ContentDark` previews and `content-big-word-bars.png` and `content-market-circles.png`.
 - Reference slide 19's period lines are each their own element (a 1 px dashed box, or an `x-connector` in a deck), no longer one drawing over the whole slide, so a person can select, move or delete one ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), 19). Made in the design system on claude.ai, then brought into the repository; in the `ContentDark` preview.
 - Reference slide 33's cards have `radius-8` (32 px) corners, no longer 56 px, which no radius token had ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), 33). In Figma, the `ContentLight` preview and `content-four-columns-cards.png`.
 - One logo a slide: a slide with the footer has no corner logo; the footer's logo is its only one ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Footer").

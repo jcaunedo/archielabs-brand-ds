@@ -599,9 +599,9 @@
           "name": "content-market-circles.png",
           "source": "assets/slide-references/content-market-circles.png",
           "type": "image/png",
-          "blob": "aee97376fb976658dd370aa5ab7f2802",
-          "size": 92882,
-          "sha256": "609161e4b0a015538c0f62f6b0ccb55137b8adf70aaa7a47b6dc616f85dc8dea"
+          "blob": "63946d1bba77a63aca611528c97cd860",
+          "size": 93824,
+          "sha256": "2bbfc58e04ccd295f02dc21d307020774d075888a7c90eef1c59ae2f9981a3dd"
         },
         {
           "name": "content-dot-circle.png",
@@ -663,9 +663,9 @@
           "name": "content-big-word-bars.png",
           "source": "assets/slide-references/content-big-word-bars.png",
           "type": "image/png",
-          "blob": "e268efd689e3b752cd3fd0ac553f929f",
-          "size": 59372,
-          "sha256": "418dbc29815efe4f58d1d22d21a42eafbe13d02d20bd7a0730f4715744859945"
+          "blob": "a3b3c697012e8cb9109e1d4d69895d8c",
+          "size": 59364,
+          "sha256": "259829878895b9efed9724f8ed9250750c9b6b51030814ac356e3d62b50c351b"
         },
         {
           "name": "content-four-columns.png",

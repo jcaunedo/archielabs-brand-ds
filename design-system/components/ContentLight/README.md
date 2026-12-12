@@ -1,6 +1,6 @@
 # ContentLight
 
-The content slide on white (or `gray-200`), where color blocks, columns and cards carry the structure, most of them running to the slide's edges. Its preview rebuilds the eight reference slides of this kind, as HTML to start from.
+The content slide on white (or `gray-200`), where color blocks, columns and cards carry the structure, most of them running to the slide's edges. Its preview rebuilds the fourteen reference slides of this kind, as HTML to start from.
 
 Its rules are in `slides.md`, "Content slide layouts" and "Content slides: the reference set"; its source is the Content page of Figma's `archielabs-brand.ds`. The images of the slides as designed are in `assets/SlideReferences/`, named in each tile's caption.
 

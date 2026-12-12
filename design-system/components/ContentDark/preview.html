@@ -1,4 +1,4 @@
-<!-- @dsCard group="Slides" height=940 -->
+<!-- @dsCard group="Slides" height=1570 -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -151,32 +151,64 @@
 </section>
 </div></figure>
 
-<figure class="tile"><figcaption>Growth over time (content-line-chart.png)</figcaption><div class="frame">
-<section class="slide dark">
+<figure class="tile"><figcaption>Growth over time (content-line-chart.png): denim-950 to denim-900, top to bottom</figcaption><div class="frame">
+<section class="slide dark" style="background:linear-gradient(180deg, var(--denim-950), var(--denim-900));">
 <svg class="chart" viewBox="0 0 1920 1080" aria-hidden="true">
-<defs><linearGradient id="spectrum-line" x1="0" y1="0" x2="1" y2="0"><stop offset="3%" style="stop-color:var(--cerulean);"/><stop offset="26%" style="stop-color:var(--denim);"/><stop offset="67%" style="stop-color:var(--amethyst);"/><stop offset="100%" style="stop-color:var(--pomegranate);"/></linearGradient></defs>
-<line x1="0" y1="935" x2="1920" y2="935" style="stroke:var(--slate-500); stroke-width:1;"/>
-<g style="stroke:var(--slate-400); stroke-width:1;"><line x1="214" y1="930" x2="214" y2="940"/><line x1="702" y1="930" x2="702" y2="940"/><line x1="946" y1="930" x2="946" y2="940"/><line x1="1191" y1="930" x2="1191" y2="940"/><line x1="1435" y1="930" x2="1435" y2="940"/><line x1="1679" y1="930" x2="1679" y2="940"/></g>
+<defs><linearGradient id="lc-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1080"><stop offset="0" style="stop-color:var(--denim-950);"/><stop offset="1" style="stop-color:var(--denim-900);"/></linearGradient><linearGradient id="spectrum-line" x1="0" y1="0" x2="1" y2="0"><stop offset="3%" style="stop-color:var(--cerulean);"/><stop offset="26%" style="stop-color:var(--denim);"/><stop offset="67%" style="stop-color:var(--amethyst);"/><stop offset="100%" style="stop-color:var(--pomegranate);"/></linearGradient></defs>
+<line x1="0" y1="935" x2="1920" y2="935" style="stroke:var(--gray-200); stroke-width:1;"/>
+<g style="stroke:var(--gray-50); stroke-width:1;"><line x1="214" y1="930" x2="214" y2="940"/><line x1="702" y1="930" x2="702" y2="940"/><line x1="946" y1="930" x2="946" y2="940"/><line x1="1191" y1="930" x2="1191" y2="940"/><line x1="1435" y1="930" x2="1435" y2="940"/><line x1="1679" y1="930" x2="1679" y2="940"/></g>
 <circle cx="458" cy="935" r="86" style="fill:var(--white); fill-opacity:.06;"/>
-<circle cx="458" cy="935" r="102" style="fill:none; stroke:var(--slate-600); stroke-width:1; stroke-dasharray:4 4;"/>
+<circle cx="458" cy="935" r="102" style="fill:none; stroke:var(--slate-600); stroke-width:1; stroke-dasharray:4 6;"/>
 <path transform="translate(1224 253)" d="M 0 341 C 78.3 325.2 150.3 307.7 226 267 C 301.7 226.3 375.7 141.5 454 97 C 532.3 52.5 655.7 16.2 696 0" style="fill:none; stroke:var(--cerulean); stroke-opacity:.11; stroke-width:20; stroke-linecap:round;"/>
 <path transform="translate(458 253)" d="M 0 682 C 37.7 646 139 519.3 226 466 C 313 412.7 432 382.8 522 362 C 612 341.2 687.7 356.8 766 341 C 844.3 325.2 916.3 307.7 992 267 C 1067.7 226.3 1141.7 141.5 1220 97 C 1298.3 52.5 1421.7 16.2 1462 0" style="fill:none; stroke:url(#spectrum-line); stroke-width:5; stroke-linecap:round;"/>
-<g style="fill:var(--denim-300); stroke:var(--white); stroke-width:3;"><circle cx="684" cy="719" r="10.5"/><circle cx="1224" cy="594" r="10.5"/><circle cx="1678" cy="350" r="10.5"/></g>
-<circle cx="458" cy="935" r="17" style="fill:var(--denim); stroke:var(--white); stroke-width:4;"/>
-<g style="stroke:var(--white); stroke-width:2;"><line x1="458" y1="862" x2="458" y2="908"/><line x1="1678" y1="262" x2="1678" y2="330"/></g>
+<g style="fill:url(#lc-bg); stroke:var(--white); stroke-width:3;"><circle cx="684" cy="719" r="10.5"/><circle cx="1224" cy="594" r="10.5"/><circle cx="1678" cy="350" r="10.5"/></g>
+<circle cx="458" cy="935" r="17" style="fill:var(--cerulean); stroke:var(--white); stroke-width:4;"/>
+<g style="stroke:var(--white); stroke-width:2;"><line x1="458" y1="862" x2="458" y2="908"/><line x1="1678" y1="246" x2="1678" y2="314"/></g>
 </svg>
-<p class="pin text-xs-medium" style="left:109px; top:955px; color:var(--slate-600);">[0000]</p>
-<p class="pin text-xs-medium" style="left:191px; top:955px; color:var(--slate-400);">[MONTH]</p>
-<p class="pin text-xs-medium" style="left:661px; top:955px; color:var(--slate-400);">[MONTH]</p>
-<p class="pin text-xs-medium" style="left:1148px; top:955px; color:var(--slate-400);">[MONTH]</p>
-<p class="pin text-xs-medium" style="left:1632px; top:955px; color:var(--slate-400);">[MONTH]</p>
-<p class="pin text-xs-medium" style="left:1773px; top:955px; color:var(--slate-600);">[0000]</p>
+<p class="pin text-xs-medium" style="left:109px; top:955px; color:var(--gray-200); opacity:.5;">[0000]</p>
+<p class="pin text-xs-bold" style="left:152.5px; top:955px; width:120px; text-align:center; color:var(--gray-200);">[MONTH]</p>
+<p class="pin text-xs-bold" style="left:640.5px; top:955px; width:120px; text-align:center; color:var(--gray-200);">[MONTH]</p>
+<p class="pin text-xs-bold" style="left:1132px; top:955px; width:120px; text-align:center; color:var(--gray-200);">[MONTH]</p>
+<p class="pin text-xs-bold" style="left:1620.5px; top:955px; width:120px; text-align:center; color:var(--gray-200);">[MONTH]</p>
+<p class="pin text-xs-medium" style="left:1773px; top:955px; color:var(--gray-200); opacity:.5;">[0000]</p>
 <p class="pin text-3xl-bold" style="left:388px; top:810px; width:140px; text-align:center;">00%</p>
 <p class="pin big" style="left:1522px; top:94px; font-size:120px;">000%</p>
 <div class="pin row" style="left:1387px; top:812px; gap:16px; color:var(--cerulean-300);"><span class="icon-slot" style="width:32px; height:32px;"></span><p class="text-xl" style="width:228px;">[Source of the figures]</p></div>
-<div class="pin stack" style="left:112px; top:112px; width:880px; gap:48px;">
-  <div class="eyebrow-rule"><span></span><p class="eyebrow">[EYEBROW]</p></div>
-  <h2 class="text-7xl-bold">[What the growth means, in five lines at most]</h2>
+<div class="pin stack" style="left:112px; top:112px; width:1121px; gap:48px;">
+  <p class="eyebrow">[EYEBROW]</p>
+  <h2 class="text-7xl-bold">[What the growth means, in four lines at most]</h2>
+  <div class="row" style="gap:24px; align-items:center;"><div class="round" style="width:60px; height:60px; background:var(--slate-50); color:var(--slate-950); display:flex; align-items:center; justify-content:center;"><span class="icon-slot" style="width:28px; height:28px;"></span></div><p class="text-2xl-medium">[Name Surname]</p></div>
+</div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>Growth over time, on color (content-line-chart-amethyst.png): accent-strong to #1850BD, left to right</figcaption><div class="frame">
+<section class="slide dark" style="background:linear-gradient(90deg, var(--accent-strong), #1850BD);">
+<svg class="chart" viewBox="0 0 1920 1080" aria-hidden="true">
+<defs><linearGradient id="lca-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1920" y2="0"><stop offset="0" style="stop-color:var(--accent-strong);"/><stop offset="1" style="stop-color:#1850BD;"/></linearGradient></defs>
+<line x1="0" y1="935" x2="1920" y2="935" style="stroke:var(--gray-200); stroke-width:1;"/>
+<g style="stroke:var(--gray-50); stroke-width:1;"><line x1="214" y1="930" x2="214" y2="940"/><line x1="702" y1="930" x2="702" y2="940"/><line x1="946" y1="930" x2="946" y2="940"/><line x1="1191" y1="930" x2="1191" y2="940"/><line x1="1435" y1="930" x2="1435" y2="940"/><line x1="1679" y1="930" x2="1679" y2="940"/></g>
+<circle cx="458" cy="935" r="86" style="fill:var(--white); fill-opacity:.06;"/>
+<circle cx="458" cy="935" r="102" style="fill:none; stroke:var(--slate-600); stroke-width:1; stroke-dasharray:4 6;"/>
+<path transform="translate(1224 253)" d="M 0 341 C 78.3 325.2 150.3 307.7 226 267 C 301.7 226.3 375.7 141.5 454 97 C 532.3 52.5 655.7 16.2 696 0" style="fill:none; stroke:var(--cerulean); stroke-opacity:.11; stroke-width:20; stroke-linecap:round;"/>
+<path transform="translate(458 253)" d="M 0 682 C 37.7 646 139 519.3 226 466 C 313 412.7 432 382.8 522 362 C 612 341.2 687.7 356.8 766 341 C 844.3 325.2 916.3 307.7 992 267 C 1067.7 226.3 1141.7 141.5 1220 97 C 1298.3 52.5 1421.7 16.2 1462 0" style="fill:none; stroke:var(--white); stroke-width:5; stroke-linecap:round;"/>
+<g style="fill:url(#lca-bg); stroke:var(--white); stroke-width:3;"><circle cx="684" cy="719" r="10.5"/><circle cx="1224" cy="594" r="10.5"/></g>
+<circle cx="1678" cy="350" r="10.5" style="fill:var(--white);"/>
+<circle cx="458" cy="935" r="17" style="fill:var(--white); stroke:var(--white); stroke-width:4;"/>
+<g style="stroke:var(--white); stroke-width:2;"><line x1="458" y1="862" x2="458" y2="908"/><line x1="1678" y1="246" x2="1678" y2="314"/></g>
+</svg>
+<p class="pin text-xs-medium" style="left:109px; top:955px; color:var(--gray-200); opacity:.5;">[0000]</p>
+<p class="pin text-xs-bold" style="left:152.5px; top:955px; width:120px; text-align:center; color:var(--gray-200);">[MONTH]</p>
+<p class="pin text-xs-bold" style="left:640.5px; top:955px; width:120px; text-align:center; color:var(--gray-200);">[MONTH]</p>
+<p class="pin text-xs-bold" style="left:1132px; top:955px; width:120px; text-align:center; color:var(--gray-200);">[MONTH]</p>
+<p class="pin text-xs-bold" style="left:1620.5px; top:955px; width:120px; text-align:center; color:var(--gray-200);">[MONTH]</p>
+<p class="pin text-xs-medium" style="left:1773px; top:955px; color:var(--gray-200); opacity:.5;">[0000]</p>
+<p class="pin text-3xl-bold" style="left:388px; top:810px; width:140px; text-align:center;">00%</p>
+<p class="pin big" style="left:1522px; top:94px; font-size:120px;">000%</p>
+<div class="pin row" style="left:1387px; top:812px; gap:16px; color:var(--cerulean-300);"><span class="icon-slot" style="width:32px; height:32px;"></span><p class="text-xl" style="width:228px;">[Source of the figures]</p></div>
+<div class="pin stack" style="left:112px; top:112px; width:1121px; gap:48px;">
+  <p class="eyebrow">[EYEBROW]</p>
+  <h2 class="text-7xl-bold">[What the growth means, in four lines at most]</h2>
   <div class="row" style="gap:24px; align-items:center;"><div class="round" style="width:60px; height:60px; background:var(--slate-50); color:var(--slate-950); display:flex; align-items:center; justify-content:center;"><span class="icon-slot" style="width:28px; height:28px;"></span></div><p class="text-2xl-medium">[Name Surname]</p></div>
 </div>
 </section>
@@ -196,10 +228,10 @@
 <p class="pin text-lg-medium" style="left:560px; top:520px; color:var(--gray-50);">[Period 2]</p>
 <p class="pin text-lg-medium" style="left:984px; top:520px; color:var(--gray-50);">[Period 3]</p>
 <p class="pin text-lg-medium" style="left:1408px; top:520px; color:var(--gray-50);">[Period 4]</p>
-<div class="pin row text-lg-medium" style="left:136px; top:592px; width:560px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(135deg, #CAE5FF 3.5%, #69B9FF 99.5%); color:var(--gray-900);">[Workstream]</div>
-<div class="pin row text-lg-medium" style="left:412px; top:668px; width:640px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(135deg, #E7AEFF 50%, #F7E6FF 99.5%); color:var(--gray-900);">[Workstream]</div>
-<div class="pin row text-lg-medium" style="left:812px; top:744px; width:560px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(135deg, #FFF4F2 0.5%, #FFA699 99.5%); color:var(--gray-900);">[Workstream]</div>
-<div class="pin row text-lg-medium" style="left:1112px; top:820px; width:672px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(45deg, #F2F7FF 1%, #A9C8FF 97.8%); color:var(--gray-900);">[Workstream]</div>
+<div class="pin row text-lg-medium" style="left:136px; top:592px; width:560px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(to bottom right, #CAE5FF 3.5%, #69B9FF 99.5%); color:var(--gray-900);">[Workstream]</div>
+<div class="pin row text-lg-medium" style="left:412px; top:668px; width:640px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(to bottom right, #E7AEFF 50%, #F7E6FF 99.5%); color:var(--gray-900);">[Workstream]</div>
+<div class="pin row text-lg-medium" style="left:812px; top:744px; width:560px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(to bottom right, #FFF4F2 0.5%, #FFA699 99.5%); color:var(--gray-900);">[Workstream]</div>
+<div class="pin row text-lg-medium" style="left:1112px; top:820px; width:672px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:linear-gradient(to top right, #F2F7FF 1%, #A9C8FF 97.8%); color:var(--gray-900);">[Workstream]</div>
 <div class="pin row text-lg-medium" style="left:1408px; top:896px; width:376px; height:56px; box-sizing:border-box; padding:0 24px; align-items:center; border-radius:28px; background:var(--cerulean); color:var(--white);">[Workstream]</div>
 </section>
 </div></figure>
@@ -227,6 +259,39 @@
 <p class="pin text-xl" style="left:964px; top:706px; width:120px; text-align:center; color:var(--gray-50);">[Axis]</p>
 <p class="pin text-xl" style="left:964px; top:295px; width:120px; text-align:center; color:var(--gray-50);">[Axis]</p>
 <div class="pin legend" style="left:1252px; top:1004px; gap:40px;"><span class="legend-item" style="color:var(--slate-300);"><span class="swatch" style="background:var(--cerulean);"></span>[Series A]</span><span class="legend-item" style="color:var(--slate-300);"><span class="swatch" style="background:var(--pomegranate);"></span>[Series B]</span></div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>A quote (content-quote.png): denim-950</figcaption><div class="frame">
+<section class="slide dark">
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<div class="pin stack" style="left:112px; top:372px; width:1400px; gap:24px;">
+  <p style="font-size:200px; line-height:112px; font-weight:650; color:var(--cerulean);">&#8220;</p>
+  <p class="text-6xl-medium">[The quote, word for word, in four lines at most. Only a quote the person approved for use.]</p>
+  <div class="row" style="gap:24px; align-items:center; padding-top:32px;"><div class="round" style="width:60px; height:60px; background:var(--slate-50); color:var(--slate-950); display:flex; align-items:center; justify-content:center;"><span class="icon-slot" style="width:28px; height:28px;"></span></div><div class="stack" style="gap:4px;"><p class="text-2xl-medium">[Name Surname]</p><p class="text-xl" style="color:var(--slate-300);">[Role, Company]</p></div></div>
+</div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>A quote on the spectrum (content-quote-spectrum.png): gradient-spectrum-to-bottom-right, the mark and role in white</figcaption><div class="frame">
+<section class="slide dark" style="background:linear-gradient(to bottom right, #0083D5 3.5%, #0742AC 30%, #9200BA 66.2%, #CD0004 99.5%);">
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<div class="pin stack" style="left:112px; top:372px; width:1400px; gap:24px;">
+  <p style="font-size:200px; line-height:112px; font-weight:650; color:var(--white);">&#8220;</p>
+  <p class="text-6xl-medium">[The quote, word for word, in four lines at most. Only a quote the person approved for use.]</p>
+  <div class="row" style="gap:24px; align-items:center; padding-top:32px;"><div class="round" style="width:60px; height:60px; background:var(--slate-50); color:var(--slate-950); display:flex; align-items:center; justify-content:center;"><span class="icon-slot" style="width:28px; height:28px;"></span></div><div class="stack" style="gap:4px;"><p class="text-2xl-medium">[Name Surname]</p><p class="text-xl">[Role, Company]</p></div></div>
+</div>
+</section>
+</div></figure>
+
+<figure class="tile"><figcaption>A quote on amethyst (content-quote-amethyst.png): amethyst-950, the mark in amethyst-500</figcaption><div class="frame">
+<section class="slide dark" style="background:var(--amethyst-950);">
+<img class="logo pin" style="left:112px; top:112px;" src="{{blob:Logos/archielabs-logo-white.png}}" data-asset="assets/Logos/archielabs-logo-white.png" alt="Archie Labs">
+<div class="pin stack" style="left:112px; top:372px; width:1400px; gap:24px;">
+  <p style="font-size:200px; line-height:112px; font-weight:650; color:var(--amethyst-500);">&#8220;</p>
+  <p class="text-6xl-medium">[The quote, word for word, in four lines at most. Only a quote the person approved for use.]</p>
+  <div class="row" style="gap:24px; align-items:center; padding-top:32px;"><div class="round" style="width:60px; height:60px; background:var(--slate-50); color:var(--slate-950); display:flex; align-items:center; justify-content:center;"><span class="icon-slot" style="width:28px; height:28px;"></span></div><div class="stack" style="gap:4px;"><p class="text-2xl-medium">[Name Surname]</p><p class="text-xl" style="color:var(--slate-300);">[Role, Company]</p></div></div>
+</div>
 </section>
 </div></figure>
 

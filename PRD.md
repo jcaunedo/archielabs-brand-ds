@@ -1,9 +1,9 @@
 <!--
 Created: Dec 02, 2026
 Created by: Julio Caunedo
-Last updated: Dec 10, 2026
-Latest update: the reference set grew to 22 content slides, adding a roadmap, bar charts with figures or features, a product screen and a radar chart, so the timeline or roadmap pattern now has a design. Why: the set had no roadmap, no chart with a legend and no slide that shows a product.
-Recent updates: earlier the same day, the reference content slides became three layout components in the design system (ContentSplit, ContentDark, ContentLight), with HTML to start a new slide from; before that, the cover, the section divider and the first 17 content slides were designed, specified and published, and amethyst's and pomegranate's main colors became #9200BA and #CD0004. Dec 02: no approval step; what the maintainer designs is approved by default.
+Last updated: Dec 11, 2026
+Latest update: the single column and quote patterns are designed (slide 26, and a quote in four colorways, slides 27 to 30), with a version of the line chart on color: the reference set grows to 32 content slides. Why: decks need them most often after the cover and agenda.
+Recent updates: earlier the same day, the agenda pattern was designed with three more slides (who we are, four questions, three needs), and the closing pattern became the Thank you slide in three styles. On Dec 10 the reference set became three layout components (ContentSplit, ContentDark, ContentLight) with HTML to start a new slide from.
 Scope: the whole Archie Labs Brand & Communications System, as an internal product: what it is, who it serves, what it produces, how people and AI agents use it, how it's checked and governed, and what the MVP includes. Format-level rules go in each format's SPEC.md, which this PRD links to.
 Purpose: the foundation for every architecture and implementation decision in this repository. Nothing is built (foundations, the design system, skills, checks) before this PRD defines it.
 -->
@@ -156,7 +156,13 @@ It supports these layout patterns: cover, agenda, executive summary, section div
 
 ✅ **Resolved:** the footer and page numbers are designed: the logo on the left; the section name, a divider and the page number on the right ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Footer"). The rest of the list above is still to define there.
 
-✅ **Resolved:** the cover and the section divider are designed: five cover styles (Light the default) and four divider styles (A the default), each in four section accents, as Figma components and as the design system's `SlideCover` and `SectionDivider` components. Twenty-two designed content slides are the reference set new slides take their composition from, as images in the design system and as HTML in three layout components, `ContentSplit`, `ContentDark` and `ContentLight` ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Cover", "Section divider", "Content slides: the reference set" and "Content slide layouts"). The timeline or roadmap pattern is one of them (slide 19); agenda, executive summary, quote and the other patterns above have no design yet.
+✅ **Resolved:** the cover and the section divider are designed: five cover styles (Light the default) and four divider styles (A the default), each in four section accents, as Figma components and as the design system's `SlideCover` and `SectionDivider` components. Twenty-six designed content slides are the reference set new slides take their composition from, as images in the design system and as HTML in three layout components, `ContentSplit`, `ContentDark` and `ContentLight` ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Cover", "Section divider", "Content slides: the reference set" and "Content slide layouts"). The timeline or roadmap pattern is one of them (slide 19); agenda, executive summary, quote and the other patterns above have no design yet.
+
+✅ **Resolved:** the single column and quote patterns have their references: slide 26 of the set, and slides 27 to 30, a quote on `denim-950`, the spectrum, `amethyst-950` and white ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Content slides: the reference set").
+
+✅ **Resolved:** the agenda pattern has its reference: slide 22 of the set, four numbered sections split by thin lines ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Content slides: the reference set").
+
+✅ **Resolved:** the closing pattern is the Thank you slide: the logo, "Thank you", the presenter's name and contact, and the website, in the cover's Light, Dark and Spectrum 1 backgrounds, as the design system's `SlideThankYou` component ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Thank you"). The presenter's details are asked for, never guessed.
 
 ✅ **Resolved:** the design system tells claude.ai how to build each pattern so Claude Slides draws it: gradient text, the divider numbers as images, mesh backgrounds as images ([deliverables/presentations/SPEC.md](deliverables/presentations/SPEC.md), "Building slides in Claude Slides").
 

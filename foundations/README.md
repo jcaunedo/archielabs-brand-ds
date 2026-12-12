@@ -13,10 +13,10 @@ In the design system, the files are in `assets/Logos/` (for example `assets/Logo
 
 Archie Labs decks are Claude Slides decks, 1920 × 1080, made with this design system. Before making or changing a slide:
 
-1. **Read `slides.md`:** the rules for the footer, lists, the cover, the section divider and content slides, and how each is written so Claude Slides draws it (gradient text, images, the divider numbers).
-2. **Start the cover from the `SlideCover` component** and each section opener from `SectionDivider`. Their previews hold the HTML to copy; style A is the default divider, Light the default cover.
+1. **Read `slides.md`:** the rules for the footer, lists, the cover, the section divider, the Thank you and content slides, and how each is written so Claude Slides draws it (gradient text, images, the divider numbers).
+2. **Start the cover from the `SlideCover` component,** each section opener from `SectionDivider`, and the last slide from `SlideThankYou`. Their previews hold the HTML to copy; style A is the default divider, Light the default cover, and the Thank you takes the cover's style.
 3. **Start content slides from the layout components:** ContentSplit (a dark panel beside a white side), ContentDark (dark from edge to edge, with a chart) and ContentLight (white, with color blocks, columns or cards). Their previews rebuild the reference slides as HTML; the images are in `assets/SlideReferences/` (`content-*.png`), described in `slides.md`, "Content slides: the reference set". Pick the slide whose composition fits what it has to say, copy its HTML, and change the words, figures and art; never place a reference image on a slide, and never reuse its sample words or figures.
-4. **Use the files by path:** logos from `assets/Logos/`, mesh backgrounds from `assets/Gradients/`, and the outlined divider numbers from `assets/SlideParts/` (`divider-number-01.svg` to `-09.svg`, and `divider-d-number-01.svg` to `-04.svg` for style D).
+4. **Use the files by path:** logos from `assets/Logos/`, mesh backgrounds from `assets/Gradients/`, and from `assets/SlideParts/` the outlined divider numbers (`divider-number-01.svg` to `-09.svg`, and `divider-d-number-01.svg` to `-04.svg` for style D) and the Thank you's icons (`icon-mail-*.svg`, `icon-smartphone-*.svg`).
 
 Geist loads from Google Fonts as a variable font (`family=Geist:wght@100..900`). Never invent a client name, figure, quote, date or team member: leave a visible placeholder.
 

@@ -99,9 +99,9 @@
           "name": "archielabs-logo-gradient-black.png",
           "source": "assets/archielabs-logo-gradient-black.png",
           "type": "image/png",
-          "blob": "f15b7ad0ce5cb50bd116c8cd4ac965fc",
-          "size": 369585,
-          "sha256": "488162865fe48b8a35a438f82d3598c64266ed4d92e8690f7139c4594937c249"
+          "blob": "7b8ffbf243d501fc317bfb092eb35c2f",
+          "size": 366951,
+          "sha256": "c56102320572d3f04cb24454b00fa4e9cea04f0fb5025a2455dca3e4c6165ac8"
         },
         {
           "name": "archielabs-mark.png",
@@ -252,6 +252,46 @@
           "blob": "ccb2849f81b9b53bda2dc84039e367d2",
           "size": 3680,
           "sha256": "aae759315e7c9007fbc4526391a890e92d0b16dd56e8fb568f516c0384ea671d"
+        },
+        {
+          "name": "icon-mail-white.svg",
+          "source": "assets/slide-parts/icon-mail-white.svg",
+          "type": "image/svg+xml",
+          "blob": "628c672b6331c0100db7c4a1c455e50a",
+          "size": 867,
+          "sha256": "3cd95cca82b4db6d8276fd18f22012fa5906e93049365bc657b849936f259a63"
+        },
+        {
+          "name": "icon-smartphone-white.svg",
+          "source": "assets/slide-parts/icon-smartphone-white.svg",
+          "type": "image/svg+xml",
+          "blob": "0732fba3475407eaf09a2760729a8713",
+          "size": 662,
+          "sha256": "c5b4d13386946d19c8961e97c443b4cde1da55ed9e8310539a10da06bd9b8fe3"
+        },
+        {
+          "name": "icon-mail-foreground.svg",
+          "source": "assets/slide-parts/icon-mail-foreground.svg",
+          "type": "image/svg+xml",
+          "blob": "898108852e10403fbfddbacc4dc53743",
+          "size": 869,
+          "sha256": "28673bf3c9a9e751de0dd565b4189f38a133cd53ca190022b3c71c85b50e11ea"
+        },
+        {
+          "name": "icon-smartphone-foreground.svg",
+          "source": "assets/slide-parts/icon-smartphone-foreground.svg",
+          "type": "image/svg+xml",
+          "blob": "397c9e153bf1eb83dd52483722454b52",
+          "size": 664,
+          "sha256": "244352f32dde693885ec932ebb95cd001aafc593992d14e0cf3cc741faccb72b"
+        },
+        {
+          "name": "icon-arrow-down-white.svg",
+          "source": "assets/slide-parts/icon-arrow-down-white.svg",
+          "type": "image/svg+xml",
+          "blob": "22dd05ac141b813b700f0582141fc8aa",
+          "size": 310,
+          "sha256": "992ed707d5412e0934d2872a37981b172fad4c8f9f648150366175ce83e758e8"
         }
       ]
     },
@@ -264,9 +304,9 @@
           "name": "cover-light.png",
           "source": "assets/slide-references/cover-light.png",
           "type": "image/png",
-          "blob": "51100ce60142fa71b9189a8f87b0c6d1",
-          "size": 412295,
-          "sha256": "c477dd2789bba8bf00dfb6690432906d642b58470e51f056046e932337d5ac58"
+          "blob": "85446fa23fca65a03814a8f30165097b",
+          "size": 412626,
+          "sha256": "4b8956b7882bdf71c50a7844d8ba284990af60d3f4a06e0a01a1fadadcc20112"
         },
         {
           "name": "cover-dark.png",
@@ -333,6 +373,30 @@
           "sha256": "a2ed605019853be2859416566928399d33972d9d6a39624cb8998c2420030ec1"
         },
         {
+          "name": "thank-you-light.png",
+          "source": "assets/slide-references/thank-you-light.png",
+          "type": "image/png",
+          "blob": "e03cdb5d7732b46f5c32c696c9ca3dd9",
+          "size": 357653,
+          "sha256": "29448f093ac4dacbadebe448c4a79efccafdc912dc16e4826ed270c7b49b5e52"
+        },
+        {
+          "name": "thank-you-dark.png",
+          "source": "assets/slide-references/thank-you-dark.png",
+          "type": "image/png",
+          "blob": "1d4bc70238d2463280c7247d237d89f1",
+          "size": 454201,
+          "sha256": "6bc8d00736b13f5964156c3d2917f8d3acadc12af2b2222120a17e7be259efc9"
+        },
+        {
+          "name": "thank-you-spectrum-1.png",
+          "source": "assets/slide-references/thank-you-spectrum-1.png",
+          "type": "image/png",
+          "blob": "cc5db165f4dfddef1c582e3a69a1f76d",
+          "size": 1568661,
+          "sha256": "d3c06f4cad00012c785357550282054c1c7767cda10eab2c133e38f7dd4762e2"
+        },
+        {
           "name": "content-stat-reasons.png",
           "source": "assets/slide-references/content-stat-reasons.png",
           "type": "image/png",
@@ -392,49 +456,57 @@
           "name": "content-line-chart.png",
           "source": "assets/slide-references/content-line-chart.png",
           "type": "image/png",
-          "blob": "52dc8fe6cda75c777e80e8c3a0ff0beb",
-          "size": 121888,
-          "sha256": "dfb503e14e9f89c8e4969140a78284894978ede86c5c39e9d7e611d640e6ef87"
+          "blob": "2ca8e7df1387050f0b97528ae70050c0",
+          "size": 455430,
+          "sha256": "c720035187a824435160957d55a7d5aa5d0fe38c05fa95b8ce290438ffe3a249"
+        },
+        {
+          "name": "content-line-chart-amethyst.png",
+          "source": "assets/slide-references/content-line-chart-amethyst.png",
+          "type": "image/png",
+          "blob": "24fd3aec087a84c3537aec89822f210f",
+          "size": 1150230,
+          "sha256": "e3bb2dbbf1dc3395ffdd1ddf4990ae16750ae6087ee9551471b9ba53c8f6a147"
         },
         {
           "name": "content-growth-curve.png",
           "source": "assets/slide-references/content-growth-curve.png",
           "type": "image/png",
-          "blob": "0e4df60ad5c6d2de18f378d62e4d911e",
-          "size": 109811,
-          "sha256": "c6f623d8787e847c20dabb0615dcd03a840980bee743e802b6c56da9dec5c1f3"
+          "blob": "1e4f19593ff74b6925892c44068022fc",
+          "size": 110132,
+          "sha256": "7c20f07b27c2df7c8125d3df8eeadf0c41607078551fb76f47c73958bc65ce4f"
         },
         {
           "name": "content-bar-comparison.png",
           "source": "assets/slide-references/content-bar-comparison.png",
           "type": "image/png",
-          "blob": "f05fdced9a3fafe127f2e87cc1e950af",
-          "size": 82752,
-          "sha256": "5fba5d874ff669100b3db0bebed5e92c0f1155cf88b160bbed3cd471fff9467d"
+          "blob": "f248c1058aa677aa4ff486f91cc79c0f",
+          "size": 82091,
+          "sha256": "1d99f0be9285e577c7cfc615aa7a49ca8d4b9d2c7fd3429f2c1177a4d2ac89f1"
         },
         {
           "name": "content-big-word-bars.png",
           "source": "assets/slide-references/content-big-word-bars.png",
           "type": "image/png",
-          "blob": "9210bff6fda88900615f22825f8ae0a6",
-          "size": 59511,
-          "sha256": "2d692141af561baa546facc140cf2408437a591fa5dc3d462c6f05678aa444db"
+          "blob": "e268efd689e3b752cd3fd0ac553f929f",
+          "size": 59372,
+          "sha256": "418dbc29815efe4f58d1d22d21a42eafbe13d02d20bd7a0730f4715744859945"
         },
         {
           "name": "content-four-columns.png",
           "source": "assets/slide-references/content-four-columns.png",
           "type": "image/png",
-          "blob": "c5b74837742293ed7b5011c591aed408",
-          "size": 121951,
-          "sha256": "0e219ee05e85f1474bf3d9a77b2c1a0d318100d6d9e1622366b93456b7484a47"
+          "blob": "fcf6c0b34ed29bb8e27fef967ea111d2",
+          "size": 121734,
+          "sha256": "604e5ce3828f75467693541b8cc1fb753b8bd074ffe39135ef5c7849aa28dc55"
         },
         {
           "name": "content-four-cards.png",
           "source": "assets/slide-references/content-four-cards.png",
           "type": "image/png",
-          "blob": "075682c9abcd9fd8958aad6046ced24e",
-          "size": 142575,
-          "sha256": "456a44309982e73e83eb01944b2fba13de556dc26f8be27a9bddb62af894ca98"
+          "blob": "fa3b0acde9931442f0fc1da42bd3161b",
+          "size": 133212,
+          "sha256": "5b5f542d49d5e61120910268524c67139f8c253f4e11f59a975b450e92da6457"
         },
         {
           "name": "content-statement-venn.png",
@@ -464,25 +536,25 @@
           "name": "content-leader.png",
           "source": "assets/slide-references/content-leader.png",
           "type": "image/png",
-          "blob": "58deb5da041fd85f91284fbe6cef78e9",
-          "size": 218645,
-          "sha256": "bd0e6b7dbd2a4f53a5b82a704c116cd25deb1e649eb24cdb385963c9f492de9f"
+          "blob": "e7a13ae9c68a9ead96a18047112294a9",
+          "size": 218039,
+          "sha256": "6781fa4cc4e4b95550474b0f8d8ee0f4fcb4fbe0849df608c1b7e427591a8435"
         },
         {
           "name": "content-features-bars.png",
           "source": "assets/slide-references/content-features-bars.png",
           "type": "image/png",
-          "blob": "80ffdfa1ec8fbc67c02a5f9f2eb0e861",
-          "size": 64963,
-          "sha256": "6a34e034c222fcfd5db116d0de60d55098afb983deddad0e7baffd5db7f4cdb8"
+          "blob": "768ca25057b913c8527c02bed84b4084",
+          "size": 64798,
+          "sha256": "94cb3ec7f4ed47e2022e6135968d80a174c142cd61a3e9d14f8eb79d6bea2408"
         },
         {
           "name": "content-figures-bars.png",
           "source": "assets/slide-references/content-figures-bars.png",
           "type": "image/png",
-          "blob": "f697a442488d845d5cb13b9daa2e623e",
-          "size": 71458,
-          "sha256": "dbc883141ab913916fb56ba205a382a2cff4edc5f405bd89301a2e899a71a1fe"
+          "blob": "43e4a371888e1ed08ac056b0d4ec515e",
+          "size": 71321,
+          "sha256": "139cc3773ced4184757f98cd0cd1d05a692b3c48d83810e3a7b3c8a6e208396f"
         },
         {
           "name": "content-roadmap.png",
@@ -496,9 +568,9 @@
           "name": "content-title-screenshot.png",
           "source": "assets/slide-references/content-title-screenshot.png",
           "type": "image/png",
-          "blob": "6cc33dc41b92898eee39d3937f682c2b",
-          "size": 203738,
-          "sha256": "59b5b1629137b5ccf42702d496853248496965d497427ce3a78555eabcbbed17"
+          "blob": "839650eca2889657a4a0c1261f8897dc",
+          "size": 203506,
+          "sha256": "432e659c9f84111d4812d4004d12264004595cc2522873ac486fffafec4082b0"
         },
         {
           "name": "content-list-radar.png",
@@ -507,6 +579,78 @@
           "blob": "ae52a2426151356f1acf08ed63eb3011",
           "size": 128909,
           "sha256": "8b3a5c3a2c32dd0bafdd64b5a4eeddb10d86cff928a5b5d56664ab14f888cb65"
+        },
+        {
+          "name": "content-agenda.png",
+          "source": "assets/slide-references/content-agenda.png",
+          "type": "image/png",
+          "blob": "2d502b8323c86aba24f7c88020cd4ce4",
+          "size": 74860,
+          "sha256": "d4c3ca8063f0afbbda2dd07e2721aa6e8f09ec647183cda9cf7bf36c747fc4e0"
+        },
+        {
+          "name": "content-about.png",
+          "source": "assets/slide-references/content-about.png",
+          "type": "image/png",
+          "blob": "e766f87d015d2780f044ecdf8196b346",
+          "size": 79503,
+          "sha256": "d96291e21115ea23b25b3032d61e52177690d222aae22bc5ef54b3815d059a89"
+        },
+        {
+          "name": "content-four-questions.png",
+          "source": "assets/slide-references/content-four-questions.png",
+          "type": "image/png",
+          "blob": "da862bad45b075021289d441d1a2e351",
+          "size": 51183,
+          "sha256": "8032aebb79866c5a063d62e3cc568c800c84d2c4ceb968c87459f2156a662270"
+        },
+        {
+          "name": "content-three-needs.png",
+          "source": "assets/slide-references/content-three-needs.png",
+          "type": "image/png",
+          "blob": "499ca46b9516bf87f649d767edeedf66",
+          "size": 55499,
+          "sha256": "82b37b3d90bc7d1c6f6181ba049de4bbfee3481994095de31ff4661d5ab2ac28"
+        },
+        {
+          "name": "content-single-column.png",
+          "source": "assets/slide-references/content-single-column.png",
+          "type": "image/png",
+          "blob": "589e8e476336275638d0fe205ad90e57",
+          "size": 62575,
+          "sha256": "e6011ae1df8e4379a91bc0fb1882e1e0529a64f512e3e88d8b5c296850bd7ea3"
+        },
+        {
+          "name": "content-quote.png",
+          "source": "assets/slide-references/content-quote.png",
+          "type": "image/png",
+          "blob": "734168849744a7f68f67e44c38d7c065",
+          "size": 49136,
+          "sha256": "c36f7ec6aa658b502018e338a04b391d92ec0c814b0f19fe7967faed895bb753"
+        },
+        {
+          "name": "content-quote-spectrum.png",
+          "source": "assets/slide-references/content-quote-spectrum.png",
+          "type": "image/png",
+          "blob": "73f7deaa4d3fd62d3335c638fe196c5f",
+          "size": 1545872,
+          "sha256": "5fa8d4d0f39e002b21954dd0b376199fd31fec961123a2b2af3df7a99e6bc366"
+        },
+        {
+          "name": "content-quote-amethyst.png",
+          "source": "assets/slide-references/content-quote-amethyst.png",
+          "type": "image/png",
+          "blob": "18fd9fb29d86226095c4c81db7e4b7eb",
+          "size": 48565,
+          "sha256": "c7afbc69a04d49be72421437da80c5acd3a50cb50785d1853cfe15c55e3d9389"
+        },
+        {
+          "name": "content-quote-light.png",
+          "source": "assets/slide-references/content-quote-light.png",
+          "type": "image/png",
+          "blob": "4799f873c53bb80aa3d257ead3470be6",
+          "size": 60791,
+          "sha256": "a75d36045622a3eb38db9337ac3b26b89813aead85f7b1c96119f9b51f27cf90"
         }
       ]
     }

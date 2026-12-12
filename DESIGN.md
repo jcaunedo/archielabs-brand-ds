@@ -1,9 +1,9 @@
 <!--
 Created: Dec 02, 2026
 Created by: Julio Caunedo
-Last updated: Dec 10, 2026
-Latest update: "Content layouts share one CSS, written in at build" and "Big figures sit where Figma draws them, not where its text box starts" are added, with the three content layout components. Why: both are easy to undo, by editing one preview's copy of a part, or by copying a figure's top from Figma.
-Recent updates: Earlier the same day, "Design system previews name pictures, never upload addresses", "Section divider numbers are typed text in Figma and images on slides", "Gradient text needs a box as wide as its words" and "Slide bullets are a component, not Figma's list" were added, and the color and line-height rules followed a sync with Figma (amethyst #9200BA, pomegranate #CD0004, `line-height/5xl` 56).
+Last updated: Dec 11, 2026
+Latest update: new rule "Diagonal gradients run corner to corner": HTML writes a diagonal gradient with a corner keyword, not the token's angle. Why: Figma draws them corner to corner, so the angle put the Spectrum covers, the Thank you and the roadmap bars up to 54 levels off.
+Recent updates: Earlier the same day, "The Thank you's logo is placed by the PNG" became "Every logo is placed by the PNG, not Figma's frame", covering the cover, the footer and the corner logo, which had come out 11% small. On Dec 10, "Content layouts share one CSS, written in at build" and "Big figures sit where Figma draws them" came with the three content layout components.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
 -->
@@ -179,6 +179,31 @@ This file has two jobs:
 **Why:** copying the box's top from Figma puts the figure 24 to 76 px low, onto the caption under it. Every other big figure has a box as tall as its line, so its top is Figma's.
 
 **How to check:** render the layout preview next to `assets/slide-references/content-stat-pair.png`: the figures and captions line up. When a figure is synced again from Figma, compare its text box height to its font size × 1.3 before taking the top.
+
+### Every logo is placed by the PNG, not Figma's frame
+
+**Rule:** a logo `<img>` is 1.121 × its Figma frame's height and lifted by 0.121 × that height, so the frame's top and left stay Figma's. The known-good code:
+
+- Cover (`SlideCover`, a 60 px frame at 144 px): `.cover-logo { top:144px; height:67.3px; width:538px; margin-top:-7.3px; }`
+- Corner logo (`content-parts.css`, a 28 px frame): `.logo { height:31.4px; width:251px; margin-top:-3.4px; }`
+- Footer (`content-parts.css`, a 24 px frame centered in the 32 px strip): `.footer-logo { height:26.9px; width:215px; margin-top:-2.9px; }`
+- Thank you (`SlideThankYou`, a 64 px frame at 233 px): `.ty-logo { left:677px; top:225px; width:576px; height:72px; }`
+
+**Why:** the "Labs" badge rises above Figma's logo frame (12.1% of its height, and about 1.7% past its right edge), and the exported PNG holds the whole logo, badge included. Sizing the PNG to the frame's height, as Figma's frame values suggest, makes the logo 11% smaller than designed and puts it low.
+
+**How to check:** render a preview over its reference image (`cover-light.png`, `content-four-cards.png` for the footer, `content-growth-curve.png` for the corner logo, `thank-you-light.png`) with a difference blend: the logo's edges line up. When a slide is synced again from Figma, take the logo's frame and apply the factor, never the frame's height as is.
+
+### Diagonal gradients run corner to corner
+
+**Rule:** in HTML, a diagonal gradient is written with a corner keyword, never an angle: `to bottom right` for the tokens at 135deg, `to bottom left` for 225deg, `to top right` for 45deg, keeping the token's colors and stops. The known-good code:
+
+- Spectrum 1 (`SlideCover`, `SlideThankYou`, the spectrum quote): `linear-gradient(to bottom right, #0083D5 3.5%, #0742AC 30%, #9200BA 66.2%, #CD0004 99.5%)`
+- Spectrum 2 (`SlideCover`) and the footer's section name: `linear-gradient(to bottom left, #1866F7 3.1%, #9200BA 51%, #CD0004 100%)`
+- Deep denim panel (`ContentSplit`) and the roadmap bars (`ContentDark`): `to top right` and `to bottom right`
+
+**Why:** Figma draws these gradients from corner to corner of whatever box they fill, so on a 16:9 slide or a 10:1 bar the angle isn't 135°. The angle in `tokens.json` is the nominal one Figma's sync writes. Written as an angle, the slide's corners came out up to 54 levels off on the Spectrum covers and 25 on the roadmap bars; with the keyword they match within 2.
+
+**How to check:** render the preview over its reference image (`cover-spectrum-1.png`, `cover-spectrum-2.png`, `thank-you-spectrum-1.png`, `content-quote-spectrum.png`, `content-roadmap.png`) with a difference blend: the background is black to the corners. A token value copied into a slide keeps its colors and stops; only the angle becomes the keyword.
 
 ### The token file keeps the design system's shape and Figma's aliases
 

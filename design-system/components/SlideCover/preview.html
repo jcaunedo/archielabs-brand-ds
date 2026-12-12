@@ -18,7 +18,8 @@
   section.slide p, section.slide h1, section.slide h2 { margin:0; }
   /* SlideCover (slides.md, "Cover") */
   .cover-bg { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
-  .cover-logo { position:absolute; left:160px; top:144px; height:60px; width:480px; object-fit:contain; object-position:left center; }
+  /* A 60 px frame at 144 px in Figma; the PNG holds the badge above it: 67.3 px high, lifted 7.3 px (DESIGN.md) */
+  .cover-logo { position:absolute; left:160px; top:144px; height:67.3px; width:538px; margin-top:-7.3px; object-fit:contain; object-position:left center; }
   .cover-kicker { position:absolute; left:160px; top:332px; width:1600px; font-size:64px; line-height:64px; font-weight:350; opacity:.6; }
   .cover-title { position:absolute; left:160px; top:428px; width:1099px; font-size:104px; line-height:104px; font-weight:650; }
   .cover-for { position:absolute; left:160px; top:844px; width:1600px; font-size:30px; line-height:36px; font-weight:450; }
@@ -32,9 +33,9 @@
   .cover-dark { background:linear-gradient(180deg, #444C56 0%, #111B28 100%); }
   .cover-dark .cover-row { color:var(--foreground-subtle); }
   /* Spectrum 1: gradient-spectrum-to-bottom-right */
-  .cover-spectrum-1 { background:linear-gradient(135deg, #0083D5 3.5%, #0742AC 30%, #9200BA 66.2%, #CD0004 99.5%); }
+  .cover-spectrum-1 { background:linear-gradient(to bottom right, #0083D5 3.5%, #0742AC 30%, #9200BA 66.2%, #CD0004 99.5%); }
   /* Spectrum 2: gradient-denim-amethyst-pomegranate-to-bottom-left */
-  .cover-spectrum-2 { background:linear-gradient(225deg, #1866F7 3.1%, #9200BA 51%, #CD0004 100%); }
+  .cover-spectrum-2 { background:linear-gradient(to bottom left, #1866F7 3.1%, #9200BA 51%, #CD0004 100%); }
   /* Spectrum 3: the mesh image, as the first element */
   .cover-spectrum-3 { background:var(--gray-900); }
   .cover-dark .cover-kicker, .cover-spectrum-1 .cover-kicker, .cover-spectrum-2 .cover-kicker, .cover-spectrum-3 .cover-kicker { color:var(--white); }

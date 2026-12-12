@@ -2,7 +2,7 @@
 Created: Dec 02, 2026
 Created by: Julio Caunedo
 Last updated: Dec 12, 2026
-Latest update: new rules "Slide bullets are blocks, never spans in the text", which fixes bullets missing from decks built in claude.ai, and "The eyebrow's rule sits where Figma draws it, not centered", for the 4 px spectrum rule on slides 9 and 19. Why: Claude Slides drops a sized or painted span inside a line; Figma draws the rule's stroke 2 px above its center line.
+Latest update: new rules "Slide bullets are blocks, never spans in the text", which fixes bullets missing from decks built in claude.ai, and "The eyebrow's rule sits where Figma draws it, not centered", for the 4 px spectrum rule on slides 5 and 19. Why: Claude Slides drops a sized or painted span inside a line; Figma draws the rule's stroke 2 px above its center line.
 Recent updates: Earlier on Dec 12, "A slide style sets its text color where it wins" fixed a Thank you switched to Spectrum 1 whose text stayed dark. On Dec 11, "The cover's logo is inline SVG" fixed the design system's card thumbnail, and "Diagonal gradients run corner to corner" made HTML write diagonal gradients with a corner keyword.
 Scope: the overall design language of Archie Labs deliverables, and the design rules a later edit could undo.
 Purpose: say how Archie Labs deliverables should look and feel, and keep hard-won rules from being "fixed" back to a worse state.
@@ -150,7 +150,7 @@ This file has two jobs:
 
 ### The eyebrow's rule sits where Figma draws it, not centered
 
-**Rule:** in `ContentDark`, the rule before an eyebrow (`.eyebrow-rule > span`, 64 px in `gradient-spectrum-to-right`) is top-aligned in the 28 px eyebrow line: 4 px thick, 10 px down (slides 9 and 19); 2 px thick, 12 px down (slide 21, inline).
+**Rule:** in `ContentDark`, the rule before an eyebrow (`.eyebrow-rule > span`, 64 px in `gradient-spectrum-to-right`) is top-aligned in the 28 px eyebrow line: 4 px thick, 10 px down (slides 5 and 19); 2 px thick, 12 px down (slide 21, inline).
 
 **Why:** in Figma the rule is a line whose stroke is drawn 2 px above its center, so it sits slightly above the middle of the eyebrow's capitals. Centering it with `align-items:center` puts it 2 px low (1 px for the 2 px rule), which shows against the reference images.
 

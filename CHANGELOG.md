@@ -52,7 +52,7 @@ Meaningful changes to the Archie Labs Brand & Communications System: brand stand
 
 ### Changed
 
-- The rule before the eyebrow on reference slides 9 (`content-dot-circle`) and 19 (`content-roadmap`) is 4 px in `gradient-spectrum-to-right`, no longer 1 px `slate-400`, following Figma. In `ContentDark`, `.eyebrow-rule` draws it by default; slide 21 keeps its 2 px.
+- The rule before the eyebrow on reference slides 5 (`content-dot-circle`) and 19 (`content-roadmap`) is 4 px in `gradient-spectrum-to-right`, no longer 1 px `slate-400`, following Figma. In `ContentDark`, `.eyebrow-rule` draws it by default; slide 21 keeps its 2 px.
 - `gradient-neutral-horizontal-dark` (Figma: `gradient/neutral/horizontal-dark`) is darker: #131313, #12141A at 27.3% and #151616, without the lighter band in the middle. Style A section dividers, the only slides that use it, follow, with a new `divider-a.png` in `SlideReferences`. From the Dividers A page in Figma.
 - Reference content slide 12 (four cards) follows Figma: the cards' `denim` top border is 8 px (was 5). The image in `SlideReferences` (`content-four-cards.png`) and the tile in `ContentLight` are updated.
 - Reference content slide 20 (title and screenshot) follows Figma: the device frame around the screen is `white` at 30% (was `denim-950`). The image in `SlideReferences` (`content-title-screenshot.png`) and the tile in `ContentSplit` are updated.
